@@ -66,6 +66,6 @@ Starts as one nest. Helping clans adds buildings: rune shrine, shop, quest board
 English and Bahasa Indonesia from day one: text files `lang/en.json`, `lang/id.json`, device language by default, switch in Settings. Proper names (Cakrawala, Wangsa …) are the same in both.
 
 ## Tech
-- Plain JavaScript, HTML canvas, no build step to start.
+- Phaser 4, plain JavaScript, no build step (see `docs/arsitektur.md`).
 - Hosted on GitHub Pages from `master`.
 - Save in localStorage.

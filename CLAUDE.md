@@ -5,7 +5,7 @@ Owner: **Ayah** (seski.ramadhan). Builder: **Claude**. Branch: **`master`** (nev
 
 ## Start a session
 1. Read `NEXT.md` (pending work and open decisions).
-2. Read `docs/desain.md` when the task touches story, world or mechanics.
+2. Read `docs/desain.md` when the task touches story, world or mechanics, and `docs/arsitektur.md` before writing code.
 3. Show what's pending, then wait for Ayah to pick a task.
 
 ## The game in one paragraph
@@ -21,7 +21,7 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 | Platform | **iPad Safari landscape first, iPhone supported.** Touch buttons + Bluetooth gamepad + keyboard. Full screen via *Add to Home Screen* (web app manifest); avoid relying on the Fullscreen API (iPhone has none; on iPad it drops gamepad buttons). Portrait shows a "rotate" screen. Layout adapts to iPad (4:3) and iPhone (wide) shapes |
 | Feel | Cute and round like Kirby games, music and world flavour like Ragnarok Online. **Inspiration only** |
 | Art | Smooth toon-shaded sprites rendered from a three.js model (`tools/sprite/`), pastel cloud backgrounds (`art/concept/`) |
-| Tech | Browser only, plain JavaScript + HTML canvas, music and sound made with Web Audio in code. Host: GitHub Pages from `master` |
+| Tech | Browser only. **Phaser 4** (pinned 4.2.1, MIT, copy in `lib/`, no CDN), plain JavaScript ES modules, **no build step**. Music and sound made with Web Audio in code. Host: GitHub Pages from `master`. Architecture: `docs/arsitektur.md` |
 | Language | **English + Bahasa Indonesia, both from day one.** Every game text lives in `lang/en.json` and `lang/id.json` (never hard-coded); starts in the device language, switch in Settings. Keep text short and simple, with icons. Indonesian/Sanskrit proper names stay in both languages (Cakrawala, Sang Garuda Cakrawala, Wangsa …) |
 | Clans | **Wangsa Celepuk** (owl, scholars), **Wangsa Elang** (hawk, rangers), **Wangsa Murai** (magpie, traders and thieves), **Wangsa Bangau** (crane, healers). English text explains them ("Wangsa Elang, the Hawk Clan"). Factions to help, like Skyrim guilds, not classes |
 
@@ -44,6 +44,7 @@ See `tools/sprite/README.md`. Short version: `npm install` → `python3 capture.
 |---|---|
 | `NEXT.md` | Pending work and open decisions (always update when finishing work) |
 | `docs/desain.md` | Game design: story, world, mechanics, clans, hub |
+| `docs/arsitektur.md` | Code architecture, folder structure, checks, growth stages |
 | `art/concept/` | Concept art: Garuda forms, Cloud Kingdom background (SVG) |
 | `tools/sprite/` | Garuda three.js model and render scripts |
 
