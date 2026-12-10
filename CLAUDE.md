@@ -14,6 +14,7 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 ## Decisions (locked)
 | Topic | Decision |
 |---|---|
+| Purpose | **A free game, made for fun.** No ads, no payments. License: all rights reserved (`LICENSE`) |
 | Title | **Cakrawala: Sang Garuda**. "Sang Garuda Cakrawala" is the hero's in-game title |
 | Genre | 2D side-scroller beat 'em up (left/right, jump, attack), open world, no hard ending |
 | Players | **Solo first**: one hero, Garuda. Code keeps players in a list so co-op can come later (kids join as small companion birds, co-op only, never versus) |

@@ -18,6 +18,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Decided: free, for fun, all rights reserved (`LICENSE`) (10 Dec 2026)
 - [x] Decided: Phaser 4 (4.2.1), architecture in `docs/arsitektur.md` (10 Dec 2026)
 - [x] Decided: English + Indonesian from day one, Wangsa clan names (10 Dec 2026)
 - [x] Decided: solo first (co-op later as companion birds), no math, iPad first + iPhone supported (10 Dec 2026)
