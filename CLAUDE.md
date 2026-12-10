@@ -38,7 +38,7 @@ Body sphere orange `#f5a93a`, cream belly `#ffe9bf`, small wings `#e0891f`, feet
 Rune forms change the cape and crest: **base** red cape + feather crest, **frost** blue + ice crest, **fire** red-orange + flame crest, **wind** green + leaf crest.
 
 ## Sprites
-See `tools/sprite/README.md`. Short version: `npm install` → `python3 capture.py` (3D render to PNG) → `python3 finish.py ... --mode smooth` (game sprite). Outputs go to `tools/sprite/out/` (not committed); copy finished sprites into the game's asset folder.
+See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In game, Garuda is a **paper-doll rig**: `python3 parts.py` renders each part (body, blink, wings, feet, cape and crest per form) into `assets/sprites/garuda-rig.*`, and `src/entities/GarudaRig.js` animates them in code (floppy, waddly). Concept stills: `capture.py` → `finish.py`.
 
 ## Repo map
 | Path | What |
@@ -54,7 +54,8 @@ See `tools/sprite/README.md`. Short version: `npm install` → `python3 capture.
 
 ## Run and check
 - Play locally: `python3 -m http.server 8000` in the repo, open `http://localhost:8000`.
-- Before every push: `node tools/check.mjs` and `python3 tests/screens.py` (needs Playwright Chromium; screenshots in `tests/out/`, not committed).
+- Before every push: `node tools/stamp.mjs` (version for the "Update ready" button), then `node tools/check.mjs` and `python3 tests/screens.py` (needs Playwright Chromium; screenshots in `tests/out/`, not committed). The checker fails if the stamp is out of date.
+- Preview clip of Garuda moving: `python3 tests/clip.py --close` → `tests/out/garuda-preview-close.mp4`.
 
 ## Git
 - Commit small, on `master`. When a piece of work is done: update `NEXT.md`, commit, push.

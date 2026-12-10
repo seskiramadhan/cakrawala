@@ -1,0 +1,292 @@
+{
+ "frames": {
+  "body": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 247,
+    "h": 242
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 247,
+    "h": 242
+   },
+   "sourceSize": {
+    "w": 247,
+    "h": 242
+   }
+  },
+  "bodyBlink": {
+   "frame": {
+    "x": 249,
+    "y": 0,
+    "w": 247,
+    "h": 242
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 247,
+    "h": 242
+   },
+   "sourceSize": {
+    "w": 247,
+    "h": 242
+   }
+  },
+  "cape_base": {
+   "frame": {
+    "x": 0,
+    "y": 244,
+    "w": 200,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 218
+   }
+  },
+  "cape_frost": {
+   "frame": {
+    "x": 202,
+    "y": 244,
+    "w": 200,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 218
+   }
+  },
+  "cape_fire": {
+   "frame": {
+    "x": 0,
+    "y": 464,
+    "w": 200,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 218
+   }
+  },
+  "cape_wind": {
+   "frame": {
+    "x": 202,
+    "y": 464,
+    "w": 200,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 200,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 200,
+    "h": 218
+   }
+  },
+  "crest_fire": {
+   "frame": {
+    "x": 404,
+    "y": 464,
+    "w": 77,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 96
+   }
+  },
+  "crest_frost": {
+   "frame": {
+    "x": 0,
+    "y": 684,
+    "w": 76,
+    "h": 90
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 76,
+    "h": 90
+   },
+   "sourceSize": {
+    "w": 76,
+    "h": 90
+   }
+  },
+  "wingFar": {
+   "frame": {
+    "x": 78,
+    "y": 684,
+    "w": 66,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 66,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 66,
+    "h": 88
+   }
+  },
+  "crest_wind": {
+   "frame": {
+    "x": 146,
+    "y": 684,
+    "w": 85,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 87
+   }
+  },
+  "wingNear": {
+   "frame": {
+    "x": 233,
+    "y": 684,
+    "w": 66,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 66,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 66,
+    "h": 81
+   }
+  },
+  "crest_base": {
+   "frame": {
+    "x": 301,
+    "y": 684,
+    "w": 86,
+    "h": 81
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 86,
+    "h": 81
+   },
+   "sourceSize": {
+    "w": 86,
+    "h": 81
+   }
+  },
+  "footNear": {
+   "frame": {
+    "x": 389,
+    "y": 684,
+    "w": 78,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 46
+   }
+  },
+  "footFar": {
+   "frame": {
+    "x": 0,
+    "y": 776,
+    "w": 78,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 46
+   }
+  }
+ },
+ "meta": {
+  "image": "garuda-rig.png",
+  "size": {
+   "w": 512,
+   "h": 822
+  },
+  "scale": "1"
+ }
+}

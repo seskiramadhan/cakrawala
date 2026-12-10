@@ -1,5 +1,7 @@
-// Garuda: the hero. Physics lives on an invisible body; the sprite follows it so we can
-// squash, stretch and bob without disturbing collisions.
+// Garuda: the hero. Physics lives on an invisible body; the paper-doll rig (GarudaRig)
+// follows it, so wings, feet, cape and crest can move without disturbing collisions.
+
+import { GarudaRig } from './GarudaRig.js';
 
 export const GARUDA = {
   height: 112,          // shown height in world units
@@ -26,9 +28,7 @@ export class Garuda {
     scene.physics.add.existing(this.body);
     this.body.body.setMaxVelocity(C.runSpeed * 2, C.maxFall).setCollideWorldBounds(true);
 
-    this.sprite = scene.add.image(x, y, 'garuda-base').setOrigin(0.5, 1).setDepth(10);
-    this.baseScale = C.height / this.sprite.height;
-    this.sprite.setScale(this.baseScale);
+    this.rig = new GarudaRig(scene, x, y + C.bodyH / 2, C.height).setDepth(10);
 
     this.swoosh = scene.add.graphics().setDepth(11);
 
@@ -97,6 +97,7 @@ export class Garuda {
       this.flapsLeft -= 1;
       this.buffer = 0;
       this.punch(1.2, 0.85);
+      this.rig.flap();
       this.scene.events.emit('puff', this.x, this.y + C.bodyH / 2);
     }
     if (a.released.jump && b.velocity.y < -300) b.velocity.y *= C.jumpCut;
@@ -141,35 +142,25 @@ export class Garuda {
     this.squash.x += (1 - this.squash.x) * k;
     this.squash.y += (1 - this.squash.y) * k;
 
-    let sx = this.squash.x, sy = this.squash.y, bob = 0, tilt = 0, lunge = 0;
-    const vy = this.body.body.velocity.y;
-
-    if (ground && dir !== 0) {
-      this.walkPhase += dt * 16;
-      bob = -Math.abs(Math.sin(this.walkPhase)) * 10;
-      tilt = Math.sin(this.walkPhase) * 0.09;
-    } else if (!ground) {
+    const b = this.body.body;
+    let sx = this.squash.x, sy = this.squash.y;
+    if (!ground) {
       // stretch going up, round when falling
-      const s = Phaser.Math.Clamp(-vy / 2000, -0.12, 0.15);
-      sx *= 1 - s; sy *= 1 + s;
-      tilt = Phaser.Math.Clamp(this.body.body.velocity.x / 4000, -0.1, 0.1);
-    } else {
-      this.walkPhase = 0;
-      const breathe = Math.sin(this.scene.time.now / 350) * 0.02;
-      sx *= 1 + breathe; sy *= 1 - breathe;
+      const st = Phaser.Math.Clamp(-b.velocity.y / 2400, -0.1, 0.12);
+      sx *= 1 - st; sy *= 1 + st;
     }
-
-    if (this.attacking) {
-      const p = this.attackT / C.attackMs;
-      lunge = Math.sin(p * Math.PI) * 26 * this.facing;
-      tilt = Math.sin(p * Math.PI) * 0.28 * this.facing;
-    }
-
-    this.sprite.x = this.x + lunge;
-    this.sprite.y = this.y + C.bodyH / 2 + bob + 4;
-    this.sprite.setScale(this.baseScale * sx * this.facing, this.baseScale * sy);
-    this.sprite.rotation = tilt;
-    this.sprite.alpha = this.hurtT > 0 && Math.floor(this.hurtT / 70) % 2 === 0 ? 0.35 : 1;
+    const moving = ground && (dir !== 0 || Math.abs(b.velocity.x) > 40);
+    this.rig.update({
+      x: this.x, y: this.y + C.bodyH / 2 + 2,
+      facing: this.facing, ground, moving,
+      speed: Math.min(1, Math.abs(b.velocity.x) / C.runSpeed),
+      vx: b.velocity.x, vy: b.velocity.y,
+      attack: this.attacking ? this.attackT / C.attackMs : -1,
+      hurt: this.hurtT > C.hurtMs - 350,
+      squashX: sx, squashY: sy,
+      dt, time: this.scene.time.now,
+    });
+    this.rig.setAlpha(this.hurtT > 0 && Math.floor(this.hurtT / 70) % 2 === 0 ? 0.35 : 1);
 
     // swoosh arc for the peck
     this.swoosh.clear();

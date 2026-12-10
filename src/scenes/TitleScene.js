@@ -2,6 +2,7 @@ import { t, getLanguage, setLanguage, LANGUAGES, onLanguageChange } from '../cor
 import { uiUnit } from '../core/screen.js';
 import { players } from '../core/players.js';
 import { FONT } from '../ui/style.js';
+import { GarudaRig } from '../entities/GarudaRig.js';
 
 export class TitleScene extends Phaser.Scene {
   constructor() { super('Title'); }
@@ -10,7 +11,7 @@ export class TitleScene extends Phaser.Scene {
     this.registry.set('skyProgress', 0.5);
     const isTouch = document.body.classList.contains('touch');
 
-    this.hero = this.add.image(0, 0, 'garuda-base');
+    this.rig = new GarudaRig(this, 0, 0, 100);
     this.title = this.add.text(0, 0, '', FONT.title).setOrigin(0.5);
     this.subtitle = this.add.text(0, 0, '', FONT.subtitle).setOrigin(0.5);
     this.prompt = this.add.text(0, 0, '', FONT.body).setOrigin(0.5);
@@ -63,9 +64,9 @@ export class TitleScene extends Phaser.Scene {
     this.hint.setFontSize(Math.round(u * 3.2));
 
     const heroH = height * 0.34;
-    this.hero.setScale(heroH / this.hero.height);
-    this.heroY = height * 0.3;
-    this.hero.setPosition(width / 2, this.heroY);
+    this.rig.baseScale = heroH / this.rig.def.height;
+    this.heroX = width / 2;
+    this.heroY = height * 0.47;
     this.title.setPosition(width / 2, height * 0.56);
     this.subtitle.setPosition(width / 2, height * 0.56 + u * 10);
     this.prompt.setPosition(width / 2, height * 0.8);
@@ -85,8 +86,16 @@ export class TitleScene extends Phaser.Scene {
     });
   }
 
-  update(time) {
-    this.hero.y = this.heroY + Math.sin(time / 400) * this.scale.height * 0.012;
+  update(time, delta) {
+    // a happy little hop every few seconds
+    const cycle = (time % 3200) / 3200;
+    const hop = cycle > 0.85 ? Math.sin((cycle - 0.85) / 0.15 * Math.PI) : 0;
+    this.rig.update({
+      x: this.heroX, y: this.heroY - hop * this.scale.height * 0.06,
+      facing: 1, ground: hop === 0, moving: false, speed: 0,
+      vx: 0, vy: cycle < 0.925 ? -600 : 600, attack: -1, hurt: false,
+      squashX: 1, squashY: 1, dt: Math.min(delta, 50) / 1000, time,
+    });
     const c = players[0].controls;
     c.poll();
     if (c.pressed.jump || c.pressed.attack || c.pressed.pause) this.begin();

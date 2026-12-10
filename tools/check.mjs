@@ -72,6 +72,16 @@ for (const f of srcFiles) {
   }
 }
 
+// 6. version stamp is current (run node tools/stamp.mjs)
+{
+  const { computeVersion } = await import('./stamp.mjs');
+  const want = computeVersion();
+  let have = null;
+  try { have = JSON.parse(readFileSync(join(root, 'version.json'), 'utf8')).version; } catch (e) { /* missing */ }
+  const code = existsSync(join(root, 'src/version.js')) ? readFileSync(join(root, 'src/version.js'), 'utf8') : '';
+  if (have !== want || !code.includes(`'${want}'`)) errors.push('version stamp is out of date: run node tools/stamp.mjs');
+}
+
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):`);
   errors.forEach((e) => console.error('  - ' + e));

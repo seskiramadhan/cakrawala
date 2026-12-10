@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Garuda rig parts</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body style="margin:0;background:#000">
+<script type="module">
+// Renders each rig part of Garuda on its own (same camera, so parts line up), plus the
+// screen position of every joint. parts.py turns this into the game's atlas + rig JSON.
+import { build, makeStage, FORMS, JOINTS } from './model.js';
+const Q = new URLSearchParams(location.search);
+const S = +(Q.get('size') || 1024);
+const ry = +(Q.get('ry') ?? 0.6);
+const { renderer, scene, cam, THREE } = makeStage(S);
+
+function renderOnly(g, partName) {
+  g.traverse((o) => { if (o.isMesh) o.visible = o.userData.part === partName; });
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL('image/png');
+}
+
+function project(g, p) {
+  const v = new THREE.Vector3(...p);
+  g.updateMatrixWorld(true);
+  v.applyMatrix4(g.matrixWorld).project(cam);
+  return [(v.x + 1) / 2 * S, (1 - v.y) / 2 * S];
+}
+
+const images = {};
+const joints = {};
+// shared parts from the base form
+const base = build(FORMS.base); base.rotation.y = ry; scene.add(base);
+for (const p of ['body', 'wingNear', 'wingFar', 'footNear', 'footFar']) images[p] = renderOnly(base, p);
+for (const [k, p] of Object.entries(JOINTS)) joints[k] = project(base, p);
+scene.remove(base);
+// blink: body with closed eyes
+const blink = build(FORMS.base, { blink: true }); blink.rotation.y = ry; scene.add(blink);
+images.bodyBlink = renderOnly(blink, 'body');
+scene.remove(blink);
+// cape + crest per rune form
+for (const [k, v] of Object.entries(FORMS)) {
+  const g = build(v); g.rotation.y = ry; scene.add(g);
+  images['cape_' + k] = renderOnly(g, 'cape');
+  images['crest_' + k] = renderOnly(g, 'crest');
+  scene.remove(g);
+}
+window.OUT = { size: S, ry, images, joints };
+window.DONE = true;
+</script></body></html>

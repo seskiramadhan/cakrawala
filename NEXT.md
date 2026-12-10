@@ -6,7 +6,7 @@
 ## 🔨 Next up
 - [ ] **Ayah:** play the prototype on the real iPad and iPhone (Safari + Add to Home Screen, touch and gamepad) and note what feels off (size, speed, jump height, button spots)
 - [ ] Rune copy loop: beat a frost enemy → take its rune → Frost form attack → drop rune
-- [ ] Garuda animation frames (idle, walk, jump, attack) from `tools/sprite/` with a pose option in `garuda.html`
+- [ ] Tune Garuda's waddle with Ayah (wing/feet amounts live at the top of each pose in `src/entities/GarudaRig.js`)
 - [ ] Web Audio: first music loop (Ragnarok-like town feel, original) + hit/jump/rune sounds
 - [ ] Settings screen (language switch in-game, not only on the title)
 - [ ] Logic tests (`tests/`) for damage and rune rules, once runes exist
@@ -18,6 +18,8 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] "Update ready" button: shows when a new version is live, tap to refresh (version stamp `tools/stamp.mjs`) (10 Dec 2026)
+- [x] Garuda paper-doll rig: body, wings, feet, cape, crest rendered as parts (`tools/sprite/parts.py`), animated in code: floppy waddle, wing flaps, peck lean, blinking, springy crest and cape; rune forms swap cape + crest (10 Dec 2026)
 - [x] Playable prototype: Garuda walks, jumps, flap-jumps, pecks Storm Puffs on the Cloud Kingdom; touch buttons, gamepad, keyboard; pause; EN/ID with switch on the title; rotate screen; Add to Home Screen manifest (10 Dec 2026)
 - [x] Project skeleton: `index.html`, manifest, Phaser 4.2.1 in `lib/`, `src/` folders, `lang/`, `data/`, data checker (`tools/check.mjs`), screenshot test (`tests/screens.py`) (10 Dec 2026)
 - [x] Decided: free, for fun, all rights reserved (`LICENSE`) (10 Dec 2026)

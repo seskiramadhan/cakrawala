@@ -10,5 +10,7 @@
   "pause.resume": "Tap to continue",
   "rotate.message": "Turn your device sideways to play",
   "island.cloudKingdom": "Cloud Kingdom",
-  "enemy.stormPuff": "Storm Puff"
+  "enemy.stormPuff": "Storm Puff",
+  "update.ready": "✨ New version! Tap to update",
+  "update.loading": "Updating…"
 }

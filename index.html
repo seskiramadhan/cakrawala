@@ -37,6 +37,18 @@
     @media (orientation: portrait) {
       body.touch #rotate { display: flex; }
     }
+    #update {
+      position: fixed; z-index: 15; top: calc(env(safe-area-inset-top) + 12px); left: 50%;
+      transform: translateX(-50%);
+      border: 3px solid #fff; border-radius: 999px; padding: 10px 22px;
+      background: #f5a93a; color: #1f2a44; box-shadow: 0 4px 0 #c46a12, 0 6px 16px rgba(31,42,68,.25);
+      font: 700 18px ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+      cursor: pointer; touch-action: manipulation; animation: pop .4s ease-out, wiggle 2.4s 1s ease-in-out infinite;
+    }
+    #update[hidden] { display: none; }
+    #update:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 1px 0 #c46a12; }
+    @keyframes pop { from { transform: translateX(-50%) scale(.3); } to { transform: translateX(-50%) scale(1); } }
+    @keyframes wiggle { 0%, 90%, 100% { rotate: 0deg; } 93% { rotate: -4deg; } 96% { rotate: 4deg; } }
     #error {
       display: none; position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20;
       background: #fff; color: #b00020; padding: 8px 12px; border-radius: 8px;
@@ -47,6 +59,7 @@
 <body>
   <div id="game"></div>
   <div id="rotate"><div class="phone"></div><div id="rotate-text"></div></div>
+  <button id="update" type="button" hidden></button>
   <div id="error"></div>
   <script>
     if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
