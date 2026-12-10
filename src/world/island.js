@@ -1,6 +1,8 @@
 // Builds an island screen from its data file (data/islands/*.json):
 // a cloud floor plus floating cloud platforms you can jump up through.
 
+import { bakeGraphics } from './bake.js';
+
 const CLOUD = 0xffffff;
 const CLOUD_SHADE = 0xe4e6fb;
 const CLOUD_EDGE = 0xc9c6ef;
@@ -73,5 +75,7 @@ export function buildIsland(scene, data) {
     b.checkCollision.right = false;
   });
 
-  return { graphics: g, solids, oneWay };
+  // draw once into pictures (fast on phones)
+  bakeGraphics(scene, g, { x: 0, y: 0, w: data.width, h: data.height }, 5);
+  return { solids, oneWay };
 }

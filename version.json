@@ -1,5 +1,5 @@
 {
- "version": "e61cfdab87",
+ "version": "f7cd1b4807",
  "files": [
   "index.html",
   "manifest.webmanifest",
@@ -25,6 +25,7 @@
   "src/systems/combat.js",
   "src/ui/style.js",
   "src/ui/touchButtons.js",
+  "src/world/bake.js",
   "src/world/buildings.js",
   "src/world/island.js",
   "lang/en.json",

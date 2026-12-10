@@ -20,6 +20,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Fix lag on iPhone: ground, clouds and buildings are drawn once into pictures (`src/world/bake.js`) instead of rebuilt every frame (frame cost 10.2 ms → 1.8 ms) (10 Dec 2026)
 - [x] Nest village (first version): Garuda's eggshell nest + quest board, 4 clan plots (Rune Shrine/Celepuk, Shop/Murai, Healer/Bangau, Arena/Elang), 4 clan birds to talk to, signpost and walk-through exits to and from the Cloud Kingdom, talk button on touch, versioned save. Preview with every building: `?village=full` (10 Dec 2026)
 - [x] "Update ready" button: shows when a new version is live, tap to refresh (version stamp `tools/stamp.mjs`) (10 Dec 2026)
 - [x] Garuda paper-doll rig: body, wings, feet, cape, crest rendered as parts (`tools/sprite/parts.py`), animated in code: floppy waddle, wing flaps, peck lean, blinking, springy crest and cape; rune forms swap cape + crest (10 Dec 2026)

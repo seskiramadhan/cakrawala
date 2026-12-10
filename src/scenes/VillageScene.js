@@ -3,6 +3,7 @@
 
 import { WorldScene } from './WorldScene.js';
 import { BUILDINGS, plot, signpost, shrineCrystal } from '../world/buildings.js';
+import { bakeGraphics } from '../world/bake.js';
 import { villageBuilt } from '../core/save.js';
 import { players } from '../core/players.js';
 import { t } from '../core/i18n.js';
@@ -35,6 +36,8 @@ export class VillageScene extends WorldScene {
       const h = signpost(g, s.x, gy);
       this.talkables.push({ x: s.x, top: gy - h, lines: s.talk, name: null });
     }
+
+    bakeGraphics(this, g, { x: 0, y: 0, w: place.width, h: place.height }, 6);
 
     this.birds = place.npcs.map((n) => {
       const img = this.add.image(n.x, gy + 6, `bird-${n.id}`).setOrigin(0.5, 1).setScale(0.82).setDepth(9);

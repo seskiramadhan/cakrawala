@@ -51,3 +51,6 @@ tests/       automatic checks
 
 ## Team (later)
 Like Matematika SD, add agents (level design, art, music) only when there is enough repeat work. Not before.
+
+## Performance rule
+Never leave big `Graphics` drawings live: Phaser rebuilds their shapes every frame, which is slow on phones. Draw static scenery once, then bake it with `bakeGraphics()` (`src/world/bake.js`) into picture strips. Small UI graphics that change rarely are fine.
