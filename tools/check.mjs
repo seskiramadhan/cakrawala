@@ -50,6 +50,33 @@ for (const file of readdirSync(join(root, 'data/islands')).filter((f) => f.endsW
   }
 }
 
+// 3b. village + every text key used anywhere in data, and exits lead to known places
+const SCENES = new Set(['Village', 'Island']);
+const dataFiles = ['data/village.json', ...readdirSync(join(root, 'data/islands')).map((f) => `data/islands/${f}`), 'data/enemies.json'];
+for (const f of dataFiles) {
+  const scan = (v) => {
+    if (typeof v === 'string' && /^[a-z]+(\.[A-Za-z0-9]+)+$/.test(v) && !hasText(v)) errors.push(`${f}: text key "${v}" not in lang files`);
+    else if (Array.isArray(v)) v.forEach(scan);
+    else if (v && typeof v === 'object') Object.values(v).forEach(scan);
+  };
+  const d = read(f);
+  scan(d);
+  for (const e of d.exits || []) {
+    if (!SCENES.has(e.to)) errors.push(`${f}: exit "${e.id}" goes to unknown place "${e.to}"`);
+    if (e.x < 0 || e.x > d.width) errors.push(`${f}: exit "${e.id}" is outside the map`);
+  }
+}
+{
+  const v = read('data/village.json');
+  if (!existsSync(join(root, `assets/backgrounds/${v.background}.svg`))) errors.push(`data/village.json: background "${v.background}" not found`);
+  const buildIds = new Set(['nest', 'questBoard', 'runeShrine', 'shop', 'healer', 'arena']);
+  for (const b of v.buildings) {
+    if (!buildIds.has(b.id)) errors.push(`data/village.json: unknown building "${b.id}"`);
+    if (b.clan && !['celepuk', 'elang', 'murai', 'bangau'].includes(b.clan)) errors.push(`data/village.json: unknown clan "${b.clan}"`);
+    if (b.clan && !b.plotTalk) errors.push(`data/village.json: building "${b.id}" needs plotTalk`);
+  }
+}
+
 // 4. files the game needs
 for (const f of ['index.html', 'manifest.webmanifest', 'lib/phaser.min.js', 'assets/sprites/garuda-base.png']) {
   if (!existsSync(join(root, f))) errors.push(`missing file: ${f}`);

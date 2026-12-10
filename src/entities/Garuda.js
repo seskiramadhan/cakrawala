@@ -3,6 +3,9 @@
 
 import { GarudaRig } from './GarudaRig.js';
 
+// Input used while Garuda is frozen (talking, leaving a place): nothing pressed.
+const NO_INPUT = { down: {}, pressed: {}, released: {} };
+
 export const GARUDA = {
   height: 112,          // shown height in world units
   bodyW: 74, bodyH: 92,
@@ -42,7 +45,8 @@ export class Garuda {
     this.hitThisSwing = new Set();
     this.hurtT = 0;
     this.wasOnGround = false;
-    this.walkPhase = 0;
+    this.frozen = false;        // true while talking or leaving a place
+    this.attackLocked = false;  // true when the action button means "talk" instead of "peck"
   }
 
   get x() { return this.body.x; }
@@ -60,7 +64,7 @@ export class Garuda {
 
   update(dt) {
     const C = GARUDA;
-    const a = this.player.controls;
+    const a = this.frozen ? NO_INPUT : this.player.controls;
     const b = this.body.body;
     const ms = dt * 1000;
     const ground = this.onGround;
@@ -104,7 +108,7 @@ export class Garuda {
 
     // attack
     this.attackCool = Math.max(0, this.attackCool - ms);
-    if (a.pressed.attack && !this.attacking && this.attackCool <= 0) {
+    if (a.pressed.attack && !this.attackLocked && !this.attacking && this.attackCool <= 0) {
       this.attackT = 0;
       this.hitThisSwing.clear();
       if (dir !== 0) this.facing = dir;

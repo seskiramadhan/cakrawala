@@ -4,6 +4,7 @@
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
+- [ ] **Ayah:** review the nest village (look, names, what the clans say, building spots)
 - [ ] **Ayah:** play the prototype on the real iPad and iPhone (Safari + Add to Home Screen, touch and gamepad) and note what feels off (size, speed, jump height, button spots)
 - [ ] Rune copy loop: beat a frost enemy → take its rune → Frost form attack → drop rune
 - [ ] Tune Garuda's waddle with Ayah (wing/feet amounts live at the top of each pose in `src/entities/GarudaRig.js`)
@@ -12,12 +13,14 @@
 - [ ] Logic tests (`tests/`) for damage and rune rules, once runes exist
 
 ## 🗂 Later
-- [ ] Nest village hub (grows as you help clans)
+- [ ] Village growth: clan reputation from quests/bounties builds the plots (save already tracks `clans` and `village.built`)
+- [ ] Quest board with real jobs from the clans
 - [ ] First island map with 2–3 screens and a mini dungeon
 - [ ] Save game (localStorage)
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Nest village (first version): Garuda's eggshell nest + quest board, 4 clan plots (Rune Shrine/Celepuk, Shop/Murai, Healer/Bangau, Arena/Elang), 4 clan birds to talk to, signpost and walk-through exits to and from the Cloud Kingdom, talk button on touch, versioned save. Preview with every building: `?village=full` (10 Dec 2026)
 - [x] "Update ready" button: shows when a new version is live, tap to refresh (version stamp `tools/stamp.mjs`) (10 Dec 2026)
 - [x] Garuda paper-doll rig: body, wings, feet, cape, crest rendered as parts (`tools/sprite/parts.py`), animated in code: floppy waddle, wing flaps, peck lean, blinking, springy crest and cape; rune forms swap cape + crest (10 Dec 2026)
 - [x] Playable prototype: Garuda walks, jumps, flap-jumps, pecks Storm Puffs on the Cloud Kingdom; touch buttons, gamepad, keyboard; pause; EN/ID with switch on the title; rotate screen; Add to Home Screen manifest (10 Dec 2026)

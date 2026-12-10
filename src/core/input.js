@@ -23,6 +23,7 @@ const PADMAP = {
 const STICK_DEAD = 0.35;
 
 const keysDown = new Set();
+const keysTapped = new Set(); // pressed since the last poll, so a very quick tap is never lost
 let keyboardReady = false;
 
 function setupKeyboard() {
@@ -31,6 +32,7 @@ function setupKeyboard() {
   window.addEventListener('keydown', (e) => {
     const action = KEYMAP[e.code];
     if (!action) return;
+    if (!e.repeat) keysTapped.add(action);
     keysDown.add(action);
     e.preventDefault();
   });
@@ -75,7 +77,7 @@ export class Controls {
   poll() {
     const pad = this.readPad();
     ACTIONS.forEach((a) => {
-      const k = keysDown.has(a);
+      const k = keysDown.has(a) || keysTapped.has(a);
       const p = !!pad[a];
       const t = !!this.touch[a];
       const now = k || p || t;
@@ -84,5 +86,6 @@ export class Controls {
       this.released[a] = !now && this.down[a];
       this.down[a] = now;
     });
+    keysTapped.clear();
   }
 }

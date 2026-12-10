@@ -1,0 +1,32 @@
+{
+  "name": "village.name",
+  "background": "village-sky",
+  "width": 2600,
+  "height": 720,
+  "groundY": 600,
+  "start": { "x": 470, "y": 500 },
+  "platforms": [
+    { "x": 560, "y": 430, "w": 170 },
+    { "x": 1580, "y": 440, "w": 170 }
+  ],
+  "buildings": [
+    { "id": "nest", "x": 300, "clan": null, "talk": ["building.nest.1", "building.nest.2"] },
+    { "id": "questBoard", "x": 820, "clan": null, "talk": ["building.questBoard.1"] },
+    { "id": "runeShrine", "x": 1110, "clan": "celepuk", "talk": ["building.runeShrine.1"], "plotTalk": ["plot.runeShrine"] },
+    { "id": "shop", "x": 1440, "clan": "murai", "talk": ["building.shop.1"], "plotTalk": ["plot.shop"] },
+    { "id": "healer", "x": 1880, "clan": "bangau", "talk": ["building.healer.1"], "plotTalk": ["plot.healer"] },
+    { "id": "arena", "x": 2230, "clan": "elang", "talk": ["building.arena.1"], "plotTalk": ["plot.arena"] }
+  ],
+  "npcs": [
+    { "id": "celepuk", "x": 980, "talk": ["npc.celepuk.1", "npc.celepuk.2"] },
+    { "id": "murai", "x": 1300, "talk": ["npc.murai.1", "npc.murai.2"] },
+    { "id": "bangau", "x": 1745, "talk": ["npc.bangau.1", "npc.bangau.2"] },
+    { "id": "elang", "x": 2080, "talk": ["npc.elang.1", "npc.elang.2"] }
+  ],
+  "signs": [
+    { "id": "toIsland", "x": 2470, "talk": ["sign.toIsland"] }
+  ],
+  "exits": [
+    { "id": "island", "x": 2550, "spawnX": 2380, "to": "Island", "toEntry": "village" }
+  ]
+}

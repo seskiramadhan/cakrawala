@@ -49,7 +49,8 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `art/concept/` | Concept art: Garuda forms, Cloud Kingdom background (SVG) |
 | `tools/sprite/` | Garuda three.js model and render scripts |
 | `index.html`, `src/` | The game (Phaser 4, ES modules, no build). Structure in `docs/arsitektur.md` |
-| `data/`, `lang/` | Enemies, islands (JSON) and all game text (EN/ID) |
+| `data/`, `lang/` | Enemies, islands, village (JSON) and all game text (EN/ID) |
+| `tools/backdrops.py` | Makes game backdrops from the concept SVG (village sky without storm puffs) |
 | `tools/check.mjs`, `tests/screens.py` | Checks to run before every push |
 
 ## Run and check

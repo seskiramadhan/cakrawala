@@ -60,6 +60,13 @@ export class TouchButtons {
     if (changed) this.draw();
   }
 
+  setActionIcon(icon) {
+    const b = this.buttons.find((x) => x.action === 'attack');
+    if (b.icon === icon) return;
+    b.icon = icon;
+    this.draw();
+  }
+
   release() {
     this.buttons.forEach((b) => { b.down = false; this.controls.touch[b.action] = false; });
     this.draw();
@@ -96,6 +103,13 @@ function drawIcon(g, icon, x, y, s) {
   if (icon === 'jump') {
     g.fillTriangle(x, y - s, x - s, y + s * 0.1, x + s, y + s * 0.1);
     g.fillRect(x - s * 0.35, y, s * 0.7, s * 0.9);
+  }
+  if (icon === 'talk') {
+    // speech bubble with three dots
+    g.fillRoundedRect(x - s, y - s * 0.75, s * 2, s * 1.3, s * 0.45);
+    g.fillTriangle(x - s * 0.5, y + s * 0.4, x - s * 0.1, y + s * 0.4, x - s * 0.65, y + s * 0.95);
+    g.fillStyle(0xffffff, 1);
+    for (const dx of [-0.5, 0, 0.5]) g.fillCircle(x + dx * s, y - s * 0.1, s * 0.15);
   }
   if (icon === 'peck') {
     // a little burst

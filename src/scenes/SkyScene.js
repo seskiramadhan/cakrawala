@@ -13,6 +13,12 @@ export class SkyScene extends Phaser.Scene {
     this.events.once('shutdown', () => this.scale.off('resize', this.layout, this));
   }
 
+  setBackground(key) {
+    if (!this.bg || this.bg.texture.key === key || !this.textures.exists(key)) return;
+    this.bg.setTexture(key);
+    this.layout();
+  }
+
   layout() {
     const { width, height } = this.scale;
     const tex = this.bg.texture.getSourceImage();

@@ -50,6 +50,16 @@ Clan reputation unlocks quests and village buildings. No clan locks you out of a
 ## Nest village (hub)
 Starts as one nest. Helping clans adds buildings: rune shrine, shop, quest board, healer, arena, decorations. The village is where new events start.
 
+First version (built): Garuda's home is the **big eggshell he hatched from**, sitting in a twig nest, next to the quest board. Four plots wait for clan buildings, each with its clan bird standing nearby:
+| Plot | Clan | Building |
+|---|---|---|
+| 1 | Wangsa Celepuk (owl) | Rune Shrine: stone arch with a floating rune crystal |
+| 2 | Wangsa Murai (magpie) | Shop: blue-and-white striped stall |
+| 3 | Wangsa Bangau (crane) | Healer's Tent: round white tent with a red top |
+| 4 | Wangsa Elang (hawk) | Arena: sand ring with gold flags |
+
+The right edge leads to the Cloud Kingdom (signpost); the island's left edge leads home. The village sky has no storm puffs: it is the safe place.
+
 ## Replayability (why it has no hard ending)
 - Islands with random events and rotating bounties.
 - Dungeons with harder tiers.

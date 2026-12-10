@@ -5,7 +5,7 @@
   "height": 720,
   "groundY": 600,
   "start": {
-    "x": 220,
+    "x": 170,
     "y": 500
   },
   "platforms": [
@@ -50,6 +50,15 @@
       "type": "stormPuff",
       "x": 1810,
       "y": 260
+    }
+  ],
+  "exits": [
+    {
+      "id": "village",
+      "x": 50,
+      "spawnX": 170,
+      "to": "Village",
+      "toEntry": "island"
     }
   ]
 }

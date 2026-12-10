@@ -5,6 +5,7 @@ import { BootScene } from './scenes/BootScene.js';
 import { SkyScene } from './scenes/SkyScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
 import { IslandScene } from './scenes/IslandScene.js';
+import { VillageScene } from './scenes/VillageScene.js';
 import { HudScene } from './scenes/HudScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
 
@@ -29,7 +30,7 @@ async function start() {
     input: { activePointers: 4 },
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 2000 }, debug: false } },
     render: { antialias: true, roundPixels: false },
-    scene: [BootScene, SkyScene, TitleScene, IslandScene, HudScene, PauseScene],
+    scene: [BootScene, SkyScene, TitleScene, VillageScene, IslandScene, HudScene, PauseScene],
   });
   watchResize(game);
   window.__game = game; // handy for tests and debugging

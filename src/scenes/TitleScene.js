@@ -9,6 +9,7 @@ export class TitleScene extends Phaser.Scene {
 
   create() {
     this.registry.set('skyProgress', 0.5);
+    this.scene.get('Sky').setBackground('bg-village-sky');
     const isTouch = document.body.classList.contains('touch');
 
     this.rig = new GarudaRig(this, 0, 0, 100);
@@ -106,7 +107,7 @@ export class TitleScene extends Phaser.Scene {
     this.started = true;
     this.cameras.main.fadeOut(250, 255, 255, 255);
     this.cameras.main.once('camerafadeoutcomplete', () => {
-      this.scene.start('Island', { island: 'island-cloud-kingdom' });
+      this.scene.start('Village', { place: 'village' });
     });
   }
 }

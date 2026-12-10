@@ -6,7 +6,8 @@ import { FONT } from '../ui/style.js';
 export class PauseScene extends Phaser.Scene {
   constructor() { super('Pause'); }
 
-  create() {
+  create(data) {
+    this.world = data?.world || 'Island';
     this.dim = this.add.graphics();
     this.title = this.add.text(0, 0, t('pause.title'), FONT.banner).setOrigin(0.5);
     this.prompt = this.add.text(0, 0, t('pause.resume'), { ...FONT.body, color: '#ffffff' }).setOrigin(0.5);
@@ -36,7 +37,7 @@ export class PauseScene extends Phaser.Scene {
   resume() {
     if (this.closing) return;
     this.closing = true;
-    this.scene.resume('Island');
+    this.scene.resume(this.world);
     this.scene.stop();
   }
 }

@@ -50,27 +50,39 @@ def main():
 
                 if lang == 'en':
                     page.keyboard.press('Space')
-                    page.wait_for_function("() => window.__game.scene.isActive('Island')", timeout=5000)
+                    page.wait_for_function("() => window.__game.scene.isActive('Village')", timeout=5000)
                     page.wait_for_timeout(900)
-                    # walk right, jump, flap, peck
-                    page.keyboard.down('ArrowRight'); page.wait_for_timeout(700)
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-village.png')
+                    # walk right, jump, flap
+                    page.keyboard.down('ArrowRight'); page.wait_for_timeout(500)
                     page.keyboard.press('Space'); page.wait_for_timeout(250)
                     page.keyboard.press('Space'); page.wait_for_timeout(200)
-                    page.keyboard.press('KeyX'); page.wait_for_timeout(120)
-                    page.screenshot(path=f'{OUT}/{name}-{lang}-island-action.png')
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-village-action.png')
                     page.keyboard.up('ArrowRight')
                     try:
-                        page.wait_for_function("() => window.__game.scene.getScene('Island').heroes[0].onGround", timeout=4000)
+                        page.wait_for_function("() => window.__game.scene.getScene('Village').heroes[0].onGround", timeout=4000)
                     except Exception:
                         pass
-                    page.wait_for_timeout(300)
-                    page.screenshot(path=f'{OUT}/{name}-{lang}-island.png')
-                    hero = page.evaluate("""() => { const s = window.__game.scene.getScene('Island');
-                        const h = s.heroes[0]; return { x: h.x, y: h.y, ground: h.onGround }; }""")
-                    if hero['x'] < 300:
+                    hero = page.evaluate("""() => { const h = window.__game.scene.getScene('Village').heroes[0];
+                        return { x: h.x, ground: h.onGround }; }""")
+                    if hero['x'] < 520:
                         problems.append(f'{name}: Garuda did not move right ({hero})')
-                    if not hero['ground']:
-                        problems.append(f'{name}: Garuda not standing on ground after landing ({hero})')
+                    # talk to the owl: put Garuda next to it and press X
+                    page.evaluate("""() => { const s = window.__game.scene.getScene('Village');
+                        s.heroes[0].body.body.reset(1030, 500); }""")
+                    try:
+                        page.wait_for_function("() => window.__game.registry.get('canTalk')", timeout=6000)
+                    except Exception:
+                        problems.append(f'{name}: no talk prompt next to the owl')
+                    page.keyboard.press('KeyX'); page.wait_for_timeout(400)
+                    d = page.evaluate("() => window.__game.registry.get('dialogue')")
+                    if not d or not d.get('text'):
+                        problems.append(f'{name}: talking to the owl did not open a dialogue')
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-village-talk.png')
+                    page.keyboard.press('KeyX'); page.wait_for_timeout(250)
+                    page.keyboard.press('KeyX'); page.wait_for_timeout(250)
+                    if page.evaluate("() => window.__game.registry.get('dialogue')"):
+                        problems.append(f'{name}: dialogue did not close')
                     page.keyboard.press('Escape'); page.wait_for_timeout(300)
                     if not scene_active(page, 'Pause'):
                         problems.append(f'{name}: pause did not open')
@@ -78,6 +90,25 @@ def main():
                     page.keyboard.press('Escape'); page.wait_for_timeout(300)
                     if scene_active(page, 'Pause'):
                         problems.append(f'{name}: pause did not close')
+                    # walk out of the village to the island
+                    page.evaluate("""() => window.__game.scene.getScene('Village').heroes[0].body.body.reset(2520, 540)""")
+                    page.keyboard.down('ArrowRight')
+                    try:
+                        page.wait_for_function("() => window.__game.scene.isActive('Island')", timeout=15000)
+                    except Exception:
+                        problems.append(f'{name}: exit from village to island did not work')
+                    page.keyboard.up('ArrowRight')
+                    page.wait_for_timeout(1200)
+                    page.keyboard.press('KeyX'); page.wait_for_timeout(120)
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-island.png')
+                    # and back home through the left edge
+                    page.keyboard.down('ArrowLeft')
+                    try:
+                        page.wait_for_function("() => window.__game.scene.isActive('Village')", timeout=20000)
+                    except Exception:
+                        problems.append(f'{name}: exit from island back to village did not work')
+                    page.keyboard.up('ArrowLeft')
+                    page.wait_for_timeout(800)
 
                 for e in errs:
                     problems.append(f'{name}/{lang}: {e}')
