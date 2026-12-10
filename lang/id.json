@@ -1,0 +1,14 @@
+{
+  "title.name": "Cakrawala",
+  "title.subtitle": "Sang Garuda",
+  "title.start": "Ketuk untuk mulai",
+  "title.startKeys": "Tekan Spasi atau ketuk untuk mulai",
+  "title.language": "Bahasa",
+  "controls.keys": "← → jalan · Spasi lompat · X patuk · Esc jeda",
+  "controls.touch": "◀ ▶ jalan · ⬆ lompat · ✸ patuk",
+  "pause.title": "Jeda",
+  "pause.resume": "Ketuk untuk lanjut",
+  "rotate.message": "Miringkan perangkatmu untuk bermain",
+  "island.cloudKingdom": "Kerajaan Awan",
+  "enemy.stormPuff": "Puff Badai"
+}

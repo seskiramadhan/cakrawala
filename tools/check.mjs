@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// Data checker: run before every push.  node tools/check.mjs
+// - lang/en.json and lang/id.json have the same keys, no empty text
+// - every text key used in data files exists
+// - island maps only use known enemy types; enemies only use known runes
+// - files the game loads exist
+
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const errors = [];
+const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+
+// 1. languages
+const langs = { en: read('lang/en.json'), id: read('lang/id.json') };
+const keys = Object.fromEntries(Object.entries(langs).map(([k, v]) => [k, new Set(Object.keys(v))]));
+for (const [a, b] of [['en', 'id'], ['id', 'en']]) {
+  for (const k of keys[a]) if (!keys[b].has(k)) errors.push(`lang/${b}.json is missing "${k}"`);
+}
+for (const [code, table] of Object.entries(langs)) {
+  for (const [k, v] of Object.entries(table)) if (typeof v !== 'string' || !v.trim()) errors.push(`lang/${code}.json "${k}" is empty`);
+}
+const hasText = (k) => keys.en.has(k);
+
+// 2. enemies
+const enemies = read('data/enemies.json');
+const runes = existsSync(join(root, 'data/runes.json')) ? read('data/runes.json') : {};
+for (const [id, e] of Object.entries(enemies)) {
+  if (!hasText(e.name)) errors.push(`enemy "${id}": text key "${e.name}" not in lang files`);
+  for (const f of ['hp', 'speed', 'patrol', 'knockback', 'respawnMs']) {
+    if (typeof e[f] !== 'number' || e[f] < 0) errors.push(`enemy "${id}": "${f}" must be a number >= 0`);
+  }
+  if (e.rune != null && !runes[e.rune]) errors.push(`enemy "${id}": unknown rune "${e.rune}"`);
+}
+
+// 3. islands
+for (const file of readdirSync(join(root, 'data/islands')).filter((f) => f.endsWith('.json'))) {
+  const isl = read(`data/islands/${file}`);
+  const where = `data/islands/${file}`;
+  if (!hasText(isl.name)) errors.push(`${where}: text key "${isl.name}" not in lang files`);
+  if (!existsSync(join(root, `assets/backgrounds/${isl.background}.svg`))) errors.push(`${where}: background "${isl.background}" not found`);
+  for (const e of isl.enemies || []) {
+    if (!enemies[e.type]) errors.push(`${where}: unknown enemy type "${e.type}"`);
+    if (e.x < 0 || e.x > isl.width) errors.push(`${where}: enemy at x=${e.x} is outside the island`);
+  }
+  for (const p of isl.platforms || []) {
+    if (p.x < 0 || p.x + p.w > isl.width || p.y > isl.groundY) errors.push(`${where}: platform at x=${p.x} is outside the island`);
+  }
+}
+
+// 4. files the game needs
+for (const f of ['index.html', 'manifest.webmanifest', 'lib/phaser.min.js', 'assets/sprites/garuda-base.png']) {
+  if (!existsSync(join(root, f))) errors.push(`missing file: ${f}`);
+}
+
+// 5. no hard-coded text: setText / add.text must not get a plain string literal with letters
+const srcFiles = [];
+const walk = (d) => readdirSync(join(root, d), { withFileTypes: true }).forEach((x) => {
+  const p = `${d}/${x.name}`;
+  if (x.isDirectory()) walk(p); else if (p.endsWith('.js')) srcFiles.push(p);
+});
+walk('src');
+for (const f of srcFiles) {
+  const code = readFileSync(join(root, f), 'utf8');
+  const re = /(setText|add\.text\([^,]+,[^,]+),\s*'([^']*[A-Za-z][^']*)'/g;
+  let m;
+  while ((m = re.exec(code))) errors.push(`${f}: hard-coded text '${m[2]}' (use t('key'))`);
+  for (const k of code.matchAll(/\bt\('([^']+)'\)/g)) {
+    if (!hasText(k[1])) errors.push(`${f}: text key "${k[1]}" not in lang files`);
+  }
+}
+
+if (errors.length) {
+  console.error(`✗ ${errors.length} problem(s):`);
+  errors.forEach((e) => console.error('  - ' + e));
+  process.exit(1);
+}
+console.log(`✓ data check passed (${keys.en.size} text keys, ${Object.keys(enemies).length} enemy types, ${srcFiles.length} source files)`);

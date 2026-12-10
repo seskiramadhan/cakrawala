@@ -4,12 +4,12 @@
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
-- [ ] Project skeleton per `docs/arsitektur.md`: `index.html`, `manifest.webmanifest`, `lib/phaser.min.js` 4.2.1 + LICENSE, `src/` folders, `lang/en.json` + `id.json`, data checker
-- [ ] Playable prototype, one screen (iPad + iPhone landscape, touch buttons, gamepad, keyboard, Add to Home Screen manifest, EN/ID text files + language switch): Garuda walks, jumps, attacks on the Cloud Kingdom background (`art/concept/cloud-kingdom.svg`)
+- [ ] **Ayah:** play the prototype on the real iPad and iPhone (Safari + Add to Home Screen, touch and gamepad) and note what feels off (size, speed, jump height, button spots)
 - [ ] Rune copy loop: beat a frost enemy → take its rune → Frost form attack → drop rune
 - [ ] Garuda animation frames (idle, walk, jump, attack) from `tools/sprite/` with a pose option in `garuda.html`
 - [ ] Web Audio: first music loop (Ragnarok-like town feel, original) + hit/jump/rune sounds
-- [ ] Turn on GitHub Pages (Settings › Pages › branch `master`, folder `/`) once there is an `index.html`
+- [ ] Settings screen (language switch in-game, not only on the title)
+- [ ] Logic tests (`tests/`) for damage and rune rules, once runes exist
 
 ## 🗂 Later
 - [ ] Nest village hub (grows as you help clans)
@@ -18,6 +18,8 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Playable prototype: Garuda walks, jumps, flap-jumps, pecks Storm Puffs on the Cloud Kingdom; touch buttons, gamepad, keyboard; pause; EN/ID with switch on the title; rotate screen; Add to Home Screen manifest (10 Dec 2026)
+- [x] Project skeleton: `index.html`, manifest, Phaser 4.2.1 in `lib/`, `src/` folders, `lang/`, `data/`, data checker (`tools/check.mjs`), screenshot test (`tests/screens.py`) (10 Dec 2026)
 - [x] Decided: free, for fun, all rights reserved (`LICENSE`) (10 Dec 2026)
 - [x] Decided: Phaser 4 (4.2.1), architecture in `docs/arsitektur.md` (10 Dec 2026)
 - [x] Decided: English + Indonesian from day one, Wangsa clan names (10 Dec 2026)

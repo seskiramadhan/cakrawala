@@ -1,0 +1,14 @@
+{
+  "title.name": "Cakrawala",
+  "title.subtitle": "Sang Garuda",
+  "title.start": "Tap to start",
+  "title.startKeys": "Press Space or tap to start",
+  "title.language": "Language",
+  "controls.keys": "← → move · Space jump · X peck · Esc pause",
+  "controls.touch": "◀ ▶ move · ⬆ jump · ✸ peck",
+  "pause.title": "Paused",
+  "pause.resume": "Tap to continue",
+  "rotate.message": "Turn your device sideways to play",
+  "island.cloudKingdom": "Cloud Kingdom",
+  "enemy.stormPuff": "Storm Puff"
+}

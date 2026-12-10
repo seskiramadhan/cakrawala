@@ -1,0 +1,11 @@
+{
+  "stormPuff": {
+    "name": "enemy.stormPuff",
+    "hp": 3,
+    "speed": 60,
+    "patrol": 160,
+    "knockback": 380,
+    "rune": null,
+    "respawnMs": 2500
+  }
+}

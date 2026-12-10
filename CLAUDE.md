@@ -48,6 +48,13 @@ See `tools/sprite/README.md`. Short version: `npm install` → `python3 capture.
 | `docs/arsitektur.md` | Code architecture, folder structure, checks, growth stages |
 | `art/concept/` | Concept art: Garuda forms, Cloud Kingdom background (SVG) |
 | `tools/sprite/` | Garuda three.js model and render scripts |
+| `index.html`, `src/` | The game (Phaser 4, ES modules, no build). Structure in `docs/arsitektur.md` |
+| `data/`, `lang/` | Enemies, islands (JSON) and all game text (EN/ID) |
+| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push |
+
+## Run and check
+- Play locally: `python3 -m http.server 8000` in the repo, open `http://localhost:8000`.
+- Before every push: `node tools/check.mjs` and `python3 tests/screens.py` (needs Playwright Chromium; screenshots in `tests/out/`, not committed).
 
 ## Git
 - Commit small, on `master`. When a piece of work is done: update `NEXT.md`, commit, push.

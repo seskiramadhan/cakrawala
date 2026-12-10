@@ -4,7 +4,7 @@ A cute side-scrolling adventure across an open sky world. Play as Garuda, a roun
 
 ![Garuda](art/concept/garuda-base.png)
 
-**Status:** early design. Runs in the browser (coming soon on GitHub Pages).
+**Status:** first playable prototype. Play in the browser: https://seskiramadhan.github.io/cakrawala/ (best on iPad: Share › Add to Home Screen).
 
 - Design: [docs/desain.md](docs/desain.md)
 - Sprite tools: [tools/sprite/](tools/sprite/)

@@ -1,0 +1,10 @@
+{
+  "name": "cakrawala",
+  "private": true,
+  "description": "Cakrawala: Sang Garuda. No build step: open index.html through any static server.",
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}
