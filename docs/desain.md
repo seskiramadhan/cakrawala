@@ -96,3 +96,10 @@ English and Bahasa Indonesia from day one: text files `lang/en.json`, `lang/id.j
 - Phaser 4, plain JavaScript, no build step (see `docs/arsitektur.md`).
 - Hosted on GitHub Pages from `master`.
 - Save in localStorage.
+
+## Sound (decided, not built yet)
+Style **A: music-box / soft chiptune with a warm touch**: soft bells, plucked notes and a flute-like lead, all made in code (Web Audio), original melodies.
+- **Sound effects first:** jump, flap, peck, land, hit, pop, bump, talk chirps (each clan bird its own voice), map open, flying, arrival, button taps.
+- **Themes per place:** Nest Village = cosy 3/4 waltz town tune; Cloud Kingdom = bouncy adventure; Sky Map = dreamy and floaty; Title = happy Garuda theme. New islands get their own theme.
+- A 🔊 on/off button. Safari plays sound only after the first tap (the title tap).
+- Open: play through the iPhone silent switch or respect it (see `NEXT.md`).

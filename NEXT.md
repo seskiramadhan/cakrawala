@@ -1,6 +1,7 @@
 # NEXT — Pending work
 
 ## ❓ Open decisions (Ayah)
+- [ ] **Sound + iPhone silent switch:** play game sound even when the silent switch is on, or respect it?
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
@@ -8,7 +9,7 @@
 - [ ] **Ayah:** play the prototype on the real iPad and iPhone (Safari + Add to Home Screen, touch and gamepad) and note what feels off (size, speed, jump height, button spots)
 - [ ] Rune copy loop: beat a frost enemy → take its rune → Frost form attack → drop rune
 - [ ] Tune Garuda's waddle with Ayah (wing/feet amounts live at the top of each pose in `src/entities/GarudaRig.js`)
-- [ ] Web Audio: first music loop (Ragnarok-like town feel, original) + hit/jump/rune sounds
+- [ ] **Sound (style A decided, not started):** `src/core/audio.js` with Web Audio. 1) Sound effects: jump boing, flap fwip, peck tik, land puff, hit bonk, Storm Puff pop, bump oof, talk chirp blips (different per clan bird), map whoosh, flying flutter, arrival chime, button taps. 2) Village theme: cosy 3/4 waltz, music-box/soft chiptune with soft bells, plucked notes, flute-like lead. 3) Cloud Kingdom (bouncy), Sky Map (dreamy), Title (happy Garuda theme). 4) 🔊 on/off button (HUD + title), remembered in localStorage
 - [ ] Settings screen (language switch in-game, not only on the title)
 - [ ] Logic tests (`tests/`) for damage and rune rules, once runes exist
 
@@ -22,6 +23,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Decided: sound style A (music-box / soft chiptune, warm touch), sound effects first (10 Dec 2026)
 - [x] Sky map travel (decided with Ayah: option A now, flying stage later). Sky Perch in the village (right end) and on the Cloud Kingdom (left end) opens `MapScene`: tap an island (or ← → and Space) and Garuda flies there along a dotted path. 7 islands in `data/map.json`; only Nest Village + Cloud Kingdom open, the rest are storm-covered "???" (10 Dec 2026)
 - [x] Fixed: reused scenes kept old flags (second map trip and second pause got stuck); iPad scenery baked at half size (10 Dec 2026)
 - [x] Fix lag on iPhone: ground, clouds and buildings are drawn once into pictures (`src/world/bake.js`) instead of rebuilt every frame (frame cost 10.2 ms → 1.8 ms) (10 Dec 2026)

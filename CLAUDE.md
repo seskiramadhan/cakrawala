@@ -36,6 +36,7 @@ Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `maste
 | Clans | **Wangsa Celepuk** (owl, scholars), **Wangsa Elang** (hawk, rangers), **Wangsa Murai** (magpie, traders and thieves), **Wangsa Bangau** (crane, healers). English text explains them ("Wangsa Elang, the Hawk Clan"). Factions to help, like Skyrim guilds, not classes |
 | Garuda animation | **Paper-doll rig**, animated in code, style **floppy and waddly** (Ayah's choice). Wing = his "hand"; the red thing on his back is the cape. Easy to change later (`model.js` + `parts.py`) |
 | Travel | **Sky Map** opened from a **Sky Perch** in each place (Ayah agreed). A flying stage between islands comes later |
+| Sound style | **A: music-box / soft chiptune with a warm touch** (soft bells, plucked notes, flute-like lead), all made in code with Web Audio, original melodies. Order: sound effects first, then the village theme (cosy 3/4 waltz town feel), then Cloud Kingdom, Sky Map, Title themes. Add a 🔊 on/off button. Safari needs one tap before sound (the title tap) |
 | Home base | **Nest Village** grows as clans are helped: Rune Shrine (Celepuk), Shop (Murai), Healer's Tent (Bangau), Arena (Elang). Garuda's home is the eggshell he hatched from |
 
 ## Rules
