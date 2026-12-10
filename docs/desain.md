@@ -136,3 +136,6 @@ Each clan bird has a short chain of jobs. The first talk is a hello plus the fir
 | Wangsa Bangau (crane) | Pick up 3 hearts | Freeze 3 enemies (to calm them) | Healer's Tent |
 | Wangsa Murai (magpie) | Pop 4 Drizzle Drops | Shatter 3 ice blocks | Shop |
 The quest board shows every clan's current job and progress. A boss beaten before its job started counts at once.
+
+## Enemy respawn (decided, not built yet)
+Small enemies **stay defeated while Garuda is on the island**. They come back when he **revisits** (flies away and back) or after he **rests** at 0 hearts. Each island holds enough enemies for its clan jobs in one visit. Enemies split off by a boss never come back. (The current 2.5–3.5 s respawn is only a testing shortcut.)

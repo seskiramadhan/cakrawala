@@ -1,9 +1,11 @@
 # NEXT — Pending work
 
 ## ❓ Open decisions (Ayah)
+- [ ] **Stage length:** the Cloud Kingdom is only ~2½ iPad screens before the boss (~30 s walk). Real stages should be longer; how long and how they are split (see `docs/desain.md` › Stage length) is being discussed
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
+- [ ] **Enemy respawn (decided with Ayah, not built):** small enemies stay defeated while Garuda is on the island; they come back only when he revisits (fly away and back via Sky Perch/map) or after he rests at 0 hearts. Add 2–3 more small enemies to the Cloud Kingdom so one visit is enough for "pop 5 Storm Puffs" / "pop 4 Drizzle Drops". Boss-split puffs never come back (already so). Today `respawnMs` (2.5–3.5 s) is a testing shortcut. Later the Rune Shrine can keep a rune so a cleared island is no problem
 - [ ] **Ayah:** try the clan jobs (quest board in the village) and say if they are fun / too easy
 - [ ] **Ayah:** fight Grumble Nimbus on the iPad and say if it is too hard/easy (HP, rain speed, lightning count live in `data/bosses.json`)
 - [ ] **Ayah:** listen to the music and effects (in game, or the MP3 previews from `tests/sound_preview.py`) and say what to change (tempo, instruments, louder/softer)
