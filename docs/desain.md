@@ -103,3 +103,17 @@ Style **A: music-box / soft chiptune with a warm touch**: soft bells, plucked no
 - **Themes per place:** Nest Village = cosy 3/4 waltz town tune; Cloud Kingdom = bouncy adventure; Sky Map = dreamy and floaty; Title = happy Garuda theme. New islands get their own theme.
 - A 🔊 on/off button. Safari plays sound only after the first tap (the title tap).
 - Open: play through the iPhone silent switch or respect it (see `NEXT.md`).
+
+## Stage ideas (draft, waiting for Ayah's review)
+Concept cards: `art/concept/stages/*.svg` (made by `tools/stage_cards.py`).
+| Island | Clan | Theme | Small enemies | Boss | Rune |
+|---|---|---|---|---|---|
+| Cloud Kingdom | none | pastel castles, rainbows | Storm Puff, Drizzle Drop | Grumble Nimbus (splits into puffs) | Wind |
+| Lantern Library | Celepuk | floating bookshelves, lanterns | Ink Blot, Paper Moth | The Runaway Codex | Light |
+| Glitter Market | Murai | sky night market, kites, sweets | Sticky Taffy, Bandit Beetle | Baron Gemguzzler (toad on a balloon) | Fire |
+| Lotus Lagoon | Bangau | misty sky lake, lotus, waterfalls | Mud Puddle, Buzzling | Murky Koi (you heal it) | Bubble |
+| Windcrest Peak | Elang | windy cliffs, snow, banners | Snowball Pika, Gust Imp | Old Frostfang (ice goat) | Frost |
+| Storm Eye | none | inside the Storm | Thunder Imp, Dark Puff | The Storm King (heal or defeat) | Thunder |
+| Night Sky | after main quest | stars, friendly moon | Star Sprite, Shadow Bat | Gloomwing (star-eating moth) | Star |
+| Sunken Isles | after main quest | sunken ruins in the cloud sea | Cloud Jelly, Rust Crab | Lighthouse Golem | Tide |
+Beating a boss gives a Storm Shard and clears the next island on the map.

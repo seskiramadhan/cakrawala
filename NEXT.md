@@ -5,6 +5,7 @@
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
+- [ ] **Ayah:** review the 8 stage concept cards (`art/concept/stages/`, regenerate with `python3 tools/stage_cards.py`): names, themes, small enemies, bosses, runes. After approval: write the final list into `docs/desain.md` + names into `data/map.json`
 - [ ] **Ayah:** review the nest village and the sky map (look, island names, what the clans say, building spots)
 - [ ] **Ayah:** play the prototype on the real iPad and iPhone (Safari + Add to Home Screen, touch and gamepad) and note what feels off (size, speed, jump height, button spots)
 - [ ] Rune copy loop: beat a frost enemy → take its rune → Frost form attack → drop rune
@@ -23,6 +24,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Stage concept cards (draft for review): 8 square cards, each with scenery, 2 small enemies, the boss and its rune (10 Dec 2026)
 - [x] Decided: sound style A (music-box / soft chiptune, warm touch), sound effects first (10 Dec 2026)
 - [x] Sky map travel (decided with Ayah: option A now, flying stage later). Sky Perch in the village (right end) and on the Cloud Kingdom (left end) opens `MapScene`: tap an island (or ← → and Space) and Garuda flies there along a dotted path. 7 islands in `data/map.json`; only Nest Village + Cloud Kingdom open, the rest are storm-covered "???" (10 Dec 2026)
 - [x] Fixed: reused scenes kept old flags (second map trip and second pause got stuck); iPad scenery baked at half size (10 Dec 2026)

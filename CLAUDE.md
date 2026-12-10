@@ -59,7 +59,7 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `NEXT.md` | Pending work and open decisions (always update when finishing work) |
 | `docs/desain.md` | Game design: story, world, mechanics, clans, hub |
 | `docs/arsitektur.md` | Code architecture, folder structure, checks, growth stages |
-| `art/concept/` | Concept art: Garuda forms, Cloud Kingdom background (SVG) |
+| `art/concept/` | Concept art: Garuda forms, Cloud Kingdom background (SVG), stage cards in `stages/` (`tools/stage_cards.py`) |
 | `tools/sprite/` | Garuda three.js model and render scripts |
 | `index.html`, `src/` | The game (Phaser 4, ES modules, no build). Structure in `docs/arsitektur.md` |
 | `data/`, `lang/` | Enemies, islands, village (JSON) and all game text (EN/ID) |
