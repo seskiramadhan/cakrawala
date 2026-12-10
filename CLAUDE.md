@@ -17,7 +17,8 @@ Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `maste
 - **Sky Perch → Sky Map**: tap an island to fly there. Open: Nest Village, Cloud Kingdom. The 4 clan islands and Storm Eye are storm-covered "???".
 - **Cloud Kingdom**: Storm Puffs (give **Wind**) and Drizzle Drops (give **Frost**). Beat one → a rune orb drops → take it (action button) → Garuda changes form. Wind: peck shoots gusts, hold jump to glide. Frost: big ice slash freezes enemies into ice blocks you can stand on (hit a frozen one with anything else to shatter it). Fire is in `data/runes.json`, no enemy gives it yet. Drop a rune with V / LB / tapping the rune badge.
 - **Hearts:** 3; bumping an enemy costs 1; enemies sometimes drop a heart; at 0 Garuda rests and comes back at the island start without his rune. The current rune is saved.
-- **Not built yet:** quests, village growth, boss, sound/music, Settings screen.
+- **Sound:** all sound effects plus 4 original songs (village waltz, Cloud Kingdom, Sky Map, title), made in code (`src/core/audio.js`, songs as note lists in `src/core/songs.js`). 🔊 button next to pause and on the title. Respects the iPhone silent switch. Listen without the game: `python3 tests/sound_preview.py` → `tests/out/sound/*.mp3`.
+- **Not built yet:** quests, village growth, boss, Settings screen.
 - Review helper: `?rune=frost` (or wind/fire) starts with that rune; `?village=full` shows every building.
 - Garuda is a **paper-doll rig** (floppy, waddly). An orange **"New version!"** button appears when a new version is pushed.
 - How it is wired (scenes, data, save, update button): `docs/arsitektur.md` › "How the game is wired today".
@@ -72,6 +73,7 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `tools/stamp.mjs`, `src/core/updates.js` | Version stamp + "New version!" button |
 | `data/runes.json`, `src/systems/rules.js` | Runes and their attacks; game rules as plain functions (tested by `tests/logic.mjs`) |
 | `src/entities/Enemy.js` | Base for small enemies (hit, freeze into ice, pop, drops, respawn); `StormPuff`, `DrizzleDrop` add movement |
+| `src/core/audio.js`, `src/core/songs.js` | Web Audio synth (bell, pluck, flute, bass), sound effects with measured levels, music player; songs as note lists |
 | `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → rune → home) |
 
 ## Run and check

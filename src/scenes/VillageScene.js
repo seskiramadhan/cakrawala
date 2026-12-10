@@ -34,7 +34,7 @@ export class VillageScene extends WorldScene {
     this.birds = place.npcs.map((n) => {
       const img = this.add.image(n.x, gy + 6, `bird-${n.id}`).setOrigin(0.5, 1).setScale(0.82).setDepth(9);
       this.tweens.add({ targets: img, scaleY: 0.78, scaleX: 0.85, duration: 700 + Math.random() * 300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      const talkable = { x: n.x, top: gy - 120, lines: n.talk, name: `npc.${n.id}.name`, img };
+      const talkable = { x: n.x, top: gy - 120, lines: n.talk, name: `npc.${n.id}.name`, img, voice: n.id };
       this.talkables.push(talkable);
       return { ...n, img };
     });

@@ -3,6 +3,7 @@
 
 import { GarudaRig } from './GarudaRig.js';
 import { attackFor, changeHearts } from '../systems/rules.js';
+import { sfx } from '../core/audio.js';
 
 // Input used while Garuda is frozen (talking, leaving a place): nothing pressed.
 const NO_INPUT = { down: {}, pressed: {}, released: {} };
@@ -132,6 +133,7 @@ export class Garuda {
     if (ground && !this.wasOnGround) {
       this.flapsLeft = 1;
       this.punch(1.25, 0.78);
+      if (this.lastVy > 350) sfx('land');
     }
     this.wasOnGround = ground;
     this.coyote = ground ? C.coyoteMs : Math.max(0, this.coyote - ms);
@@ -160,13 +162,14 @@ export class Garuda {
       b.velocity.y = -C.jumpSpeed;
       this.buffer = 0; this.coyote = 0;
       this.punch(0.8, 1.25);
-      this.scene.events.emit('sfx', 'jump');
+      sfx('jump');
     } else if (a.pressed.jump && !ground && this.coyote <= 0 && this.flapsLeft > 0) {
       b.velocity.y = -C.flapSpeed;
       this.flapsLeft -= 1;
       this.buffer = 0;
       this.punch(1.2, 0.85);
       this.rig.flap();
+      sfx('flap');
       this.scene.events.emit('puff', this.x, this.y + C.bodyH / 2);
     }
     if (a.released.jump && b.velocity.y < -300) b.velocity.y *= C.jumpCut;
@@ -187,7 +190,7 @@ export class Garuda {
       this.hitThisSwing.clear();
       if (dir !== 0) this.facing = dir;
       const atk = this.attack;
-      this.scene.events.emit('sfx', atk.kind);
+      sfx(atk.kind);
       if (atk.type === 'dash') {
         this.dashT = atk.ms;
         b.allowGravity = false;
@@ -208,6 +211,7 @@ export class Garuda {
     }
 
     this.hurtT = Math.max(0, this.hurtT - ms);
+    this.lastVy = b.velocity.y;
     this.draw(dt, ground, dir);
   }
 
@@ -218,6 +222,7 @@ export class Garuda {
     b.velocity.x = Math.sign(this.x - fromX || 1) * 420;
     b.velocity.y = -520;
     this.punch(1.3, 0.75);
+    sfx('hurt');
     this.setHearts(this.hearts - damage);
     if (this.hearts <= 0) this.faint();
     return true;

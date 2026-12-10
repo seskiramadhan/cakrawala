@@ -2,6 +2,7 @@
 // Logic tests for game rules (no browser needed).  node tests/logic.mjs
 import { readFileSync } from 'node:fs';
 import { hitResult, applyHit, changeHearts, rollDrops, attackFor } from '../src/systems/rules.js';
+import { SONGS, trackLengths } from '../src/core/songs.js';
 
 let fails = 0, count = 0;
 function eq(name, got, want) {
@@ -29,6 +30,13 @@ eq('drops: rune always, heart by chance (hit)', rollDrops({ rune: 'wind', heartC
 eq('drops: heart by chance (miss)', rollDrops({ rune: 'wind', heartChance: 0.25 }, () => 0.9), { rune: 'wind', heart: false });
 eq('drops: no rune', rollDrops({ heartChance: 0 }, () => 0), { rune: null, heart: false });
 eq('unknown rune falls back to peck', attackFor(runes, 'nope').kind, 'peck');
+
+// every song: all tracks loop with the same length, and only known instruments
+for (const [name, song] of Object.entries(SONGS)) {
+  const lens = trackLengths(song);
+  eq(`song ${name}: tracks have equal length`, lens.every((l) => l === lens[0]), true);
+  eq(`song ${name}: known instruments`, song.tracks.every((t) => ['bell', 'pluck', 'flute', 'bass'].includes(t.inst)), true);
+}
 
 if (fails) { console.error(`✗ ${fails}/${count} logic tests failed`); process.exit(1); }
 console.log(`✓ ${count} logic tests passed`);

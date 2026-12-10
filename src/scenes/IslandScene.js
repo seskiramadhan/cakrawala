@@ -3,6 +3,7 @@ import { StormPuff } from '../entities/StormPuff.js';
 import { DrizzleDrop } from '../entities/DrizzleDrop.js';
 import { updateCombat } from '../systems/combat.js';
 import { players } from '../core/players.js';
+import { sfx } from '../core/audio.js';
 
 const ENEMY_TYPES = { stormPuff: StormPuff, drizzleDrop: DrizzleDrop };
 
@@ -27,7 +28,8 @@ export class IslandScene extends WorldScene {
     const byBody = new Map(this.enemies.map((e) => [e.body, e]));
     this.physics.add.collider(this.heroes.map((h) => h.body), enemyBodies, null, (h, e) => byBody.get(e)?.frozen);
 
-    this.events.on('hit', (x, y, finished, shatter) => {
+    this.events.on('hit', (x, y, finished, shatter, frozen) => {
+      sfx(shatter ? 'shatter' : frozen ? 'freeze' : 'hit');
       this.stars.explode(finished ? 3 : 5, x, y);
       if (shatter) this.sparks.explode(14, x, y);
       this.cameras.main.shake(70, 0.004);

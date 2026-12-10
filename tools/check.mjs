@@ -94,6 +94,15 @@ for (const f of dataFiles) {
   }
 }
 
+// 3d. every place's music exists
+{
+  const { SONGS } = await import('../src/core/songs.js');
+  for (const f of ['data/village.json', ...readdirSync(join(root, 'data/islands')).map((x) => `data/islands/${x}`)]) {
+    const d = read(f);
+    if (d.music && !SONGS[d.music]) errors.push(`${f}: unknown music "${d.music}"`);
+  }
+}
+
 // 4. files the game needs
 for (const f of ['index.html', 'manifest.webmanifest', 'lib/phaser.min.js', 'assets/sprites/garuda-base.png']) {
   if (!existsSync(join(root, f))) errors.push(`missing file: ${f}`);

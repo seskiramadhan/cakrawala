@@ -1,6 +1,7 @@
 import { loadLanguages, t, onLanguageChange } from './core/i18n.js';
 import { screenSize, watchResize } from './core/screen.js';
 import { startUpdateChecks } from './core/updates.js';
+import { initAudio } from './core/audio.js';
 import { BootScene } from './scenes/BootScene.js';
 import { SkyScene } from './scenes/SkyScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
@@ -19,6 +20,7 @@ async function start() {
   updateRotateText();
   onLanguageChange(updateRotateText);
   startUpdateChecks();
+  initAudio();
 
   const s = screenSize();
   const game = new Phaser.Game({

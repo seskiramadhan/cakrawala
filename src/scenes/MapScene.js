@@ -9,6 +9,7 @@ import { islandUnlocked } from '../core/save.js';
 import { FONT } from '../ui/style.js';
 import { GarudaRig } from '../entities/GarudaRig.js';
 import { makeMapIcons, ICON_RES } from '../world/mapIcons.js';
+import { sfx, music } from '../core/audio.js';
 
 export class MapScene extends Phaser.Scene {
   constructor() { super('Map'); }
@@ -57,6 +58,8 @@ export class MapScene extends Phaser.Scene {
     this.scale.on('resize', this.layout, this);
     this.events.once('shutdown', () => this.scale.off('resize', this.layout, this));
     this.cameras.main.fadeIn(200, 255, 255, 255);
+    this.backMusic = this.scene.get(this.from)?.place?.music;
+    music.play('map');
     players.forEach((p) => p.controls.poll());
   }
 
@@ -173,13 +176,14 @@ export class MapScene extends Phaser.Scene {
 
   choose() {
     const n = this.nodes[this.sel];
-    if (!n.open || !n.scene) { this.showMsg(t('map.locked')); return; }
+    if (!n.open || !n.scene) { this.showMsg(t('map.locked')); sfx('locked'); return; }
     if (this.sel === this.here) { this.close(); return; }
     this.fly(this.sel);
   }
 
   fly(i) {
     this.flying = true;
+    sfx('fly');
     this.flyFrom = this.nodePos(this.nodes[this.here]);
     this.flyTo = this.nodePos(this.nodes[i]);
     this.flyT = 0;
@@ -189,6 +193,7 @@ export class MapScene extends Phaser.Scene {
   close() {
     if (this.flying || this.closing) return;
     this.closing = true;
+    music.play(this.backMusic);
     this.behind.forEach((k) => this.scene.setVisible(true, k));
     this.scene.resume(this.from);
     this.scene.stop();
@@ -200,8 +205,8 @@ export class MapScene extends Phaser.Scene {
     c.poll();
 
     if (!this.flying) {
-      if (c.pressed.right) this.sel = (this.sel + 1) % this.nodes.length;
-      if (c.pressed.left) this.sel = (this.sel - 1 + this.nodes.length) % this.nodes.length;
+      if (c.pressed.right) { this.sel = (this.sel + 1) % this.nodes.length; sfx('tap'); }
+      if (c.pressed.left) { this.sel = (this.sel - 1 + this.nodes.length) % this.nodes.length; sfx('tap'); }
       if (c.pressed.jump || c.pressed.attack) this.choose();
       if (c.pressed.pause) this.close();
     }
@@ -252,6 +257,7 @@ export class MapScene extends Phaser.Scene {
   arrive() {
     this.leaving = true;
     const n = this.flyTarget;
+    sfx('arrive');
     this.cameras.main.fadeOut(260, 255, 255, 255);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       this.scene.setVisible(true, 'Sky');

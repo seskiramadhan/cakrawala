@@ -102,12 +102,13 @@ English and Bahasa Indonesia from day one: text files `lang/en.json`, `lang/id.j
 - Hosted on GitHub Pages from `master`.
 - Save in localStorage.
 
-## Sound (decided, not built yet)
+## Sound (built Dec 2026)
 Style **A: music-box / soft chiptune with a warm touch**: soft bells, plucked notes and a flute-like lead, all made in code (Web Audio), original melodies.
 - **Sound effects first:** jump, flap, peck, land, hit, pop, bump, talk chirps (each clan bird its own voice), map open, flying, arrival, button taps.
 - **Themes per place:** Nest Village = cosy 3/4 waltz town tune; Cloud Kingdom = bouncy adventure; Sky Map = dreamy and floaty; Title = happy Garuda theme. New islands get their own theme.
 - A 🔊 on/off button. Safari plays sound only after the first tap (the title tap).
-- Open: play through the iPhone silent switch or respect it (see `NEXT.md`).
+- The iPhone silent switch is respected (Ayah's choice).
+- Each clan bird has its own talk chirp (owl low and slow, magpie quick and high, crane soft, hawk sharp).
 
 ## Stage ideas (draft, waiting for Ayah's review)
 Concept cards: `art/concept/stages/*.svg` (made by `tools/stage_cards.py`).

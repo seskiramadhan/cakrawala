@@ -10,6 +10,7 @@ import { perch } from '../world/buildings.js';
 import { bakeGraphics } from '../world/bake.js';
 import { RuneOrb, HeartPickup, WindGust } from '../entities/Pickups.js';
 import { loadSave, writeSave } from '../core/save.js';
+import { sfx, music } from '../core/audio.js';
 
 const TALK_RANGE = 105;
 
@@ -62,6 +63,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.leaving = false;
     this.unfreezeNext = false;
+    music.play(place.music);
     this.scene.launch('Hud', { placeName: place.name, world: this.scene.key });
   }
 
@@ -84,6 +86,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.events.on('runeChanged', (hero, id) => {
       this.sparks.explode(22, hero.x, hero.y);
+      sfx(id === 'base' ? 'dropRune' : 'rune');
       if (id !== 'base') this.toast(t(`rune.got.${id}`));
       loadSave().rune = id;
       writeSave();
@@ -92,6 +95,7 @@ export class WorldScene extends Phaser.Scene {
     this.events.on('heartsChanged', () => this.publishHero());
     this.events.on('faint', (hero) => {
       this.toast(t('toast.faint'));
+      sfx('faint');
       this.puffs.explode(16, hero.x, hero.y);
       this.tweens.add({ targets: hero.rig.container, alpha: 0, duration: 500 });
       this.time.delayedCall(1500, () => {
@@ -149,6 +153,7 @@ export class WorldScene extends Phaser.Scene {
       if (h.alive && !hero.fainted && Phaser.Math.Distance.Between(h.x, h.y, hero.x, hero.y) < 70 && hero.hearts < hero.maxHearts) {
         h.destroy();
         hero.heal(1);
+        sfx('heart');
         this.stars.explode(6, hero.x, hero.y - 30);
       }
     }
@@ -201,6 +206,7 @@ export class WorldScene extends Phaser.Scene {
   showLine() {
     const { tk, line } = this.talking;
     this.registry.set('dialogue', { name: tk.name ? t(tk.name) : '', text: t(tk.lines[line]), more: line < tk.lines.length - 1 });
+    sfx('talk', tk.voice);
   }
 
   advanceTalk() {
@@ -265,6 +271,7 @@ export class WorldScene extends Phaser.Scene {
     this.heroes.forEach((h) => { h.frozen = true; });
     this.prompt.setVisible(false);
     this.setAction(null);
+    sfx('mapOpen');
     this.scene.pause();
     this.scene.launch('Map', { from: this.scene.key, at: this.place.mapId });
   }
@@ -282,7 +289,7 @@ export class WorldScene extends Phaser.Scene {
       emitting: false, lifespan: 380, speedX: { min: -140, max: 140 }, speedY: { min: 0, max: 60 },
       scale: { start: 1.6, end: 0 }, alpha: { start: 0.9, end: 0 },
     }).setDepth(9);
-    this.events.on('pop', (x, y) => this.sparks.explode(18, x, y));
+    this.events.on('pop', (x, y) => { this.sparks.explode(18, x, y); sfx('pop'); });
     this.events.on('puff', (x, y) => this.puffs.explode(6, x, y));
   }
 

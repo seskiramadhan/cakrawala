@@ -3,6 +3,8 @@ import { uiUnit } from '../core/screen.js';
 import { players } from '../core/players.js';
 import { FONT } from '../ui/style.js';
 import { GarudaRig } from '../entities/GarudaRig.js';
+import { sfx, music } from '../core/audio.js';
+import { SoundButton } from '../ui/soundButton.js';
 
 export class TitleScene extends Phaser.Scene {
   constructor() { super('Title'); }
@@ -33,6 +35,8 @@ export class TitleScene extends Phaser.Scene {
       return { code, bg, label, zone };
     });
 
+    this.soundBtn = new SoundButton(this, () => { this.langTapped = true; });
+    music.play('title');
     this.tweens.add({ targets: this.prompt, alpha: 0.35, duration: 800, yoyo: true, repeat: -1 });
     this.heroBob = 0;
 
@@ -76,6 +80,8 @@ export class TitleScene extends Phaser.Scene {
     this.hint.setPosition(width / 2, height * 0.9);
 
     const bw = u * 11, bh = u * 7.5, gap = u * 1.5, margin = u * 3;
+    const firstX = width - margin - this.langButtons.length * (bw + gap) + gap;
+    this.soundBtn.place(firstX - gap * 2 - bh / 2, margin + bh / 2, bh);
     this.langButtons.forEach((b, i) => {
       const x = width - margin - (this.langButtons.length - i) * (bw + gap) + gap + bw / 2;
       const y = margin + bh / 2;
@@ -107,6 +113,7 @@ export class TitleScene extends Phaser.Scene {
   begin() {
     if (this.started) return;
     this.started = true;
+    sfx('start');
     this.cameras.main.fadeOut(250, 255, 255, 255);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       this.scene.start('Village', { place: 'village' });

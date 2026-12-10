@@ -47,6 +47,8 @@ Places are JSON (`data/village.json`, `data/islands/*.json`): size, ground, plat
 
 **Save** (`src/core/save.js`): version 3 = `{ village.built, clans, map.unlocked, rune }` with upgrades from versions 1 and 2. Written when the rune changes. Review helper: `?village=full` shows every building.
 
+**Sound:** `src/core/audio.js` builds one AudioContext on the first tap (Safari rule), with buses master → sfx / music (+ small echo). Instruments are tiny synth functions; `sfx(name)` plays an effect through its measured level (`LEVEL` table); `music.play(name)` schedules a song from `src/core/songs.js` 0.25 s ahead and loops it. Each place JSON names its `music`. `renderOffline()` renders songs/effects for `tests/sound_preview.py`.
+
 **Updates:** `tools/stamp.mjs` writes `version.json` + `src/version.js`; `src/core/updates.js` shows the orange "New version!" button when they differ, refreshes cached files and reloads. Run the stamp before every push (the checker fails otherwise).
 
 ## Rules that keep it growable

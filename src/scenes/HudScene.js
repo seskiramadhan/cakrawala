@@ -4,6 +4,7 @@ import { players } from '../core/players.js';
 import { TouchButtons } from '../ui/touchButtons.js';
 import { FONT } from '../ui/style.js';
 import { TEX_RES } from '../entities/textures.js';
+import { SoundButton } from '../ui/soundButton.js';
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('Hud'); }
@@ -19,6 +20,8 @@ export class HudScene extends Phaser.Scene {
       const world = this.scene.get(this.worldKey);
       if (world.scene.isActive()) world.openPause();
     });
+
+    this.soundBtn = new SoundButton(this);
 
     // island name banner
     this.banner = this.add.text(0, 0, t(data.placeName), FONT.banner).setOrigin(0.5).setAlpha(0);
@@ -74,6 +77,7 @@ export class HudScene extends Phaser.Scene {
     g.fillStyle(0x1f2a44, 0.85);
     g.fillRoundedRect(x - s * 0.2, y - s * 0.2, s * 0.13, s * 0.4, s * 0.04);
     g.fillRoundedRect(x + s * 0.07, y - s * 0.2, s * 0.13, s * 0.4, s * 0.04);
+    this.soundBtn.place(x - s * 1.25, y, s);
     this.pauseZone.setPosition(x, y).setSize(s * 1.3, s * 1.3);
     this.pauseZone.input.hitArea.setSize(s * 1.3, s * 1.3);
 

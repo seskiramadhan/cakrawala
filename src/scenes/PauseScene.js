@@ -2,6 +2,7 @@ import { t } from '../core/i18n.js';
 import { uiUnit } from '../core/screen.js';
 import { players } from '../core/players.js';
 import { FONT } from '../ui/style.js';
+import { sfx } from '../core/audio.js';
 
 export class PauseScene extends Phaser.Scene {
   constructor() { super('Pause'); }
@@ -9,6 +10,7 @@ export class PauseScene extends Phaser.Scene {
   create(data) {
     this.world = data?.world || 'Island';
     this.closing = false; // scenes are reused: reset on each open
+    sfx('pause');
     this.dim = this.add.graphics();
     this.title = this.add.text(0, 0, t('pause.title'), FONT.banner).setOrigin(0.5);
     this.prompt = this.add.text(0, 0, t('pause.resume'), { ...FONT.body, color: '#ffffff' }).setOrigin(0.5);

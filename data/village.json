@@ -121,5 +121,6 @@
     "x": 2490
   },
   "mapSpawnX": 2380,
-  "mapId": "village"
+  "mapId": "village",
+  "music": "village"
 }

@@ -1,15 +1,14 @@
 # NEXT — Pending work
 
 ## ❓ Open decisions (Ayah)
-- [ ] **Sound + iPhone silent switch:** play game sound even when the silent switch is on, or respect it?
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
+- [ ] **Ayah:** listen to the music and effects (in game, or the MP3 previews from `tests/sound_preview.py`) and say what to change (tempo, instruments, louder/softer)
 - [ ] **Ayah:** review the 8 stage concept cards (`art/concept/stages/`, regenerate with `python3 tools/stage_cards.py`): names, themes, small enemies, bosses, runes. After approval: write the final list into `docs/desain.md` + names into `data/map.json`
 - [ ] **Ayah:** review the nest village and the sky map (look, island names, what the clans say, building spots)
 - [ ] **Ayah:** play the prototype on the real iPad and iPhone (Safari + Add to Home Screen, touch and gamepad) and note what feels off (size, speed, jump height, button spots)
 - [ ] Tune Garuda's waddle with Ayah (wing/feet amounts live at the top of each pose in `src/entities/GarudaRig.js`)
-- [ ] **Sound (style A decided, not started):** `src/core/audio.js` with Web Audio. 1) Sound effects: jump boing, flap fwip, peck tik, land puff, hit bonk, Storm Puff pop, bump oof, talk chirp blips (different per clan bird), map whoosh, flying flutter, arrival chime, button taps. 2) Village theme: cosy 3/4 waltz, music-box/soft chiptune with soft bells, plucked notes, flute-like lead. 3) Cloud Kingdom (bouncy), Sky Map (dreamy), Title (happy Garuda theme). 4) 🔊 on/off button (HUD + title), remembered in localStorage
 - [ ] Settings screen (language switch in-game, not only on the title)
 
 ## 🗂 Later
@@ -22,6 +21,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Sound (style A): 25 sound effects with evened-out levels, songs for village (3/4 waltz), Cloud Kingdom, Sky Map, title; 🔊 button; respects the iPhone silent switch (decided: respect it); MP3 preview renderer `tests/sound_preview.py` (10 Dec 2026)
 - [x] Rune loop + health: Storm Puff → Wind (gusts, glide), new Drizzle Drop → Frost (freeze enemies into ice blocks to stand on, shatter for double damage), Fire ready in data; rune orbs, take/drop, form swap, hearts with pickups, rest-and-return at 0 hearts, rune saved (save v3). Logic tests `tests/logic.mjs` (10 Dec 2026)
 - [x] Stage concept cards (draft for review): 8 square cards, each with scenery, 2 small enemies, the boss and its rune (10 Dec 2026)
 - [x] Decided: sound style A (music-box / soft chiptune, warm touch), sound effects first (10 Dec 2026)
