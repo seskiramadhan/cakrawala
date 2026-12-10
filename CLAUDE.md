@@ -16,7 +16,9 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 |---|---|
 | Title | **Cakrawala: Sang Garuda**. "Sang Garuda Cakrawala" is the hero's in-game title |
 | Genre | 2D side-scroller beat 'em up (left/right, jump, attack), open world, no hard ending |
-| Hero | One hero: Garuda (single player; co-op still open, see NEXT.md) |
+| Players | **Solo first**: one hero, Garuda. Code keeps players in a list so co-op can come later (kids join as small companion birds, co-op only, never versus) |
+| Learning | **None.** It's the Matematika SD mascot, but this is a pure game: no math or quizzes |
+| Platform | **iPad Safari landscape first, iPhone supported.** Touch buttons + Bluetooth gamepad + keyboard. Full screen via *Add to Home Screen* (web app manifest); avoid relying on the Fullscreen API (iPhone has none; on iPad it drops gamepad buttons). Portrait shows a "rotate" screen. Layout adapts to iPad (4:3) and iPhone (wide) shapes |
 | Feel | Cute and round like Kirby games, music and world flavour like Ragnarok Online. **Inspiration only** |
 | Art | Smooth toon-shaded sprites rendered from a three.js model (`tools/sprite/`), pastel cloud backgrounds (`art/concept/`) |
 | Tech | Browser only, plain JavaScript + HTML canvas, music and sound made with Web Audio in code. Host: GitHub Pages from `master` |

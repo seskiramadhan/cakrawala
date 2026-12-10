@@ -20,7 +20,10 @@ A cute side-scrolling beat 'em up in an open sky world with no hard ending. You 
 5. Repeat with new islands, events and harder dungeons.
 
 ## Controls (side view)
-Left/right, jump, attack, **take rune**, **drop rune**. Up/down only for doors and ladders. Touch buttons on iPad, keyboard on desktop (platform choice open).
+Left/right, jump, attack, **take rune**, **drop rune**. Up/down only for doors and ladders. Touch buttons (iPad first, iPhone supported), Bluetooth gamepad, keyboard.
+
+## Players
+Solo. Later, optional co-op: other players join as small companion birds (co-op only, no versus).
 
 ## Runes (first set)
 | Rune | Look | Power idea |
@@ -33,6 +36,8 @@ Left/right, jump, attack, **take rune**, **drop rune**. Up/down only for doors a
 More runes come from new enemies and regions. Only one rune at a time; dropping it returns to base.
 
 ## Clans (working names)
+Clans are factions in the world, like Skyrim's guilds, not character classes. Garuda can help all four; each has its own home island, quest line, rewards and village building.
+
 | Clan | Role | Gives |
 |---|---|---|
 | Owl Scholars | Lore, puzzles, rune research | Rune upgrades, map secrets |
