@@ -35,15 +35,15 @@ Solo. Later, optional co-op: other players join as small companion birds (co-op 
 
 More runes come from new enemies and regions. Only one rune at a time; dropping it returns to base.
 
-## Clans (working names)
+## Clans
 Clans are factions in the world, like Skyrim's guilds, not character classes. Garuda can help all four; each has its own home island, quest line, rewards and village building.
 
 | Clan | Role | Gives |
 |---|---|---|
-| Owl Scholars | Lore, puzzles, rune research | Rune upgrades, map secrets |
-| Hawk Rangers | Combat, bounties | Fight quests, arena |
-| Magpie Thieves | Shops, treasure, stealth | Rare items, hidden routes |
-| Crane Healers | Restoring storm-hit islands | Healing, village growth |
+| Wangsa Celepuk (owl) | Lore, puzzles, rune research | Rune upgrades, map secrets |
+| Wangsa Elang (hawk) | Combat, bounties | Fight quests, arena |
+| Wangsa Murai (magpie) | Shops, treasure, stealth | Rare items, hidden routes |
+| Wangsa Bangau (crane) | Restoring storm-hit islands | Healing, village growth |
 
 Clan reputation unlocks quests and village buildings. No clan locks you out of another.
 
@@ -61,6 +61,9 @@ Starts as one nest. Helping clans adds buildings: rune shrine, shop, quest board
 - **Art:** smooth toon-shaded characters (rendered from the three.js model in `tools/sprite/`), pastel clouds, round shapes, soft outlines. See `art/concept/`.
 - **Mood:** cute and friendly like Kirby games; world and music flavour like Ragnarok Online (warm town themes, adventurous fields). **Original work only.**
 - **Audio:** all music and sound effects generated with Web Audio in JavaScript.
+
+## Language
+English and Bahasa Indonesia from day one: text files `lang/en.json`, `lang/id.json`, device language by default, switch in Settings. Proper names (Cakrawala, Wangsa …) are the same in both.
 
 ## Tech
 - Plain JavaScript, HTML canvas, no build step to start.

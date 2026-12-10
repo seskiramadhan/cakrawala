@@ -22,14 +22,15 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 | Feel | Cute and round like Kirby games, music and world flavour like Ragnarok Online. **Inspiration only** |
 | Art | Smooth toon-shaded sprites rendered from a three.js model (`tools/sprite/`), pastel cloud backgrounds (`art/concept/`) |
 | Tech | Browser only, plain JavaScript + HTML canvas, music and sound made with Web Audio in code. Host: GitHub Pages from `master` |
-| Language | Game text in Bahasa Indonesia first; English later |
+| Language | **English + Bahasa Indonesia, both from day one.** Every game text lives in `lang/en.json` and `lang/id.json` (never hard-coded); starts in the device language, switch in Settings. Keep text short and simple, with icons. Indonesian/Sanskrit proper names stay in both languages (Cakrawala, Sang Garuda Cakrawala, Wangsa …) |
+| Clans | **Wangsa Celepuk** (owl, scholars), **Wangsa Elang** (hawk, rangers), **Wangsa Murai** (magpie, traders and thieves), **Wangsa Bangau** (crane, healers). English text explains them ("Wangsa Elang, the Hawk Clan"). Factions to help, like Skyrim guilds, not classes |
 
 ## Rules
 - **Original work only.** Never copy or draw Kirby, Ragnarok or any other existing character, sprite, logo, music or map. Reference the *feel*, not the assets.
 - **Garuda is not the national emblem** (UU 24/2009, Pasal 57). No shield on the chest, no ribbon or motto, no stiff front-facing spread-wing pose, no emblem feather counts. Keep him a round chibi bird, orange-gold, with a 3-feather crest.
 - Don't call him "Garu" (name used by Pucca).
 - **Public repo:** no personal data, names of family members, emails, tokens or Drive IDs in any file or commit.
-- Indonesian number format in game text (10.000; 0,5).
+- Number format follows the language: Indonesian 10.000 / 0,5, English 10,000 / 0.5.
 
 ## Garuda spec (from `tools/sprite/garuda.html`)
 Body sphere orange `#f5a93a`, cream belly `#ffe9bf`, small wings `#e0891f`, feet `#d9622b`, big navy eyes `#1f2a44` with white highlights, pink cheeks, small yellow beak, short cape and 3-feather crest.

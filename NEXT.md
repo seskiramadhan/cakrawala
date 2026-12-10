@@ -1,11 +1,10 @@
 # NEXT — Pending work
 
 ## ❓ Open decisions (Ayah)
-- [ ] **Clan names:** English working names (Owl Scholars, Hawk Rangers, Magpie Thieves, Crane Healers) or Indonesian *Wangsa* names (Wangsa Celepuk, Wangsa Elang, Wangsa Murai, Wangsa Bangau)?
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up (after decisions)
-- [ ] Playable prototype, one screen (iPad + iPhone landscape, touch buttons, gamepad, keyboard, Add to Home Screen manifest): Garuda walks, jumps, attacks on the Cloud Kingdom background (`art/concept/cloud-kingdom.svg`)
+- [ ] Playable prototype, one screen (iPad + iPhone landscape, touch buttons, gamepad, keyboard, Add to Home Screen manifest, EN/ID text files + language switch): Garuda walks, jumps, attacks on the Cloud Kingdom background (`art/concept/cloud-kingdom.svg`)
 - [ ] Rune copy loop: beat a frost enemy → take its rune → Frost form attack → drop rune
 - [ ] Garuda animation frames (idle, walk, jump, attack) from `tools/sprite/` with a pose option in `garuda.html`
 - [ ] Web Audio: first music loop (Ragnarok-like town feel, original) + hit/jump/rune sounds
@@ -18,6 +17,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Decided: English + Indonesian from day one, Wangsa clan names (10 Dec 2026)
 - [x] Decided: solo first (co-op later as companion birds), no math, iPad first + iPhone supported (10 Dec 2026)
 - [x] Name chosen: **Cakrawala: Sang Garuda** (10 Dec 2026)
 - [x] Repo created, `CLAUDE.md`, `NEXT.md`, design doc, Garuda sprite tools, concept art (10 Dec 2026)
