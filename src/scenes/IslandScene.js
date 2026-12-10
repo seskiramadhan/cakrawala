@@ -79,6 +79,8 @@ export class IslandScene extends WorldScene {
     this.arenaWall = this.add.zone(spec.arenaX - 10, this.place.height / 2, 20, this.place.height * 2);
     this.physics.add.existing(this.arenaWall, true);
     this.physics.add.collider(this.heroes.map((h) => h.body), this.arenaWall);
+    // small enemies from outside stay outside
+    this.physics.add.collider(this.enemies.filter((e) => e.body).map((e) => e.body), this.arenaWall);
     this.respawnPoint = { x: spec.arenaX - 220, y: this.place.groundY - 80 };
     this.boss = new BOSS_TYPES[spec.type](this, spec, this.bossStats);
     this.boss.isBoss = true;

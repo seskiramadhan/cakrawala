@@ -169,11 +169,12 @@ export class GrumbleNimbus {
   }
 
   updateLightning(ms, hero) {
-    const gy = this.scene.place.groundY;
     this.zap.clear();
     if (this.strikeX === null) {
       if (this.strikesLeft <= 0) { this.next(); return; }
       this.strikeX = hero.x;
+      // the bolt stops at the first cloud under the boss: hiding under a cloud keeps Garuda safe
+      this.strikeY = this.scene.surfaceBelow(this.strikeX, this.y + 100);
       this.warnT = this.stats.strikeWarnMs;
       this.boltT = 0;
     }
@@ -181,14 +182,16 @@ export class GrumbleNimbus {
       this.warnT -= ms;
       const blink = Math.floor(this.warnT / 100) % 2 === 0;
       this.zap.fillStyle(0xffe066, blink ? 0.75 : 0.35);
-      this.zap.fillEllipse(this.strikeX, gy + 4, 120, 28);
+      this.zap.fillEllipse(this.strikeX, this.strikeY + 4, 120, 28);
       this.zap.lineStyle(4, 0xffe066, 0.5);
-      this.zap.lineBetween(this.strikeX, this.y + 90, this.strikeX, gy - 10);
+      this.zap.lineBetween(this.strikeX, this.y + 90, this.strikeX, this.strikeY - 10);
       if (this.warnT <= 0) {
         this.boltT = 200;
         sfx('thunder');
         this.scene.cameras.main.shake(160, 0.006);
-        if (Math.abs(hero.x - this.strikeX) < 64 && !hero.fainted) hero.hurt(this.strikeX + (hero.x < this.strikeX ? 1 : -1));
+        const hb = hero.body.body;
+        const onThatSurface = hb.bottom > this.strikeY - 170 && hb.bottom < this.strikeY + 12;
+        if (Math.abs(hero.x - this.strikeX) < 64 && onThatSurface && !hero.fainted) hero.hurt(this.strikeX + (hero.x < this.strikeX ? 1 : -1));
       }
       return;
     }
@@ -198,29 +201,30 @@ export class GrumbleNimbus {
       const steps = 7;
       for (let i = 1; i < steps; i++) {
         const k = i / steps;
-        pts.push({ x: Phaser.Math.Linear(this.x, this.strikeX, k) + Phaser.Math.Between(-26, 26), y: Phaser.Math.Linear(this.y + 80, gy, k) });
+        pts.push({ x: Phaser.Math.Linear(this.x, this.strikeX, k) + Phaser.Math.Between(-26, 26), y: Phaser.Math.Linear(this.y + 80, this.strikeY, k) });
       }
-      pts.push({ x: this.strikeX, y: gy });
+      pts.push({ x: this.strikeX, y: this.strikeY });
       this.zap.lineStyle(16, 0xffe066, 0.5); this.zap.strokePoints(pts);
       this.zap.lineStyle(7, 0xffffff, 1); this.zap.strokePoints(pts);
-      this.zap.fillStyle(0xfff3a8, 0.8); this.zap.fillEllipse(this.strikeX, gy, 150, 34);
+      this.zap.fillStyle(0xfff3a8, 0.8); this.zap.fillEllipse(this.strikeX, this.strikeY, 150, 34);
       if (this.boltT <= 0) { this.strikesLeft -= 1; this.strikeX = null; this.zap.clear(); }
     }
   }
 
   updateDrops(dt, heroes) {
     const hero = heroes[0];
-    const gy = this.scene.place.groundY;
     for (const d of this.drops) {
+      const prevY = d.img.y;
       d.vy += 900 * dt;
       d.img.y += d.vy * dt;
+      const floor = this.scene.surfaceBelow(d.img.x, prevY);
       if (!hero.fainted && Math.abs(d.img.x - hero.x) < 40 && Math.abs(d.img.y - hero.y) < 50) {
         hero.hurt(d.img.x);
         d.dead = true;
       }
-      if (d.img.y > gy) {
+      if (d.img.y > floor) {
         d.dead = true;
-        this.scene.puffs.explode(2, d.img.x, gy - 4);
+        this.scene.puffs.explode(2, d.img.x, floor - 4);
       }
       if (d.dead) d.img.destroy();
     }

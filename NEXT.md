@@ -23,6 +23,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Fix (Ayah): boss rain and lightning passed through cloud platforms; they now land on the first cloud below (`WorldScene.surfaceBelow`). Outside enemies can't follow into the arena (10 Dec 2026)
 - [x] Quest board + village growth: 2 jobs per clan (`data/quests.json`), progress toasts, board lists all jobs, turn in with the clan bird, last job builds the building and the village redraws; save v5; quest rules tested; checker covers quest data and text keys used in code (10 Dec 2026)
 - [x] Cloud Kingdom boss **Grumble Nimbus**: arena at the island's right end (camera + wall lock), rain, lightning with warning, tired phase (double damage), splits off Storm Puffs, HUD boss bar, boss music; Storm Shard unlocks Lantern Library + Glitter Market on the map; save v4 (`shards`, `bosses`). Fainting in the fight resets it (10 Dec 2026)
 - [x] Sound (style A): 25 sound effects with evened-out levels, songs for village (3/4 waltz), Cloud Kingdom, Sky Map, title; 🔊 button; respects the iPhone silent switch (decided: respect it); MP3 preview renderer `tests/sound_preview.py` (10 Dec 2026)

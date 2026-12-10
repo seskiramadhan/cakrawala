@@ -88,6 +88,7 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 ## Rules learned while building
 - **Phones:** never leave big `Graphics` drawings live (Phaser rebuilds them every frame); bake static scenery with `bakeGraphics()`. Hide scenes that are fully covered (the map does this).
 - **Scenes are reused:** reset every flag in `create()`.
+- **Anything falling or striking from above** (rain, lightning, later rocks) must stop on cloud platforms too: use `surfaceBelow(x, y)`, not `groundY`.
 - **Low Power Mode** on iPhone caps the game at 30 fps: that is expected, not a bug.
 - After pushing, Ayah gets the update via the orange button (stamp first).
 

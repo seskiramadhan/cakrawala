@@ -70,6 +70,17 @@ export class WorldScene extends Phaser.Scene {
     this.scene.launch('Hud', { placeName: place.name, world: this.scene.key });
   }
 
+  // Top of the first solid surface (cloud platform or ground) at x, at or below y.
+  // Used so rain and lightning land on clouds instead of passing through them.
+  surfaceBelow(x, y) {
+    let top = this.place.groundY;
+    for (const p of this.place.platforms || []) {
+      const surface = p.y - 6;
+      if (x >= p.x + 4 && x <= p.x + p.w - 4 && surface >= y && surface < top) top = surface;
+    }
+    return top;
+  }
+
   // ---- runes, hearts, pickups ----
 
   setupRunes() {
