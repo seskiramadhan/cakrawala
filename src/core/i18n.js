@@ -30,6 +30,11 @@ export function t(key) {
   return value ?? key;
 }
 
+// Text with {placeholders}: tf('toast.jobDone', { clan: 'Wangsa Elang' })
+export function tf(key, vars = {}) {
+  return t(key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (typeof vars[k] === 'number' ? formatNumber(vars[k]) : vars[k]) : m));
+}
+
 export function getLanguage() { return current; }
 
 export function setLanguage(code, remember = true) {

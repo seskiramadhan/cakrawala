@@ -156,7 +156,7 @@ export class HudScene extends Phaser.Scene {
     const { width } = this.scale;
     const u = uiUnit(this);
     const inset = safeInsets();
-    const w = Math.min(width - u * 26 - inset.left - inset.right, u * 150);
+    const w = Math.min(width - u * 52 - inset.left - inset.right, u * 150); // clear of hearts and buttons
     const x = (width - w) / 2;
     const y = u * 4 + inset.top;
     const pad = u * 3.2;

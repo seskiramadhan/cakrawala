@@ -30,6 +30,8 @@ export class IslandScene extends WorldScene {
       sfx(shatter ? 'shatter' : frozen ? 'freeze' : 'hit');
       this.stars.explode(finished ? 3 : 5, x, y);
       if (shatter) this.sparks.explode(14, x, y);
+      if (shatter) this.questEvent('shatter');
+      else if (frozen) this.questEvent('freeze');
       this.cameras.main.shake(70, 0.004);
       this.hitStop = 50;
     });
@@ -42,6 +44,7 @@ export class IslandScene extends WorldScene {
     const Type = ENEMY_TYPES[type];
     if (!Type) throw new Error(`Unknown enemy type: ${type}`);
     const e = new Type(this, spawn, { ...this.enemyStats[type], ...overrides });
+    e.type = type;
     this.enemies.push(e);
     this.byBody.set(e.body, e);
     this.physics.add.collider(e.body, this.solids);
@@ -100,6 +103,7 @@ export class IslandScene extends WorldScene {
   }
 
   onBossDefeated(boss) {
+    this.questEvent('boss', this.bossSpec.type);
     // the Storm Shard falls where the boss was
     const gy = this.place.groundY;
     const img = this.add.image(boss.x, boss.y, 'storm-shard').setDepth(12).setScale(1.1 / TEX_RES);

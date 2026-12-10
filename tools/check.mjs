@@ -94,6 +94,24 @@ for (const f of dataFiles) {
   }
 }
 
+// 3e. clan jobs: known clans, buildings, targets and texts
+{
+  const q = read('data/quests.json');
+  const bosses = read('data/bosses.json');
+  const buildIds = new Set(['runeShrine', 'shop', 'healer', 'arena']);
+  for (const [clan, c] of Object.entries(q)) {
+    if (!['celepuk', 'elang', 'murai', 'bangau'].includes(clan)) errors.push(`data/quests.json: unknown clan "${clan}"`);
+    if (!buildIds.has(c.building)) errors.push(`data/quests.json: ${clan} builds unknown "${c.building}"`);
+    for (const j of c.jobs) {
+      if (j.type === 'defeat' && !enemies[j.target]) errors.push(`data/quests.json: ${j.id} unknown enemy "${j.target}"`);
+      if (j.type === 'rune' && !runes[j.target]) errors.push(`data/quests.json: ${j.id} unknown rune "${j.target}"`);
+      if (j.type === 'boss' && !bosses[j.target]) errors.push(`data/quests.json: ${j.id} unknown boss "${j.target}"`);
+      for (const k of [`quest.${j.id}.task`, `quest.${j.id}.ask`]) if (!hasText(k)) errors.push(`data/quests.json: missing text "${k}"`);
+    }
+    for (const k of [`clan.${clan}`, `npc.${clan}.built`, `building.name.${c.building}`]) if (!hasText(k)) errors.push(`data/quests.json: missing text "${k}"`);
+  }
+}
+
 // 3d. every place's music exists
 {
   const { SONGS } = await import('../src/core/songs.js');
@@ -120,6 +138,10 @@ for (const f of srcFiles) {
   const re = /(setText|add\.text\([^,]+,[^,]+),\s*'([^']*[A-Za-z][^']*)'/g;
   let m;
   while ((m = re.exec(code))) errors.push(`${f}: hard-coded text '${m[2]}' (use t('key'))`);
+  // any full text key written in the code ('board.title', 'npc.elang.name' …) must exist
+  for (const k of code.matchAll(/'((?:board|quest|npc|toast|map|rune|building|clan|boss|title|pause|rotate|update|island|village|enemy|perch|controls|talk)\.[A-Za-z0-9.]+)'/g)) {
+    if (!hasText(k[1])) errors.push(`${f}: text key "${k[1]}" not in lang files`);
+  }
   for (const k of code.matchAll(/\bt\('([^']+)'\)/g)) {
     if (!hasText(k[1])) errors.push(`${f}: text key "${k[1]}" not in lang files`);
   }

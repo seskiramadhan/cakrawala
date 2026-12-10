@@ -1,0 +1,30 @@
+{
+  "elang": {
+    "building": "arena",
+    "jobs": [
+      { "id": "elang1", "type": "defeat", "target": "stormPuff", "count": 5 },
+      { "id": "elang2", "type": "boss", "target": "grumbleNimbus", "count": 1 }
+    ]
+  },
+  "celepuk": {
+    "building": "runeShrine",
+    "jobs": [
+      { "id": "celepuk1", "type": "rune", "target": "wind", "count": 1 },
+      { "id": "celepuk2", "type": "rune", "target": "frost", "count": 1 }
+    ]
+  },
+  "bangau": {
+    "building": "healer",
+    "jobs": [
+      { "id": "bangau1", "type": "heart", "target": null, "count": 3 },
+      { "id": "bangau2", "type": "freeze", "target": null, "count": 3 }
+    ]
+  },
+  "murai": {
+    "building": "shop",
+    "jobs": [
+      { "id": "murai1", "type": "defeat", "target": "drizzleDrop", "count": 4 },
+      { "id": "murai2", "type": "shatter", "target": null, "count": 3 }
+    ]
+  }
+}

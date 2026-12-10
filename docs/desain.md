@@ -126,3 +126,13 @@ Beating a boss gives a Storm Shard and clears the next island on the map.
 
 ## Boss: Grumble Nimbus (built Dec 2026)
 At the far right of the Cloud Kingdom. Walking in closes the arena. Pattern: float above Garuda → **rain** (dodge the drops) → **tired**: sinks to the ground with dizzy eyes, safe to touch, hits count double → rises → float → **lightning** ×3 (a blinking circle shows where it strikes) → tired → … At 16 and 8 HP he grumbles and splits off two Storm Puffs (they drop Wind, so Garuda can shoot gusts up at him, and often a heart). Win: he puffs away and drops a **Storm Shard**; taking it clears the storm from Lantern Library and Glitter Market on the Sky Map. Losing all hearts in the fight: Garuda rests outside the arena and the boss resets. Once beaten he stays resting (no rematch yet).
+
+## Clan jobs and village growth (built Dec 2026)
+Each clan bird has a short chain of jobs. The first talk is a hello plus the first job; later talks show progress. While playing, a short message counts progress ("Pop 5 Storm Puffs 3/5"), and "Job done! Talk to Wangsa …" when ready. Turning in raises that clan's reputation and starts the next job; finishing the last one builds the clan's building on its plot (fanfare, the village redraws with it).
+| Clan | Job 1 | Job 2 | Builds |
+|---|---|---|---|
+| Wangsa Elang (hawk) | Pop 5 Storm Puffs | Beat Grumble Nimbus | Arena |
+| Wangsa Celepuk (owl) | Take the Wind Rune | Take the Frost Rune | Rune Shrine |
+| Wangsa Bangau (crane) | Pick up 3 hearts | Freeze 3 enemies (to calm them) | Healer's Tent |
+| Wangsa Murai (magpie) | Pop 4 Drizzle Drops | Shatter 3 ice blocks | Shop |
+The quest board shows every clan's current job and progress. A boss beaten before its job started counts at once.

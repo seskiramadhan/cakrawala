@@ -5,7 +5,8 @@ import { players } from '../core/players.js';
 import { WORLD_HEIGHT } from '../core/screen.js';
 import { buildIsland } from '../world/island.js';
 import { Garuda } from '../entities/Garuda.js';
-import { t } from '../core/i18n.js';
+import { t, tf } from '../core/i18n.js';
+import { ensureQuests, record as recordQuest } from '../systems/quests.js';
 import { perch } from '../world/buildings.js';
 import { bakeGraphics } from '../world/bake.js';
 import { RuneOrb, HeartPickup, WindGust } from '../entities/Pickups.js';
@@ -35,7 +36,8 @@ export class WorldScene extends Phaser.Scene {
     let start = place.start;
     const entry = (place.exits || []).find((e) => e.id === data.entry);
     if (entry) start = { x: entry.spawnX, y: place.groundY - 80 };
-    if (data.entry === 'map') start = { x: place.mapSpawnX ?? (place.perch ? place.perch.x + 130 : place.start.x), y: place.groundY - 80 };
+    if (data.at) start = { x: data.at, y: place.groundY - 80 };
+    else if (data.entry === 'map') start = { x: place.mapSpawnX ?? (place.perch ? place.perch.x + 130 : place.start.x), y: place.groundY - 80 };
     this.heroes = players.map((p, i) => new Garuda(this, start.x + i * 60, start.y, p));
     if (entry) this.heroes.forEach((h) => { h.facing = entry.x < place.width / 2 ? 1 : -1; });
     const heroBodies = this.heroes.map((h) => h.body);
@@ -64,6 +66,7 @@ export class WorldScene extends Phaser.Scene {
     this.leaving = false;
     this.unfreezeNext = false;
     music.play(place.music);
+    if (data.toast) this.time.delayedCall(400, () => this.toast(data.toast));
     this.scene.launch('Hud', { placeName: place.name, world: this.scene.key });
   }
 
@@ -80,6 +83,9 @@ export class WorldScene extends Phaser.Scene {
     this.publishHero();
 
     this.events.on('shoot', (hero, x, y, dir, attack) => this.projectiles.push(new WindGust(this, x, y, dir, attack)));
+    this.questsData = this.cache.json.get('quests');
+    ensureQuests(loadSave(), this.questsData);
+    this.events.on('enemyDefeated', (enemy) => this.questEvent('defeat', enemy.type));
     this.events.on('enemyDefeated', (enemy, drops) => {
       if (drops.rune) this.orbs.push(new RuneOrb(this, enemy.x, enemy.y - 30, drops.rune));
       if (drops.heart) this.pickups.push(new HeartPickup(this, enemy.x + 30, enemy.y - 20));
@@ -88,6 +94,7 @@ export class WorldScene extends Phaser.Scene {
       this.sparks.explode(22, hero.x, hero.y);
       sfx(id === 'base' ? 'dropRune' : 'rune');
       if (id !== 'base') this.toast(t(`rune.got.${id}`));
+      if (id !== 'base') this.time.delayedCall(2600, () => this.questEvent('rune', id));
       loadSave().rune = id;
       writeSave();
       this.publishHero();
@@ -107,6 +114,21 @@ export class WorldScene extends Phaser.Scene {
         this.publishHero();
       });
     });
+  }
+
+  // Something a clan job may count (see data/quests.json). Shows progress and saves.
+  questEvent(type, target = null) {
+    const save = loadSave();
+    const moved = recordQuest(save, this.questsData, type, target);
+    if (!moved.length) return;
+    writeSave();
+    const m = moved[moved.length - 1];
+    if (m.ready) {
+      sfx('heart');
+      this.toast(tf('toast.jobDone', { clan: t(`clan.${m.clan}`) }));
+    } else {
+      this.toast(tf('toast.progress', { task: tf(`quest.${m.job.id}.task`, { count: m.job.count }), n: m.progress, count: m.job.count }));
+    }
   }
 
   publishHero() {
@@ -154,6 +176,7 @@ export class WorldScene extends Phaser.Scene {
         h.destroy();
         hero.heal(1);
         sfx('heart');
+        this.questEvent('heart');
         this.stars.explode(6, hero.x, hero.y - 30);
       }
     }
@@ -197,22 +220,25 @@ export class WorldScene extends Phaser.Scene {
 
   startTalk(tk) {
     if (tk.action) { tk.action(); return; }
-    this.talking = { tk, line: 0 };
+    const lines = tk.getLines ? tk.getLines() : tk.lines.map((k) => t(k));
+    this.talking = { tk, line: 0, lines };
     this.heroes.forEach((h) => { h.frozen = true; });
     if (tk.img) this.tweens.add({ targets: tk.img, y: tk.img.y - 26, duration: 140, yoyo: true, ease: 'Quad.easeOut' });
     this.showLine();
   }
 
   showLine() {
-    const { tk, line } = this.talking;
-    this.registry.set('dialogue', { name: tk.name ? t(tk.name) : '', text: t(tk.lines[line]), more: line < tk.lines.length - 1 });
+    const { tk, line, lines } = this.talking;
+    this.registry.set('dialogue', { name: tk.name ? t(tk.name) : '', text: lines[line], more: line < lines.length - 1 });
     sfx('talk', tk.voice);
   }
 
   advanceTalk() {
     this.talking.line += 1;
-    if (this.talking.line >= this.talking.tk.lines.length) {
+    if (this.talking.line >= this.talking.lines.length) {
+      const done = this.talking.tk.onDone;
       this.talking = null;
+      if (done) done();
       this.registry.set('dialogue', null);
       this.unfreezeNext = true;
     } else {

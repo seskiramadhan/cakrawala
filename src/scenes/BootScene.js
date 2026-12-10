@@ -12,6 +12,7 @@ export class BootScene extends Phaser.Scene {
     this.load.json('enemies', 'data/enemies.json');
     this.load.json('runes', 'data/runes.json');
     this.load.json('bosses', 'data/bosses.json');
+    this.load.json('quests', 'data/quests.json');
     this.load.json('island-cloud-kingdom', 'data/islands/cloud-kingdom.json');
     this.load.json('village', 'data/village.json');
     this.load.json('map', 'data/map.json');

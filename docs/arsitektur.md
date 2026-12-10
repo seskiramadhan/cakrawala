@@ -45,7 +45,9 @@ Places are JSON (`data/village.json`, `data/islands/*.json`): size, ground, plat
 
 **Scenes are reused:** Phaser keeps the same scene object when a scene starts again, so every flag (`leaving`, `closing`, `flying`, …) must be reset in `create()`.
 
-**Save** (`src/core/save.js`): version 3 = `{ village.built, clans, map.unlocked, rune }` with upgrades from versions 1 and 2. Written when the rune changes. Review helper: `?village=full` shows every building.
+**Save** (`src/core/save.js`): version 5 = `{ village.built, clans, map.unlocked, rune, shards, bosses, quests }` with upgrades from every older version. Written when the rune changes, a job moves, a boss is beaten or a building is built.
+
+**Quests:** `WorldScene.questEvent(type, target)` is called on enemy defeated (`defeat`), rune taken (`rune`), heart picked up (`heart`), freeze / shatter hits (`freeze`, `shatter`) and boss beaten (`boss`). Talkables can have `getLines()` (built at talk time) and `onDone()`; the village restarts itself (`scene.restart({ at, toast })`) when a building is finished. Review helper: `?village=full` shows every building.
 
 **Sound:** `src/core/audio.js` builds one AudioContext on the first tap (Safari rule), with buses master → sfx / music (+ small echo). Instruments are tiny synth functions; `sfx(name)` plays an effect through its measured level (`LEVEL` table); `music.play(name)` schedules a song from `src/core/songs.js` 0.25 s ahead and loops it. Each place JSON names its `music`. `renderOffline()` renders songs/effects for `tests/sound_preview.py`.
 

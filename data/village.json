@@ -34,9 +34,8 @@
       "id": "questBoard",
       "x": 820,
       "clan": null,
-      "talk": [
-        "building.questBoard.1"
-      ]
+      "talk": [],
+      "board": true
     },
     {
       "id": "runeShrine",

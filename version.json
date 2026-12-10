@@ -1,5 +1,5 @@
 {
- "version": "5e415b650d",
+ "version": "eab39ab1e6",
  "files": [
   "index.html",
   "manifest.webmanifest",
@@ -30,6 +30,7 @@
   "src/scenes/VillageScene.js",
   "src/scenes/WorldScene.js",
   "src/systems/combat.js",
+  "src/systems/quests.js",
   "src/systems/rules.js",
   "src/ui/soundButton.js",
   "src/ui/style.js",
@@ -44,6 +45,7 @@
   "data/enemies.json",
   "data/islands/cloud-kingdom.json",
   "data/map.json",
+  "data/quests.json",
   "data/runes.json",
   "data/village.json",
   "assets/backgrounds/cloud-kingdom.svg",

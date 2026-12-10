@@ -79,8 +79,10 @@ def main():
                     if not d or not d.get('text'):
                         problems.append(f'{name}: talking to the owl did not open a dialogue')
                     page.screenshot(path=f'{OUT}/{name}-{lang}-village-talk.png')
-                    page.keyboard.press('KeyX'); page.wait_for_timeout(250)
-                    page.keyboard.press('KeyX'); page.wait_for_timeout(250)
+                    for _ in range(6):
+                        if not page.evaluate("() => window.__game.registry.get('dialogue')"):
+                            break
+                        page.keyboard.press('KeyX'); page.wait_for_timeout(300)
                     if page.evaluate("() => window.__game.registry.get('dialogue')"):
                         problems.append(f'{name}: dialogue did not close')
                     page.keyboard.press('Escape'); page.wait_for_timeout(300)

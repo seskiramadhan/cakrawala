@@ -1,7 +1,7 @@
 // Versioned save in localStorage. Each save stores its version; old saves are upgraded, never broken.
 
 const KEY = 'cakrawala.save';
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 function fresh() {
   return {
@@ -12,6 +12,7 @@ function fresh() {
     rune: 'base',
     shards: [],
     bosses: {},
+    quests: {},
   };
 }
 
@@ -20,6 +21,7 @@ const UPGRADES = {
   1: (s) => { s.map = { unlocked: ['village', 'cloudKingdom'] }; s.version = 2; return s; },
   2: (s) => { s.rune = 'base'; s.version = 3; return s; },
   3: (s) => { s.shards = []; s.bosses = {}; s.version = 4; return s; },
+  4: (s) => { s.quests = {}; s.version = 5; return s; },
 };
 
 let state = null;

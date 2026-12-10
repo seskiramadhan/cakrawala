@@ -13,13 +13,14 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 
 ## Where the game is now (update this when it changes)
 Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `master`; Ayah tests on iPad and iPhone).
-- **Title** → **Nest Village** (home base): Garuda's eggshell nest, quest board (empty), 4 clan plots with clan birds you can talk to, a **Sky Perch**.
+- **Title** → **Nest Village** (home base): Garuda's eggshell nest, quest board, 4 clan plots with clan birds you can talk to, a **Sky Perch**.
 - **Sky Perch → Sky Map**: tap an island to fly there. Open: Nest Village, Cloud Kingdom. The 4 clan islands and Storm Eye are storm-covered "???".
 - **Cloud Kingdom**: Storm Puffs (give **Wind**) and Drizzle Drops (give **Frost**). Beat one → a rune orb drops → take it (action button) → Garuda changes form. Wind: peck shoots gusts, hold jump to glide. Frost: big ice slash freezes enemies into ice blocks you can stand on (hit a frozen one with anything else to shatter it). Fire is in `data/runes.json`, no enemy gives it yet. Drop a rune with V / LB / tapping the rune badge.
 - **Hearts:** 3; bumping an enemy costs 1; enemies sometimes drop a heart; at 0 Garuda rests and comes back at the island start without his rune. The current rune is saved.
 - **Sound:** all sound effects plus 4 original songs (village waltz, Cloud Kingdom, Sky Map, title), made in code (`src/core/audio.js`, songs as note lists in `src/core/songs.js`). 🔊 button next to pause and on the title. Respects the iPhone silent switch. Listen without the game: `python3 tests/sound_preview.py` → `tests/out/sound/*.mp3`.
 - **Boss:** walk to the far right of the Cloud Kingdom → arena locks → **Grumble Nimbus** (24 HP): floats over you, rains, gets tired and sinks low (hits count double, touching is safe), lightning with a warning circle, splits off 2 Storm Puffs at 16 and 8 HP. Boss music. Win → **Storm Shard** → Lantern Library + Glitter Market open on the map (they say "opens soon": no place built yet). Saved (`bosses`, `shards`). Data: `data/bosses.json`, code: `src/entities/GrumbleNimbus.js`.
-- **Not built yet:** quests, village growth, Settings screen, places for the clan islands.
+- **Quests + village growth:** each clan bird gives 2 jobs (`data/quests.json`): hawks = pop 5 Storm Puffs, beat Grumble Nimbus → Arena; owls = take Wind, take Frost → Rune Shrine; cranes = pick up 3 hearts, freeze 3 enemies → Healer's Tent; magpies = pop 4 Drizzle Drops, shatter 3 ice blocks → Shop. Progress toasts while playing; the **quest board** lists all jobs; talk to the bird to turn in; the last job builds their building (village redraws). Rules in `src/systems/quests.js` (tested). Save v5 (`quests`).
+- **Not built yet:** Settings screen, places for the clan islands, what the new buildings do inside.
 - Review helper: `?rune=frost` (or wind/fire) starts with that rune; `?village=full` shows every building.
 - Garuda is a **paper-doll rig** (floppy, waddly). An orange **"New version!"** button appears when a new version is pushed.
 - How it is wired (scenes, data, save, update button): `docs/arsitektur.md` › "How the game is wired today".
@@ -75,6 +76,7 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `data/runes.json`, `src/systems/rules.js` | Runes and their attacks; game rules as plain functions (tested by `tests/logic.mjs`) |
 | `src/entities/Enemy.js` | Base for small enemies (hit, freeze into ice, pop, drops, respawn); `StormPuff`, `DrizzleDrop` add movement |
 | `data/bosses.json`, `src/entities/GrumbleNimbus.js` | Boss stats and the Cloud Kingdom boss (arena logic in `IslandScene`: `startFight`, `endFight`, shard) |
+| `data/quests.json`, `src/systems/quests.js` | Clan jobs and village growth (record, turnIn, catchUp); talk lines built in `VillageScene` (`clanLines`, `boardLines`) |
 | `src/core/audio.js`, `src/core/songs.js` | Web Audio synth (bell, pluck, flute, bass), sound effects with measured levels, music player; songs as note lists |
 | `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → rune → boss → home) |
 
