@@ -176,7 +176,8 @@ export class MapScene extends Phaser.Scene {
 
   choose() {
     const n = this.nodes[this.sel];
-    if (!n.open || !n.scene) { this.showMsg(t('map.locked')); sfx('locked'); return; }
+    if (!n.open) { this.showMsg(t('map.locked')); sfx('locked'); return; }
+    if (!n.scene) { this.showMsg(t('map.soon')); sfx('tap'); return; }
     if (this.sel === this.here) { this.close(); return; }
     this.fly(this.sel);
   }

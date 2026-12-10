@@ -3,9 +3,14 @@ import { StormPuff } from '../entities/StormPuff.js';
 import { DrizzleDrop } from '../entities/DrizzleDrop.js';
 import { updateCombat } from '../systems/combat.js';
 import { players } from '../core/players.js';
-import { sfx } from '../core/audio.js';
+import { sfx, music } from '../core/audio.js';
+import { GrumbleNimbus } from '../entities/GrumbleNimbus.js';
+import { loadSave, writeSave } from '../core/save.js';
+import { t } from '../core/i18n.js';
+import { TEX_RES } from '../entities/textures.js';
 
 const ENEMY_TYPES = { stormPuff: StormPuff, drizzleDrop: DrizzleDrop };
+const BOSS_TYPES = { grumbleNimbus: GrumbleNimbus };
 
 export class IslandScene extends WorldScene {
   constructor() { super('Island'); }
@@ -14,19 +19,12 @@ export class IslandScene extends WorldScene {
 
   create(data) {
     this.createWorld({ place: data.place || this.defaultPlace, entry: data.entry });
-    const enemyStats = this.cache.json.get('enemies');
+    this.enemyStats = this.cache.json.get('enemies');
+    this.enemies = [];
+    this.byBody = new Map();
+    for (const e of this.place.enemies || []) this.spawnEnemy(e.type, e);
 
-    this.enemies = (this.place.enemies || []).map((e) => {
-      const Type = ENEMY_TYPES[e.type];
-      if (!Type) throw new Error(`Unknown enemy type: ${e.type}`);
-      return new Type(this, e, enemyStats[e.type]);
-    });
-    const enemyBodies = this.enemies.map((e) => e.body);
-    this.physics.add.collider(enemyBodies, this.solids);
-    this.physics.add.collider(enemyBodies, this.oneWay);
-    // frozen enemies are ice blocks Garuda can stand on
-    const byBody = new Map(this.enemies.map((e) => [e.body, e]));
-    this.physics.add.collider(this.heroes.map((h) => h.body), enemyBodies, null, (h, e) => byBody.get(e)?.frozen);
+    this.setupBoss();
 
     this.events.on('hit', (x, y, finished, shatter, frozen) => {
       sfx(shatter ? 'shatter' : frozen ? 'freeze' : 'hit');
@@ -37,6 +35,106 @@ export class IslandScene extends WorldScene {
     });
     this.events.on('bump', () => this.cameras.main.shake(120, 0.006));
     this.hitStop = 0;
+  }
+
+  // Add an enemy (from the map data, or split off by a boss). overrides change its stats.
+  spawnEnemy(type, spawn, overrides = {}) {
+    const Type = ENEMY_TYPES[type];
+    if (!Type) throw new Error(`Unknown enemy type: ${type}`);
+    const e = new Type(this, spawn, { ...this.enemyStats[type], ...overrides });
+    this.enemies.push(e);
+    this.byBody.set(e.body, e);
+    this.physics.add.collider(e.body, this.solids);
+    this.physics.add.collider(e.body, this.oneWay);
+    // a frozen enemy is an ice block Garuda can stand on
+    this.physics.add.collider(this.heroes.map((h) => h.body), e.body, null, () => e.frozen);
+    return e;
+  }
+
+  // ---- boss arena: walk in to start the fight, the camera and a wall keep you in until it ends
+  setupBoss() {
+    this.boss = null;
+    this.fight = false;
+    this.shard = null;
+    this.arenaWall = null;
+    this.registry.set('boss', null);
+    const spec = this.place.boss;
+    if (!spec) return;
+    this.bossSpec = spec;
+    this.bossStats = this.cache.json.get('bosses')[spec.type];
+    this.bossBeaten = !!loadSave().bosses[spec.type];
+    this.calmShown = false;
+    this.events.on('bossDefeated', (boss) => this.onBossDefeated(boss));
+    this.events.on('faint', () => { if (this.fight) this.time.delayedCall(1400, () => this.endFight(false)); });
+  }
+
+  startFight() {
+    const spec = this.bossSpec;
+    this.fight = true;
+    const cam = this.cameras.main;
+    cam.setBounds(spec.arenaX, 0, this.place.width - spec.arenaX, this.place.height);
+    this.arenaWall = this.add.zone(spec.arenaX - 10, this.place.height / 2, 20, this.place.height * 2);
+    this.physics.add.existing(this.arenaWall, true);
+    this.physics.add.collider(this.heroes.map((h) => h.body), this.arenaWall);
+    this.respawnPoint = { x: spec.arenaX - 220, y: this.place.groundY - 80 };
+    this.boss = new BOSS_TYPES[spec.type](this, spec, this.bossStats);
+    this.boss.isBoss = true;
+    this.enemies.push(this.boss);
+    music.play('boss');
+    this.toast(t('boss.hint'));
+  }
+
+  endFight(won) {
+    this.fight = false;
+    if (this.boss && !won) {
+      this.boss.destroy();
+      // puffs split off by the boss go too
+      this.enemies.filter((e) => e.stats && e.stats.respawnMs === 0).forEach((e) => { e.alive = false; e.sprite.setVisible(false); e.body.body.enable = false; });
+    }
+    this.enemies = this.enemies.filter((e) => e !== this.boss);
+    this.boss = null;
+    this.registry.set('boss', null);
+    if (this.arenaWall) { this.arenaWall.destroy(); this.arenaWall = null; }
+    this.cameras.main.setBounds(0, 0, this.place.width, this.place.height);
+    music.play(this.place.music);
+  }
+
+  onBossDefeated(boss) {
+    // the Storm Shard falls where the boss was
+    const gy = this.place.groundY;
+    const img = this.add.image(boss.x, boss.y, 'storm-shard').setDepth(12).setScale(1.1 / TEX_RES);
+    this.tweens.add({ targets: img, y: gy - 70, duration: 900, ease: 'Bounce.easeOut' });
+    this.tweens.add({ targets: img, angle: { from: -8, to: 8 }, duration: 700, yoyo: true, repeat: -1 });
+    this.shard = img;
+    this.endFight(true);
+  }
+
+  collectShard() {
+    const img = this.shard;
+    this.shard = null;
+    sfx('shard');
+    this.sparks.explode(30, img.x, img.y);
+    img.destroy();
+    const save = loadSave();
+    const stats = this.bossStats;
+    save.bosses[this.bossSpec.type] = true;
+    if (!save.shards.includes(stats.shard)) save.shards.push(stats.shard);
+    for (const id of stats.unlocks) if (!save.map.unlocked.includes(id)) save.map.unlocked.push(id);
+    writeSave();
+    this.bossBeaten = true;
+    this.calmShown = true;
+    this.toast(t('toast.shard'));
+  }
+
+  updateBoss() {
+    if (!this.bossSpec) return;
+    const hero = this.heroes[0];
+    if (this.shard && Phaser.Math.Distance.Between(hero.x, hero.y, this.shard.x, this.shard.y) < 90) this.collectShard();
+    if (this.fight || hero.fainted) return;
+    if (hero.x > this.bossSpec.arenaX + 60) {
+      if (!this.bossBeaten && !this.shard) this.startFight();
+      else if (this.bossBeaten && !this.calmShown) { this.calmShown = true; this.toast(t('toast.bossAgain')); }
+    }
   }
 
   update(time, delta) {
@@ -55,6 +153,7 @@ export class IslandScene extends WorldScene {
     this.enemies.forEach((e) => e.update(dt, time, this.heroes));
     updateCombat(this, this.heroes, this.enemies, this.projectiles);
     this.updatePickups(dt, time);
+    this.updateBoss();
     this.endFrame();
   }
 }

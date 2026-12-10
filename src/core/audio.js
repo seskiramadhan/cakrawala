@@ -206,6 +206,11 @@ const SFX = {
   tap: (t) => sweep('sine', 900, 1200, t, 0.05, 0.18),
   start: (t) => ['G4', 'C5', 'E5', 'G5'].forEach((n, i) => bell(freq(n), t + i * 0.08, 0.4, 0.6, sfxBus)),
   pause: (t) => { bell(freq('E5'), t, 0.2, 0.4, sfxBus); bell(freq('C5'), t + 0.08, 0.3, 0.4, sfxBus); },
+  roar: (t) => { sweep('sawtooth', 140, 70, t, 0.7, 0.12); noise(t, 0.7, 0.35, 'lowpass', 500, 120); sweep('triangle', 110, 60, t, 0.8, 0.4); },
+  rain: (t) => { for (let i = 0; i < 10; i++) noise(t + i * 0.09, 0.05, 0.12, 'highpass', 3000, 5000); },
+  thunder: (t) => { noise(t, 0.08, 0.6, 'highpass', 2000, 4000); noise(t + 0.02, 1.2, 0.6, 'lowpass', 900, 60); sweep('sine', 70, 35, t, 1.0, 0.5); },
+  bossDown: (t) => ['C5', 'E5', 'G5', 'C6', 'G5', 'C6', 'E6'].forEach((n, i) => bell(freq(n), t + i * 0.11, 0.5, 0.6, sfxBus)),
+  shard: (t) => { ['G5', 'B5', 'D6', 'G6'].forEach((n, i) => bell(freq(n), t + i * 0.09, 0.6, 0.6, sfxBus)); flute(freq('G5'), t + 0.4, 0.8, 0.6, sfxBus); },
 };
 
 // loudness of each effect, measured with tests/sound_preview.py so they sit together evenly

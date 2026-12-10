@@ -59,5 +59,10 @@
   "rune.got.frost": "Frost Rune! Freeze enemies, then stand on them.",
   "rune.got.fire": "Fire Rune! Peck to dash through enemies.",
   "rune.dropped": "Rune dropped",
-  "toast.faint": "Garuda needs a little rest!"
+  "toast.faint": "Garuda needs a little rest!",
+  "boss.grumbleNimbus": "Grumble Nimbus",
+  "boss.hint": "Peck him when he is tired and sinks low!",
+  "toast.shard": "Storm Shard! The Storm cleared from two islands.",
+  "map.soon": "The Storm is gone from here. This island opens soon!",
+  "toast.bossAgain": "Grumble Nimbus is resting. The sky here is calm."
 }

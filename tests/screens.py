@@ -144,7 +144,16 @@ def main():
                     page.keyboard.press('KeyV'); page.wait_for_timeout(300)
                     if page.evaluate(f"() => {I}.heroes[0].rune") != 'base':
                         problems.append(f'{name}: dropping the rune did not work')
-                    page.evaluate(f"() => {{ {I}.heroes[0].hurtT = 0; }}")
+                    # boss arena: walking in starts Grumble Nimbus and shows the boss bar
+                    page.evaluate(f"() => {{ const h = {I}.heroes[0]; h.hurtT = 1e9; h.body.body.reset({I}.place.boss.arenaX + 200, 520); }}")
+                    try:
+                        page.wait_for_function("() => window.__game.registry.get('boss')", timeout=8000)
+                        page.wait_for_timeout(1800)
+                        page.screenshot(path=f'{OUT}/{name}-{lang}-boss.png')
+                    except Exception:
+                        problems.append(f'{name}: the boss fight did not start')
+                    page.evaluate(f"() => {{ const s = {I}; s.endFight(false); s.heroes[0].body.body.reset(300, 520); s.heroes[0].hurtT = 0; }}")
+                    page.wait_for_timeout(600)
                     # and fly home from the island perch
                     use_perch('Island', 110)
                     page.keyboard.press('ArrowLeft'); page.wait_for_timeout(200)

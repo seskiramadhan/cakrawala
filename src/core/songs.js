@@ -78,7 +78,31 @@ const titleChords = bounce([
   ['G2', 'D3', ['B4', 'D5']], ['C3', 'G3', ['C5', 'E5']], ['A2', 'E3', ['C5', 'E5']], ['D3', 'A3', ['C5', 'F#5']],
 ]);
 
+// ---- Boss: driving 4/4 in A minor (pluck lead, pulsing bass)
+const bossMelody = [
+  ['A4', 0.5], ['C5', 0.5], ['E5', 0.5], ['A5', 0.5], ['G5', 0.5], ['E5', 0.5], ['C5', 0.5], ['E5', 0.5],
+  ['F5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5], ['B4', 1], ['E5', 1],
+  ['A4', 0.5], ['C5', 0.5], ['E5', 0.5], ['A5', 0.5], ['B5', 0.5], ['A5', 0.5], ['G5', 0.5], ['E5', 0.5],
+  ['F5', 1], ['G5', 1], ['G#5', 1], ['E5', 1],
+];
+const pulse = (n, k) => Array.from({ length: k }, () => [n, 0.5]);
+const bossBass = [...pulse('A2', 8), ...pulse('F2', 4), ...pulse('G2', 4), ...pulse('A2', 8), ...pulse('D2', 4), ...pulse('E2', 4)];
+const bossHits = [
+  [['A4', 'E5'], 1, 0.5], ['R', 1], [['A4', 'E5'], 1, 0.5], ['R', 1],
+  [['F4', 'C5'], 1, 0.5], ['R', 1], [['G4', 'D5'], 1, 0.5], ['R', 1],
+  [['A4', 'E5'], 1, 0.5], ['R', 1], [['A4', 'E5'], 1, 0.5], ['R', 1],
+  [['D4', 'A4'], 1, 0.5], ['R', 1], [['E4', 'G#4'], 1, 0.5], ['R', 1],
+];
+
 export const SONGS = {
+  boss: {
+    bpm: 144,
+    tracks: [
+      { inst: 'pluck', notes: bossMelody, vel: 1 },
+      { inst: 'bass', notes: bossBass, vel: 0.9 },
+      { inst: 'bell', notes: bossHits, vel: 0.8 },
+    ],
+  },
   village: {
     bpm: 104,
     tracks: [

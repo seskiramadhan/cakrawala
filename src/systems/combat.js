@@ -21,7 +21,7 @@ export function updateCombat(scene, heroes, enemies, projectiles) {
     const hb = hero.body.body;
     const heroRect = new Phaser.Geom.Rectangle(hb.x + 10, hb.y + 10, hb.width - 20, hb.height - 14);
     for (const e of enemies) {
-      if (!e.alive || e.stunT > 0 || e.frozen) continue;
+      if (!e.alive || e.stunT > 0 || e.frozen || e.harmless || e.isBoss) continue;
       if (Phaser.Geom.Intersects.RectangleToRectangle(heroRect, e.bounds())) {
         if (hero.hurt(e.x)) scene.events.emit('bump', hero.x, hero.y);
       }

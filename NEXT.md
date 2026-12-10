@@ -4,6 +4,7 @@
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
+- [ ] **Ayah:** fight Grumble Nimbus on the iPad and say if it is too hard/easy (HP, rain speed, lightning count live in `data/bosses.json`)
 - [ ] **Ayah:** listen to the music and effects (in game, or the MP3 previews from `tests/sound_preview.py`) and say what to change (tempo, instruments, louder/softer)
 - [ ] **Ayah:** review the 8 stage concept cards (`art/concept/stages/`, regenerate with `python3 tools/stage_cards.py`): names, themes, small enemies, bosses, runes. After approval: write the final list into `docs/desain.md` + names into `data/map.json`
 - [ ] **Ayah:** review the nest village and the sky map (look, island names, what the clans say, building spots)
@@ -21,6 +22,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Cloud Kingdom boss **Grumble Nimbus**: arena at the island's right end (camera + wall lock), rain, lightning with warning, tired phase (double damage), splits off Storm Puffs, HUD boss bar, boss music; Storm Shard unlocks Lantern Library + Glitter Market on the map; save v4 (`shards`, `bosses`). Fainting in the fight resets it (10 Dec 2026)
 - [x] Sound (style A): 25 sound effects with evened-out levels, songs for village (3/4 waltz), Cloud Kingdom, Sky Map, title; 🔊 button; respects the iPhone silent switch (decided: respect it); MP3 preview renderer `tests/sound_preview.py` (10 Dec 2026)
 - [x] Rune loop + health: Storm Puff → Wind (gusts, glide), new Drizzle Drop → Frost (freeze enemies into ice blocks to stand on, shatter for double damage), Fire ready in data; rune orbs, take/drop, form swap, hearts with pickups, rest-and-return at 0 hearts, rune saved (save v3). Logic tests `tests/logic.mjs` (10 Dec 2026)
 - [x] Stage concept cards (draft for review): 8 square cards, each with scenery, 2 small enemies, the boss and its rune (10 Dec 2026)

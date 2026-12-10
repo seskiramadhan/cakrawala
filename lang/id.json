@@ -59,5 +59,10 @@
   "rune.got.frost": "Rune Es! Bekukan musuh, lalu berdiri di atasnya.",
   "rune.got.fire": "Rune Api! Patuk untuk melesat menembus musuh.",
   "rune.dropped": "Rune dilepas",
-  "toast.faint": "Garuda perlu istirahat sebentar!"
+  "toast.faint": "Garuda perlu istirahat sebentar!",
+  "boss.grumbleNimbus": "Grumble Nimbus",
+  "boss.hint": "Patuk dia saat dia lelah dan turun rendah!",
+  "toast.shard": "Kepingan Badai! Badai hilang dari dua pulau.",
+  "map.soon": "Badai sudah pergi dari sini. Pulau ini segera dibuka!",
+  "toast.bossAgain": "Grumble Nimbus sedang istirahat. Langit di sini tenang."
 }

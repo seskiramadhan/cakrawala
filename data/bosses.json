@@ -1,0 +1,17 @@
+{
+  "grumbleNimbus": {
+    "name": "boss.grumbleNimbus",
+    "hp": 24,
+    "speed": 170,
+    "floatY": 250,
+    "tiredY": 470,
+    "rainMs": 3000,
+    "rainEveryMs": 140,
+    "tiredMs": 2600,
+    "strikes": 3,
+    "strikeWarnMs": 800,
+    "puffsAtHp": [16, 8],
+    "shard": "cloudKingdom",
+    "unlocks": ["lanternLibrary", "glitterMarket"]
+  }
+}

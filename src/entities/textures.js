@@ -289,3 +289,49 @@ export function makeRuneTextures(scene) {
     g.beginPath(); g.arc(55, 96, 7, Math.PI * 0.15, Math.PI * 0.85, false); g.strokePath();
   });
 }
+
+// ---- boss: Grumble Nimbus (giant grumpy rain cloud), its raindrops and the Storm Shard ----
+function nimbusBody(g) {
+  const puffs = [[70, 150, 62], [130, 100, 80], [210, 84, 92], [290, 104, 78], [340, 156, 58], [200, 170, 96], [110, 180, 60], [290, 186, 64]];
+  g.fillStyle(0x2a1e2e, 1); puffs.forEach(([x, y, r]) => g.fillCircle(x, y, r + 7));
+  g.fillStyle(0x7d78a6, 1); puffs.forEach(([x, y, r]) => g.fillCircle(x, y, r));
+  g.fillStyle(0x9a95c4, 1); g.fillCircle(150, 80, 38); g.fillCircle(230, 66, 26);
+}
+
+export function makeBossTextures(scene) {
+  bake(scene, 'nimbus', 410, 280, (g) => {
+    nimbusBody(g);
+    // angry brows and eyes
+    g.lineStyle(10, 0x1f2a44, 1);
+    g.lineBetween(118, 108, 178, 132); g.lineBetween(292, 108, 232, 132);
+    g.fillStyle(0x1f2a44, 1); g.fillEllipse(160, 156, 34, 44); g.fillEllipse(250, 156, 34, 44);
+    g.fillStyle(0xffffff, 1); g.fillCircle(153, 145, 8); g.fillCircle(243, 145, 8);
+    g.fillStyle(0x1f2a44, 1); g.fillEllipse(205, 214, 42, 24);
+    g.fillStyle(0xff9aa2, 0.7); g.fillEllipse(110, 190, 30, 14); g.fillEllipse(300, 190, 30, 14);
+  });
+  bake(scene, 'nimbus-tired', 410, 280, (g) => {
+    nimbusBody(g);
+    // dizzy swirl eyes and a puffing mouth
+    g.lineStyle(7, 0x1f2a44, 1);
+    for (const cx of [160, 250]) {
+      g.beginPath(); g.arc(cx, 156, 20, 0, Math.PI * 1.6, false); g.strokePath();
+      g.beginPath(); g.arc(cx, 156, 9, Math.PI, Math.PI * 2.6, false); g.strokePath();
+    }
+    g.fillStyle(0x1f2a44, 1); g.fillCircle(205, 216, 16);
+    g.fillStyle(0xff9aa2, 0.8); g.fillEllipse(110, 190, 30, 14); g.fillEllipse(300, 190, 30, 14);
+    g.fillStyle(0xffffff, 0.9); g.fillCircle(330, 230, 10); g.fillCircle(350, 210, 6);
+  });
+  bake(scene, 'raindrop', 24, 36, (g) => {
+    g.fillStyle(0x2a1e2e, 1); g.fillCircle(12, 23, 11); g.fillTriangle(12, 0, 2, 20, 22, 20);
+    g.fillStyle(0x7cb8ff, 1); g.fillCircle(12, 23, 8); g.fillTriangle(12, 4, 5, 20, 19, 20);
+    g.fillStyle(0xffffff, 0.7); g.fillCircle(9, 21, 3);
+  });
+  bake(scene, 'storm-shard', 90, 120, (g) => {
+    g.fillStyle(0xfff3a8, 0.35); g.fillCircle(45, 60, 44);
+    const pts = [{ x: 45, y: 6 }, { x: 78, y: 50 }, { x: 58, y: 112 }, { x: 32, y: 112 }, { x: 12, y: 50 }];
+    g.fillStyle(0x2a1e2e, 1); g.fillPoints(pts.map((p) => ({ x: 45 + (p.x - 45) * 1.1, y: 60 + (p.y - 60) * 1.08 })), true);
+    g.fillStyle(0x9f8bff, 1); g.fillPoints(pts, true);
+    g.fillStyle(0xc9bcff, 1); g.fillPoints([{ x: 45, y: 6 }, { x: 78, y: 50 }, { x: 45, y: 60 }], true);
+    g.fillStyle(0xffffff, 0.8); g.fillTriangle(30, 44, 40, 30, 38, 70);
+  });
+}

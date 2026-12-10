@@ -48,6 +48,10 @@ export class HudScene extends Phaser.Scene {
     // short messages (got a rune, fainted…)
     this.toastText = this.add.text(0, 0, '', { ...FONT.body, color: '#ffffff', stroke: '#1f2a44', strokeThickness: 8, wordWrap: { width: 600 } }).setOrigin(0.5).setAlpha(0);
     this.shownToast = null;
+    // boss health bar
+    this.bossBar = this.add.graphics();
+    this.bossName = this.add.text(0, 0, '', { ...FONT.button, color: '#ffffff', stroke: '#1f2a44', strokeThickness: 6 }).setOrigin(0.5, 1);
+    this.shownBoss = undefined;
 
     this.layout();
     this.scale.on('resize', this.layout, this);
@@ -86,6 +90,25 @@ export class HudScene extends Phaser.Scene {
     this.shownDialogue = undefined; // redraw the panel at the new size
     this.shownHearts = '';
     this.shownRune = undefined;
+    this.shownBoss = undefined;
+  }
+
+  drawBoss(b) {
+    this.bossBar.clear();
+    this.bossName.setVisible(!!b);
+    if (!b) return;
+    const { width } = this.scale;
+    const u = uiUnit(this);
+    const inset = safeInsets();
+    const w = Math.min(width * 0.5, u * 90), h = u * 3.2;
+    const x = (width - w) / 2, y = inset.top + u * 9;
+    this.bossName.setFontSize(Math.round(u * 3.6)).setText(t(b.name)).setPosition(width / 2, y - u * 0.6);
+    const g = this.bossBar;
+    g.fillStyle(0x1f2a44, 0.9); g.fillRoundedRect(x - u * 0.6, y - u * 0.6, w + u * 1.2, h + u * 1.2, (h + u * 1.2) / 2);
+    g.fillStyle(0x4a4470, 1); g.fillRoundedRect(x, y, w, h, h / 2);
+    const k = Math.max(0, b.hp / b.max);
+    if (k > 0) { g.fillStyle(0xb48cff, 1); g.fillRoundedRect(x, y, Math.max(h, w * k), h, h / 2); }
+    g.fillStyle(0xffffff, 0.35); g.fillRoundedRect(x + h * 0.3, y + h * 0.15, Math.max(0, w * k - h * 0.6), h * 0.3, h * 0.15);
   }
 
   drawHearts(h) {
@@ -175,6 +198,9 @@ export class HudScene extends Phaser.Scene {
     }
     const r = this.registry.get('rune');
     if (r !== this.shownRune) { this.shownRune = r; this.drawRune(r); }
+    const boss = this.registry.get('boss');
+    const bossKey = boss ? `${boss.hp}/${boss.max}` : null;
+    if (bossKey !== this.shownBoss) { this.shownBoss = bossKey; this.drawBoss(boss); }
     const toast = this.registry.get('toast');
     if (toast && toast !== this.shownToast) {
       this.shownToast = toast;

@@ -1,5 +1,5 @@
 {
- "version": "59663811c6",
+ "version": "5e415b650d",
  "files": [
   "index.html",
   "manifest.webmanifest",
@@ -15,6 +15,7 @@
   "src/entities/Enemy.js",
   "src/entities/Garuda.js",
   "src/entities/GarudaRig.js",
+  "src/entities/GrumbleNimbus.js",
   "src/entities/Pickups.js",
   "src/entities/StormPuff.js",
   "src/entities/textures.js",
@@ -39,6 +40,7 @@
   "src/world/mapIcons.js",
   "lang/en.json",
   "lang/id.json",
+  "data/bosses.json",
   "data/enemies.json",
   "data/islands/cloud-kingdom.json",
   "data/map.json",

@@ -18,7 +18,8 @@ Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `maste
 - **Cloud Kingdom**: Storm Puffs (give **Wind**) and Drizzle Drops (give **Frost**). Beat one → a rune orb drops → take it (action button) → Garuda changes form. Wind: peck shoots gusts, hold jump to glide. Frost: big ice slash freezes enemies into ice blocks you can stand on (hit a frozen one with anything else to shatter it). Fire is in `data/runes.json`, no enemy gives it yet. Drop a rune with V / LB / tapping the rune badge.
 - **Hearts:** 3; bumping an enemy costs 1; enemies sometimes drop a heart; at 0 Garuda rests and comes back at the island start without his rune. The current rune is saved.
 - **Sound:** all sound effects plus 4 original songs (village waltz, Cloud Kingdom, Sky Map, title), made in code (`src/core/audio.js`, songs as note lists in `src/core/songs.js`). 🔊 button next to pause and on the title. Respects the iPhone silent switch. Listen without the game: `python3 tests/sound_preview.py` → `tests/out/sound/*.mp3`.
-- **Not built yet:** quests, village growth, boss, Settings screen.
+- **Boss:** walk to the far right of the Cloud Kingdom → arena locks → **Grumble Nimbus** (24 HP): floats over you, rains, gets tired and sinks low (hits count double, touching is safe), lightning with a warning circle, splits off 2 Storm Puffs at 16 and 8 HP. Boss music. Win → **Storm Shard** → Lantern Library + Glitter Market open on the map (they say "opens soon": no place built yet). Saved (`bosses`, `shards`). Data: `data/bosses.json`, code: `src/entities/GrumbleNimbus.js`.
+- **Not built yet:** quests, village growth, Settings screen, places for the clan islands.
 - Review helper: `?rune=frost` (or wind/fire) starts with that rune; `?village=full` shows every building.
 - Garuda is a **paper-doll rig** (floppy, waddly). An orange **"New version!"** button appears when a new version is pushed.
 - How it is wired (scenes, data, save, update button): `docs/arsitektur.md` › "How the game is wired today".
@@ -73,8 +74,9 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `tools/stamp.mjs`, `src/core/updates.js` | Version stamp + "New version!" button |
 | `data/runes.json`, `src/systems/rules.js` | Runes and their attacks; game rules as plain functions (tested by `tests/logic.mjs`) |
 | `src/entities/Enemy.js` | Base for small enemies (hit, freeze into ice, pop, drops, respawn); `StormPuff`, `DrizzleDrop` add movement |
+| `data/bosses.json`, `src/entities/GrumbleNimbus.js` | Boss stats and the Cloud Kingdom boss (arena logic in `IslandScene`: `startFight`, `endFight`, shard) |
 | `src/core/audio.js`, `src/core/songs.js` | Web Audio synth (bell, pluck, flute, bass), sound effects with measured levels, music player; songs as note lists |
-| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → rune → home) |
+| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → rune → boss → home) |
 
 ## Run and check
 - Play locally: `python3 -m http.server 8000` in the repo, open `http://localhost:8000`.
