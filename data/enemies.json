@@ -5,7 +5,21 @@
     "speed": 60,
     "patrol": 160,
     "knockback": 380,
-    "rune": null,
-    "respawnMs": 2500
+    "rune": "wind",
+    "respawnMs": 2500,
+    "heartChance": 0.25
+  },
+  "drizzleDrop": {
+    "name": "enemy.drizzleDrop",
+    "hp": 2,
+    "speed": 170,
+    "patrol": 260,
+    "knockback": 420,
+    "rune": "frost",
+    "heartChance": 0.25,
+    "respawnMs": 3500,
+    "sight": 420,
+    "hop": 620,
+    "hopMs": 1100
   }
 }

@@ -1,0 +1,18 @@
+{
+  "base": {
+    "name": "rune.base", "form": "base", "color": "#ffe680",
+    "attack": { "kind": "peck", "type": "melee", "reach": 62, "w": 120, "h": 96, "damage": 1, "knockback": 380 }
+  },
+  "wind": {
+    "name": "rune.wind", "form": "wind", "color": "#4fb36a", "glide": 170,
+    "attack": { "kind": "wind", "type": "projectile", "speed": 780, "range": 400, "damage": 1, "knockback": 600 }
+  },
+  "frost": {
+    "name": "rune.frost", "form": "frost", "color": "#4f9be0",
+    "attack": { "kind": "frost", "type": "melee", "reach": 84, "w": 176, "h": 112, "damage": 1, "freezeMs": 3200, "knockback": 120 }
+  },
+  "fire": {
+    "name": "rune.fire", "form": "fire", "color": "#e0482f",
+    "attack": { "kind": "fire", "type": "dash", "speed": 920, "ms": 240, "damage": 2, "knockback": 520 }
+  }
+}

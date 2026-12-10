@@ -2,6 +2,7 @@
 // follows it, so wings, feet, cape and crest can move without disturbing collisions.
 
 import { GarudaRig } from './GarudaRig.js';
+import { attackFor, changeHearts } from '../systems/rules.js';
 
 // Input used while Garuda is frozen (talking, leaving a place): nothing pressed.
 const NO_INPUT = { down: {}, pressed: {}, released: {} };
@@ -47,6 +48,57 @@ export class Garuda {
     this.wasOnGround = false;
     this.frozen = false;        // true while talking or leaving a place
     this.attackLocked = false;  // true when the action button means "talk" instead of "peck"
+
+    // runes and health
+    this.runes = scene.cache.json.get('runes');
+    this.rune = 'base';
+    this.maxHearts = 3;
+    this.hearts = this.maxHearts;
+    this.dashT = 0;
+    this.shot = false;
+    this.fainted = false;
+  }
+
+  get runeDef() { return this.runes[this.rune] || this.runes.base; }
+  get attack() { return attackFor(this.runes, this.rune); }
+
+  setRune(id, silent = false) {
+    if (!this.runes[id]) id = 'base';
+    const old = this.rune;
+    this.rune = id;
+    this.rig.setForm(this.runes[id].form);
+    if (!silent && old !== id) {
+      this.punch(1.35, 0.7);
+      this.scene.events.emit('runeChanged', this, id, old);
+    }
+  }
+
+  setHearts(n) {
+    this.hearts = changeHearts(n, this.maxHearts, 0);
+    this.scene.events.emit('heartsChanged', this);
+  }
+
+  heal(n = 1) {
+    this.setHearts(this.hearts + n);
+  }
+
+  faint() {
+    this.fainted = true;
+    this.frozen = true;
+    this.attackT = -1;
+    this.dashT = 0;
+    this.body.body.allowGravity = true;
+    this.body.body.setVelocity(0, -300);
+    this.scene.events.emit('faint', this);
+  }
+
+  revive(x, y) {
+    this.body.body.reset(x, y);
+    this.fainted = false;
+    this.frozen = false;
+    this.hurtT = 1200;
+    this.setRune('base', true);
+    this.setHearts(this.maxHearts);
   }
 
   get x() { return this.body.x; }
@@ -54,12 +106,19 @@ export class Garuda {
   get onGround() { return this.body.body.blocked.down || this.body.body.touching.down; }
   get attacking() { return this.attackT >= 0; }
 
-  // Hitbox of the peck, or null when not in the active part of the swing.
+  // Hitbox of the current attack (peck / frost blade / fire dash), or null.
   attackBox() {
     const C = GARUDA;
+    const atk = this.attack;
+    if (atk.type === 'dash') {
+      if (this.dashT <= 0) return null;
+      const b = this.body.body;
+      return new Phaser.Geom.Rectangle(b.x - 24, b.y - 10, b.width + 48, b.height + 20);
+    }
+    if (atk.type !== 'melee') return null;
     if (!this.attacking || this.attackT < C.attackActive[0] || this.attackT > C.attackActive[1]) return null;
-    const cx = this.x + this.facing * C.hitReach;
-    return new Phaser.Geom.Rectangle(cx - C.hitW / 2, this.y - C.hitH / 2, C.hitW, C.hitH);
+    const cx = this.x + this.facing * atk.reach;
+    return new Phaser.Geom.Rectangle(cx - atk.w / 2, this.y - atk.h / 2, atk.w, atk.h);
   }
 
   update(dt) {
@@ -81,7 +140,13 @@ export class Garuda {
     // run
     const dir = (a.down.right ? 1 : 0) - (a.down.left ? 1 : 0);
     const hurt = this.hurtT > C.hurtMs - 250;
-    if (dir !== 0 && !hurt) {
+    if (this.dashT > 0) {
+      // fire dash: shoot forward, no gravity
+      this.dashT -= ms;
+      b.velocity.x = this.facing * this.attack.speed;
+      b.velocity.y = 0;
+      if (this.dashT <= 0) { b.allowGravity = true; b.velocity.x *= 0.35; }
+    } else if (dir !== 0 && !hurt) {
       if (!this.attacking) this.facing = dir;
       const accel = ground ? C.accelGround : C.accelAir;
       b.velocity.x = Phaser.Math.Clamp(b.velocity.x + dir * accel * dt, -C.runSpeed, C.runSpeed);
@@ -105,16 +170,37 @@ export class Garuda {
       this.scene.events.emit('puff', this.x, this.y + C.bodyH / 2);
     }
     if (a.released.jump && b.velocity.y < -300) b.velocity.y *= C.jumpCut;
+    // wind rune: hold jump while falling to glide
+    const glide = this.runeDef.glide;
+    if (glide && !ground && a.down.jump && b.velocity.y > glide) {
+      b.velocity.y = glide;
+      this.gliding = true;
+    } else {
+      this.gliding = false;
+    }
 
     // attack
     this.attackCool = Math.max(0, this.attackCool - ms);
     if (a.pressed.attack && !this.attackLocked && !this.attacking && this.attackCool <= 0) {
       this.attackT = 0;
+      this.shot = false;
       this.hitThisSwing.clear();
       if (dir !== 0) this.facing = dir;
+      const atk = this.attack;
+      this.scene.events.emit('sfx', atk.kind);
+      if (atk.type === 'dash') {
+        this.dashT = atk.ms;
+        b.allowGravity = false;
+        this.punch(1.3, 0.8);
+      }
     }
     if (this.attacking) {
       this.attackT += ms;
+      const atk = this.attack;
+      if (atk.type === 'projectile' && !this.shot && this.attackT >= C.attackActive[0]) {
+        this.shot = true;
+        this.scene.events.emit('shoot', this, this.x + this.facing * 50, this.y - 6, this.facing, atk);
+      }
       if (this.attackT >= C.attackMs) {
         this.attackT = -1;
         this.attackCool = C.attackCooldownMs;
@@ -125,13 +211,15 @@ export class Garuda {
     this.draw(dt, ground, dir);
   }
 
-  hurt(fromX) {
-    if (this.hurtT > 0) return false;
+  hurt(fromX, damage = 1) {
+    if (this.hurtT > 0 || this.fainted || this.dashT > 0) return false;
     this.hurtT = GARUDA.hurtMs;
     const b = this.body.body;
     b.velocity.x = Math.sign(this.x - fromX || 1) * 420;
     b.velocity.y = -520;
     this.punch(1.3, 0.75);
+    this.setHearts(this.hearts - damage);
+    if (this.hearts <= 0) this.faint();
     return true;
   }
 
@@ -168,10 +256,13 @@ export class Garuda {
 
     // swoosh arc for the peck
     this.swoosh.clear();
-    if (this.attacking) {
+    const atk = this.attack;
+    if (this.attacking && atk.type === 'melee') {
       const p = this.attackT / C.attackMs;
-      const cx = this.x + this.facing * 30, cy = this.y - 4;
-      const r = 78;
+      const big = atk.kind === 'frost';
+      const cx = this.x + this.facing * (big ? 40 : 30), cy = this.y - 4;
+      const r = big ? 104 : 78;
+      const inner = big ? 0x9fdcff : 0xffe680;
       const start = -1.1 + p * 1.6, len = 1.4;
       const a0 = this.facing > 0 ? start : Math.PI - start - len;
       const alpha = 1 - p;
@@ -179,10 +270,17 @@ export class Garuda {
       this.swoosh.beginPath();
       this.swoosh.arc(cx, cy, r, a0, a0 + len, false);
       this.swoosh.strokePath();
-      this.swoosh.lineStyle(7, 0xffe680, alpha);
+      this.swoosh.lineStyle(big ? 10 : 7, inner, alpha);
       this.swoosh.beginPath();
       this.swoosh.arc(cx, cy, r, a0 + 0.15, a0 + len - 0.15, false);
       this.swoosh.strokePath();
+    }
+    if (this.dashT > 0) {
+      // fire trail
+      for (let i = 1; i <= 4; i++) {
+        this.swoosh.fillStyle(i % 2 ? 0xff7a2f : 0xffd34d, 0.55 - i * 0.1);
+        this.swoosh.fillCircle(this.x - this.facing * i * 26, this.y + 6 - (i % 2) * 10, 26 - i * 4);
+      }
     }
   }
 }

@@ -121,6 +121,30 @@ def main():
                     page.wait_for_timeout(1200)
                     page.keyboard.press('KeyX'); page.wait_for_timeout(120)
                     page.screenshot(path=f'{OUT}/{name}-{lang}-island.png')
+                    # rune loop: pop the first Storm Puff, take its Wind rune, drop it again
+                    I = "window.__game.scene.getScene('Island')"
+                    page.evaluate(f"() => {{ const h = {I}.heroes[0]; h.hurtT = 1e9; }}")
+                    for _ in range(12):
+                        if not page.evaluate(f"() => {I}.enemies[0].alive"):
+                            break
+                        page.evaluate(f"() => {{ const s = {I}; const e = s.enemies[0]; s.heroes[0].body.body.reset(e.x - 70, 540); s.heroes[0].facing = 1; }}")
+                        page.keyboard.press('KeyX'); page.wait_for_timeout(450)
+                    if page.evaluate(f"() => {I}.enemies[0].alive"):
+                        problems.append(f'{name}: could not pop the Storm Puff')
+                    page.wait_for_timeout(300)
+                    page.evaluate(f"() => {{ const s = {I}; const o = s.orbs.find((o) => o.rune === 'wind'); if (o) s.heroes[0].body.body.reset(o.x, o.y); }}")
+                    try:
+                        page.wait_for_function("() => window.__game.registry.get('actionIcon') === 'rune'", timeout=8000)
+                    except Exception:
+                        problems.append(f'{name}: no take-rune prompt next to the orb')
+                    page.keyboard.press('KeyX'); page.wait_for_timeout(500)
+                    if page.evaluate(f"() => {I}.heroes[0].rune") != 'wind':
+                        problems.append(f'{name}: taking the Wind rune did not work')
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-rune.png')
+                    page.keyboard.press('KeyV'); page.wait_for_timeout(300)
+                    if page.evaluate(f"() => {I}.heroes[0].rune") != 'base':
+                        problems.append(f'{name}: dropping the rune did not work')
+                    page.evaluate(f"() => {{ {I}.heroes[0].hurtT = 0; }}")
                     # and fly home from the island perch
                     use_perch('Island', 110)
                     page.keyboard.press('ArrowLeft'); page.wait_for_timeout(200)

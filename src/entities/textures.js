@@ -185,3 +185,107 @@ export function makeClanBirdTextures(scene) {
     g.destroy();
   }
 }
+
+// ---- rune loop textures (drawn at 2x for sharp Retina; show them at scale 0.5 × size) ----
+export const TEX_RES = 2;
+
+function bake(scene, key, w, h, draw) {
+  if (scene.textures.exists(key)) return;
+  const g = scene.make.graphics({ x: 0, y: 0 }, false);
+  draw(g);
+  g.setScale(TEX_RES);
+  const dt = scene.textures.addDynamicTexture(key, w * TEX_RES, h * TEX_RES);
+  dt.draw(g, 0, 0);
+  dt.render();
+  g.destroy();
+}
+
+const RUNE_COLORS = { wind: [0x4fb36a, 0xb8f0c8], frost: [0x4f9be0, 0xcfeaff], fire: [0xe0482f, 0xffc9a8] };
+
+function runeIcon(g, id, cx, cy, s) {
+  g.fillStyle(0xffffff, 1);
+  g.lineStyle(s * 0.16, 0xffffff, 1);
+  if (id === 'wind') {
+    g.beginPath(); g.arc(cx + s * 0.15, cy - s * 0.25, s * 0.28, Math.PI * 0.9, Math.PI * 2.3, false); g.strokePath();
+    g.lineBetween(cx - s * 0.6, cy + s * 0.03, cx + s * 0.4, cy + s * 0.03);
+    g.lineBetween(cx - s * 0.6, cy + s * 0.35, cx + s * 0.2, cy + s * 0.35);
+  } else if (id === 'frost') {
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      g.lineBetween(cx, cy, cx + Math.cos(a) * s * 0.62, cy + Math.sin(a) * s * 0.62);
+    }
+  } else if (id === 'fire') {
+    g.fillPoints([
+      { x: cx, y: cy - s * 0.7 }, { x: cx + s * 0.45, y: cy - s * 0.05 }, { x: cx + s * 0.35, y: cy + s * 0.5 },
+      { x: cx - s * 0.35, y: cy + s * 0.5 }, { x: cx - s * 0.45, y: cy }, { x: cx - s * 0.1, y: cy - s * 0.25 },
+    ], true);
+  }
+}
+
+export function makeRuneTextures(scene) {
+  // rune orbs and HUD badges
+  for (const [id, [main, glow]] of Object.entries(RUNE_COLORS)) {
+    bake(scene, `rune-orb-${id}`, 96, 96, (g) => {
+      g.fillStyle(glow, 0.45); g.fillCircle(48, 48, 46);
+      g.fillStyle(0x2a1e2e, 1); g.fillCircle(48, 48, 32);
+      g.fillStyle(main, 1); g.fillCircle(48, 48, 28);
+      g.fillStyle(0xffffff, 0.35); g.fillCircle(39, 38, 10);
+      runeIcon(g, id, 48, 50, 30);
+    });
+  }
+  // heart pickup / HUD heart
+  bake(scene, 'heart', 64, 60, (g) => {
+    const heart = (s, col) => {
+      g.fillStyle(col, 1);
+      g.fillCircle(32 - 13 * s, 22, 15 * s);
+      g.fillCircle(32 + 13 * s, 22, 15 * s);
+      g.fillTriangle(32 - 27 * s, 27, 32 + 27 * s, 27, 32, 27 + 30 * s);
+    };
+    heart(1.12, 0x2a1e2e);
+    heart(1, 0xff6b8a);
+    g.fillStyle(0xffffff, 0.6); g.fillCircle(22, 18, 5);
+  });
+  bake(scene, 'heart-empty', 64, 60, (g) => {
+    const heart = (s, col) => {
+      g.fillStyle(col, 1);
+      g.fillCircle(32 - 13 * s, 22, 15 * s);
+      g.fillCircle(32 + 13 * s, 22, 15 * s);
+      g.fillTriangle(32 - 27 * s, 27, 32 + 27 * s, 27, 32, 27 + 30 * s);
+    };
+    heart(1.12, 0x2a1e2e);
+    heart(1, 0xd8d2ea);
+  });
+  // wind gust projectile
+  bake(scene, 'gust', 96, 64, (g) => {
+    g.lineStyle(9, 0xffffff, 0.95);
+    g.beginPath(); g.arc(56, 30, 18, Math.PI * 0.6, Math.PI * 2.2, false); g.strokePath();
+    g.lineBetween(8, 30, 52, 30);
+    g.lineStyle(6, 0xb8f0c8, 0.95);
+    g.lineBetween(14, 46, 66, 46);
+    g.lineBetween(24, 14, 48, 14);
+  });
+  // ice block around a frozen enemy
+  bake(scene, 'ice-block', 120, 110, (g) => {
+    g.fillStyle(0x2a1e2e, 0.9); g.fillRoundedRect(4, 4, 112, 102, 22);
+    g.fillStyle(0xbfe8ff, 0.75); g.fillRoundedRect(9, 9, 102, 92, 18);
+    g.fillStyle(0xffffff, 0.7);
+    g.fillTriangle(22, 22, 44, 22, 22, 50);
+    g.fillRect(88, 70, 8, 22);
+  });
+  // Drizzle Drop: a bouncy raindrop (from the stage card)
+  bake(scene, 'drizzle-drop', 110, 130, (g) => {
+    const drop = (grow, col) => {
+      g.fillStyle(col, 1);
+      g.fillCircle(55, 80, 42 + grow);
+      g.fillTriangle(55, 4 - grow, 55 - 38 - grow, 66, 55 + 38 + grow, 66);
+    };
+    drop(5, 0x2a1e2e);
+    drop(0, 0x8fc8ff);
+    g.fillStyle(0xffffff, 0.6); g.fillEllipse(36, 70, 14, 26);
+    g.fillStyle(0x1f2a44, 1); g.fillEllipse(43, 84, 11, 15); g.fillEllipse(67, 84, 11, 15);
+    g.fillStyle(0xffffff, 1); g.fillCircle(41, 80, 3.5); g.fillCircle(65, 80, 3.5);
+    g.fillStyle(0xff9aa2, 0.9); g.fillEllipse(32, 96, 12, 7); g.fillEllipse(78, 96, 12, 7);
+    g.lineStyle(3.5, 0x1f2a44, 1);
+    g.beginPath(); g.arc(55, 96, 7, Math.PI * 0.15, Math.PI * 0.85, false); g.strokePath();
+  });
+}

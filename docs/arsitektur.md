@@ -39,11 +39,13 @@ Scenes (`src/scenes/`), in order of the `scene` list in `src/main.js`:
 | `Pause` | Overlay; resumes the world scene it came from |
 | `Map` | Sky map; hides the scenes behind it while open; flies to another place with `scene.start(target, { place, entry: 'map' })` |
 
+Runes: `data/runes.json` (attack type melee / projectile / dash), rules in `src/systems/rules.js` (no Phaser, tested by `tests/logic.mjs`), combat in `src/systems/combat.js`, orbs/hearts/gusts in `src/entities/Pickups.js`, rune/heart handling in `WorldScene` (`setupRunes`, `updatePickups`, `takeOrb`, `dropRune`). HUD reads the registry keys `hearts`, `rune`, `toast`, `actionIcon`. Enemies extend `src/entities/Enemy.js`; a frozen enemy is immovable with gravity off (immovable bodies skip ground collisions).
+
 Places are JSON (`data/village.json`, `data/islands/*.json`): size, ground, platforms, perch, `mapId`, plus buildings/npcs or enemies. Garuda is a paper-doll rig (`src/entities/GarudaRig.js`, atlas from `tools/sprite/parts.py`) driven by `src/entities/Garuda.js` (physics on an invisible body).
 
 **Scenes are reused:** Phaser keeps the same scene object when a scene starts again, so every flag (`leaving`, `closing`, `flying`, …) must be reset in `create()`.
 
-**Save** (`src/core/save.js`): version 2 = `{ village.built, clans, map.unlocked }` with an upgrade from version 1. `writeSave()` exists but nothing calls it yet. Review helper: `?village=full` shows every building.
+**Save** (`src/core/save.js`): version 3 = `{ village.built, clans, map.unlocked, rune }` with upgrades from versions 1 and 2. Written when the rune changes. Review helper: `?village=full` shows every building.
 
 **Updates:** `tools/stamp.mjs` writes `version.json` + `src/version.js`; `src/core/updates.js` shows the orange "New version!" button when they differ, refreshes cached files and reloads. Run the stamp before every push (the checker fails otherwise).
 

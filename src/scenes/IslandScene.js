@@ -1,9 +1,10 @@
 import { WorldScene } from './WorldScene.js';
 import { StormPuff } from '../entities/StormPuff.js';
+import { DrizzleDrop } from '../entities/DrizzleDrop.js';
 import { updateCombat } from '../systems/combat.js';
 import { players } from '../core/players.js';
 
-const ENEMY_TYPES = { stormPuff: StormPuff };
+const ENEMY_TYPES = { stormPuff: StormPuff, drizzleDrop: DrizzleDrop };
 
 export class IslandScene extends WorldScene {
   constructor() { super('Island'); }
@@ -22,9 +23,13 @@ export class IslandScene extends WorldScene {
     const enemyBodies = this.enemies.map((e) => e.body);
     this.physics.add.collider(enemyBodies, this.solids);
     this.physics.add.collider(enemyBodies, this.oneWay);
+    // frozen enemies are ice blocks Garuda can stand on
+    const byBody = new Map(this.enemies.map((e) => [e.body, e]));
+    this.physics.add.collider(this.heroes.map((h) => h.body), enemyBodies, null, (h, e) => byBody.get(e)?.frozen);
 
-    this.events.on('hit', (x, y, finished) => {
+    this.events.on('hit', (x, y, finished, shatter) => {
       this.stars.explode(finished ? 3 : 5, x, y);
+      if (shatter) this.sparks.explode(14, x, y);
       this.cameras.main.shake(70, 0.004);
       this.hitStop = 50;
     });
@@ -45,8 +50,9 @@ export class IslandScene extends WorldScene {
 
     this.updateTalk(time, players[0].controls);
     this.heroes.forEach((h) => h.update(dt));
-    this.enemies.forEach((e) => e.update(dt, time));
-    updateCombat(this, this.heroes, this.enemies);
+    this.enemies.forEach((e) => e.update(dt, time, this.heroes));
+    updateCombat(this, this.heroes, this.enemies, this.projectiles);
+    this.updatePickups(dt, time);
     this.endFrame();
   }
 }

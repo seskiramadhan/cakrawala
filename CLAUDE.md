@@ -15,8 +15,10 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `master`; Ayah tests on iPad and iPhone).
 - **Title** → **Nest Village** (home base): Garuda's eggshell nest, quest board (empty), 4 clan plots with clan birds you can talk to, a **Sky Perch**.
 - **Sky Perch → Sky Map**: tap an island to fly there. Open: Nest Village, Cloud Kingdom. The 4 clan islands and Storm Eye are storm-covered "???".
-- **Cloud Kingdom**: Storm Puffs (peck 3× to pop, they come back); bumping knocks Garuda back. A perch there flies you home.
-- **Not built yet:** health, rewards/runes, quests, village growth, writing the save, sound/music, Settings screen.
+- **Cloud Kingdom**: Storm Puffs (give **Wind**) and Drizzle Drops (give **Frost**). Beat one → a rune orb drops → take it (action button) → Garuda changes form. Wind: peck shoots gusts, hold jump to glide. Frost: big ice slash freezes enemies into ice blocks you can stand on (hit a frozen one with anything else to shatter it). Fire is in `data/runes.json`, no enemy gives it yet. Drop a rune with V / LB / tapping the rune badge.
+- **Hearts:** 3; bumping an enemy costs 1; enemies sometimes drop a heart; at 0 Garuda rests and comes back at the island start without his rune. The current rune is saved.
+- **Not built yet:** quests, village growth, boss, sound/music, Settings screen.
+- Review helper: `?rune=frost` (or wind/fire) starts with that rune; `?village=full` shows every building.
 - Garuda is a **paper-doll rig** (floppy, waddly). An orange **"New version!"** button appears when a new version is pushed.
 - How it is wired (scenes, data, save, update button): `docs/arsitektur.md` › "How the game is wired today".
 
@@ -68,11 +70,13 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `src/scenes/WorldScene.js` | Base for every walkable place (heroes, camera, talk system, Sky Perch) |
 | `src/world/bake.js` | Draws static scenery once into pictures (phone performance rule) |
 | `tools/stamp.mjs`, `src/core/updates.js` | Version stamp + "New version!" button |
-| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → home) |
+| `data/runes.json`, `src/systems/rules.js` | Runes and their attacks; game rules as plain functions (tested by `tests/logic.mjs`) |
+| `src/entities/Enemy.js` | Base for small enemies (hit, freeze into ice, pop, drops, respawn); `StormPuff`, `DrizzleDrop` add movement |
+| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → rune → home) |
 
 ## Run and check
 - Play locally: `python3 -m http.server 8000` in the repo, open `http://localhost:8000`.
-- Before every push: `node tools/stamp.mjs` (version for the "Update ready" button), then `node tools/check.mjs` and `python3 tests/screens.py` (needs Playwright Chromium; screenshots in `tests/out/`, not committed). The checker fails if the stamp is out of date.
+- Before every push: `node tools/stamp.mjs` (version for the "Update ready" button), then `node tools/check.mjs`, `node tests/logic.mjs` (game rules) and `python3 tests/screens.py` (needs Playwright Chromium; screenshots in `tests/out/`, not committed). The checker fails if the stamp is out of date.
 - Preview clip of Garuda moving: `python3 tests/clip.py --close` → `tests/out/garuda-preview-close.mp4`.
 
 ## Rules learned while building

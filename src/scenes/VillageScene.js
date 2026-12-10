@@ -55,6 +55,7 @@ export class VillageScene extends WorldScene {
     for (const b of this.birds) b.img.setFlipX(hero.x > b.img.x);
 
     this.heroes.forEach((h) => h.update(dt));
+    this.updatePickups(dt, time);
     this.endFrame();
   }
 }

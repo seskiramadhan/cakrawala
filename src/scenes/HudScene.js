@@ -3,6 +3,7 @@ import { uiUnit, safeInsets } from '../core/screen.js';
 import { players } from '../core/players.js';
 import { TouchButtons } from '../ui/touchButtons.js';
 import { FONT } from '../ui/style.js';
+import { TEX_RES } from '../entities/textures.js';
 
 export class HudScene extends Phaser.Scene {
   constructor() { super('Hud'); }
@@ -32,6 +33,18 @@ export class HudScene extends Phaser.Scene {
     this.dlgZone.on('pointerdown', () => this.registry.set('dialogueTap', true));
     this.tweens.add({ targets: this.dlgMore, alpha: 0.2, duration: 450, yoyo: true, repeat: -1 });
     this.shownDialogue = undefined;
+
+    // hearts (top left) and the current rune badge (tap it to drop the rune)
+    this.heartImgs = [];
+    this.shownHearts = '';
+    this.runeBadge = this.add.image(0, 0, 'rune-orb-wind').setVisible(false);
+    this.runeZone = this.add.zone(0, 0, 10, 10).setInteractive({ useHandCursor: true });
+    this.runeZone.on('pointerdown', () => this.registry.set('dropRuneTap', true));
+    this.runeX = this.add.text(0, 0, '×', { ...FONT.button, color: '#ffffff', stroke: '#1f2a44', strokeThickness: 5 }).setOrigin(0.5);
+    this.shownRune = undefined;
+    // short messages (got a rune, fainted…)
+    this.toastText = this.add.text(0, 0, '', { ...FONT.body, color: '#ffffff', stroke: '#1f2a44', strokeThickness: 8, wordWrap: { width: 600 } }).setOrigin(0.5).setAlpha(0);
+    this.shownToast = null;
 
     this.layout();
     this.scale.on('resize', this.layout, this);
@@ -65,7 +78,47 @@ export class HudScene extends Phaser.Scene {
     this.pauseZone.input.hitArea.setSize(s * 1.3, s * 1.3);
 
     this.banner.setFontSize(Math.round(u * 7)).setPosition(width / 2, height * 0.18);
+    this.toastText.setFontSize(Math.round(u * 4.4)).setWordWrapWidth(Math.min(width * 0.8, u * 140)).setPosition(width / 2, height * 0.32);
     this.shownDialogue = undefined; // redraw the panel at the new size
+    this.shownHearts = '';
+    this.shownRune = undefined;
+  }
+
+  drawHearts(h) {
+    const u = uiUnit(this);
+    const inset = safeInsets();
+    const size = Phaser.Math.Clamp(u * 6.5, 26, 110);
+    while (this.heartImgs.length < h.max) this.heartImgs.push(this.add.image(0, 0, 'heart'));
+    this.heartImgs.forEach((img, i) => {
+      const show = i < h.max;
+      img.setVisible(show);
+      if (!show) return;
+      img.setTexture(i < h.cur ? 'heart' : 'heart-empty');
+      img.setScale(size / (64 * TEX_RES));
+      img.setPosition(inset.left + u * 4 + size / 2 + i * size * 1.08, inset.top + u * 3.5 + size / 2);
+    });
+    if (this.lastHearts && h.cur < this.lastHearts.cur) {
+      const img = this.heartImgs[h.cur];
+      if (img) this.tweens.add({ targets: img, scale: img.scale * 1.4, duration: 120, yoyo: true });
+    }
+    this.lastHearts = h;
+  }
+
+  drawRune(id) {
+    const show = !!id && id !== 'base';
+    this.runeBadge.setVisible(show);
+    this.runeX.setVisible(show);
+    this.runeZone.input.enabled = show;
+    if (!show) return;
+    const u = uiUnit(this);
+    const inset = safeInsets();
+    const size = Phaser.Math.Clamp(u * 10, 40, 160);
+    const x = inset.left + u * 4 + size / 2, y = inset.top + u * 13 + size / 2;
+    this.runeBadge.setTexture(`rune-orb-${id}`).setScale(size / (96 * TEX_RES)).setPosition(x, y);
+    this.runeX.setFontSize(Math.round(size * 0.32)).setPosition(x + size * 0.36, y + size * 0.34);
+    this.runeZone.setPosition(x, y).setSize(size * 1.2, size * 1.2);
+    this.runeZone.input.hitArea.setSize(size * 1.2, size * 1.2);
+    this.tweens.add({ targets: this.runeBadge, scale: { from: this.runeBadge.scale * 1.5, to: this.runeBadge.scale }, duration: 260, ease: 'Back.easeOut' });
   }
 
   drawDialogue(d) {
@@ -109,8 +162,23 @@ export class HudScene extends Phaser.Scene {
   update() {
     const d = this.registry.get('dialogue');
     if (d !== this.shownDialogue) { this.shownDialogue = d; this.drawDialogue(d); }
-    // in the village the action button turns into "talk" near someone
-    this.touch.setActionIcon(this.registry.get('canTalk') ? 'talk' : 'peck');
+    // the action button turns into "talk" near someone, "take" near a rune orb
+    this.touch.setActionIcon(this.registry.get('actionIcon') || 'peck');
+    const h = this.registry.get('hearts');
+    if (h) {
+      const key = `${h.cur}/${h.max}`;
+      if (key !== this.shownHearts) { this.shownHearts = key; this.drawHearts(h); }
+    }
+    const r = this.registry.get('rune');
+    if (r !== this.shownRune) { this.shownRune = r; this.drawRune(r); }
+    const toast = this.registry.get('toast');
+    if (toast && toast !== this.shownToast) {
+      this.shownToast = toast;
+      this.toastText.setText(toast.text);
+      this.tweens.killTweensOf(this.toastText);
+      this.toastText.setAlpha(0);
+      this.tweens.add({ targets: this.toastText, alpha: 1, duration: 200, hold: 2200, yoyo: true });
+    }
     this.touch.update();
   }
 }

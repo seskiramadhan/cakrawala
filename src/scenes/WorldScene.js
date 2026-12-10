@@ -8,6 +8,8 @@ import { Garuda } from '../entities/Garuda.js';
 import { t } from '../core/i18n.js';
 import { perch } from '../world/buildings.js';
 import { bakeGraphics } from '../world/bake.js';
+import { RuneOrb, HeartPickup, WindGust } from '../entities/Pickups.js';
+import { loadSave, writeSave } from '../core/save.js';
 
 const TALK_RANGE = 105;
 
@@ -15,7 +17,10 @@ export class WorldScene extends Phaser.Scene {
   // data: { place: cache key of the place JSON, entry: id of the exit we arrive at (optional) }
   createWorld(data) {
     this.registry.set('canTalk', false);
+    this.registry.set('actionIcon', null);
     this.registry.set('dialogue', null);
+    this.registry.set('dropRuneTap', false);
+    this.registry.set('toast', null);
     const place = this.cache.json.get(data.place);
     this.place = place;
     this.placeKey = data.place;
@@ -35,6 +40,8 @@ export class WorldScene extends Phaser.Scene {
     const heroBodies = this.heroes.map((h) => h.body);
     this.physics.add.collider(heroBodies, solids);
     this.physics.add.collider(heroBodies, oneWay);
+    this.respawnPoint = { x: start.x, y: start.y };
+    this.setupRunes();
 
     this.makeEffects();
     this.setupTalk();
@@ -56,6 +63,98 @@ export class WorldScene extends Phaser.Scene {
     this.leaving = false;
     this.unfreezeNext = false;
     this.scene.launch('Hud', { placeName: place.name, world: this.scene.key });
+  }
+
+  // ---- runes, hearts, pickups ----
+
+  setupRunes() {
+    this.orbs = [];
+    this.pickups = [];
+    this.projectiles = [];
+    const runes = this.cache.json.get('runes');
+    const asked = new URLSearchParams(location.search).get('rune'); // review helper: ?rune=frost
+    const startRune = runes[asked] ? asked : loadSave().rune;
+    this.heroes.forEach((h) => h.setRune(startRune || 'base', true));
+    this.publishHero();
+
+    this.events.on('shoot', (hero, x, y, dir, attack) => this.projectiles.push(new WindGust(this, x, y, dir, attack)));
+    this.events.on('enemyDefeated', (enemy, drops) => {
+      if (drops.rune) this.orbs.push(new RuneOrb(this, enemy.x, enemy.y - 30, drops.rune));
+      if (drops.heart) this.pickups.push(new HeartPickup(this, enemy.x + 30, enemy.y - 20));
+    });
+    this.events.on('runeChanged', (hero, id) => {
+      this.sparks.explode(22, hero.x, hero.y);
+      if (id !== 'base') this.toast(t(`rune.got.${id}`));
+      loadSave().rune = id;
+      writeSave();
+      this.publishHero();
+    });
+    this.events.on('heartsChanged', () => this.publishHero());
+    this.events.on('faint', (hero) => {
+      this.toast(t('toast.faint'));
+      this.puffs.explode(16, hero.x, hero.y);
+      this.tweens.add({ targets: hero.rig.container, alpha: 0, duration: 500 });
+      this.time.delayedCall(1500, () => {
+        if (!this.scene.isActive()) return;
+        hero.revive(this.respawnPoint.x, this.respawnPoint.y);
+        hero.rig.container.setAlpha(1);
+        loadSave().rune = 'base';
+        writeSave();
+        this.publishHero();
+      });
+    });
+  }
+
+  publishHero() {
+    const h = this.heroes[0];
+    this.registry.set('hearts', { cur: h.hearts, max: h.maxHearts });
+    this.registry.set('rune', h.rune);
+  }
+
+  toast(text) {
+    this.registry.set('toast', { text, at: this.time.now + Math.random() });
+  }
+
+  nearestOrb(hero) {
+    let best = null, bestD = 90;
+    for (const o of this.orbs) {
+      if (!o.alive) continue;
+      const d = Phaser.Math.Distance.Between(o.x, o.y, hero.x, hero.y);
+      if (d < bestD) { best = o; bestD = d; }
+    }
+    return best;
+  }
+
+  takeOrb(hero, orb) {
+    const old = hero.rune;
+    orb.destroy();
+    if (old !== 'base') this.orbs.push(new RuneOrb(this, hero.x - hero.facing * 70, hero.y - 20, old));
+    hero.setRune(orb.rune);
+  }
+
+  dropRune(hero) {
+    if (hero.rune === 'base') return;
+    this.orbs.push(new RuneOrb(this, hero.x - hero.facing * 70, hero.y - 20, hero.rune));
+    hero.setRune('base');
+    this.toast(t('rune.dropped'));
+  }
+
+  // Call each frame (after heroes update).
+  updatePickups(dt, time) {
+    const hero = this.heroes[0];
+    for (const o of this.orbs) o.update(dt, time);
+    for (const p of this.projectiles) p.update(dt);
+    for (const h of this.pickups) {
+      h.update(dt, time);
+      if (h.alive && !hero.fainted && Phaser.Math.Distance.Between(h.x, h.y, hero.x, hero.y) < 70 && hero.hearts < hero.maxHearts) {
+        h.destroy();
+        hero.heal(1);
+        this.stars.explode(6, hero.x, hero.y - 30);
+      }
+    }
+    this.orbs = this.orbs.filter((o) => o.alive);
+    this.projectiles = this.projectiles.filter((p) => p.alive);
+    this.pickups = this.pickups.filter((p) => p.alive);
   }
 
   // ---- talking and using things (clan birds, plots, signs, the sky perch) ----
@@ -122,18 +221,32 @@ export class WorldScene extends Phaser.Scene {
       this.unfreezeNext = false;
       if (!this.leaving) this.heroes.forEach((h) => { h.frozen = false; });
     }
+    // drop the current rune (V / LB / tap the rune badge)
+    if (!hero.frozen && (controls.pressed.dropRune || this.registry.get('dropRuneTap'))) {
+      this.registry.set('dropRuneTap', false);
+      this.dropRune(hero);
+    }
     if (this.talking) {
       this.prompt.setVisible(false);
-      this.registry.set('canTalk', true);
+      this.setAction('talk');
       if (controls.pressed.attack || controls.pressed.jump || controls.pressed.up || this.registry.get('dialogueTap')) {
         this.registry.set('dialogueTap', false);
         this.advanceTalk();
       }
       return;
     }
+    // a rune orb in reach: the action button takes it
+    const orb = !hero.frozen ? this.nearestOrb(hero) : null;
+    if (orb) {
+      hero.attackLocked = true;
+      this.setAction('rune');
+      this.prompt.setVisible(false);
+      if (controls.pressed.attack || controls.pressed.takeRune || controls.pressed.up) this.takeOrb(hero, orb);
+      return;
+    }
     const tk = hero.onGround && !hero.frozen ? this.nearestTalkable(hero) : null;
     hero.attackLocked = !!tk;
-    this.registry.set('canTalk', !!tk);
+    this.setAction(tk ? 'talk' : null);
     if (tk) {
       this.prompt.setVisible(true).setPosition(tk.x, tk.top - 34 + Math.sin(time / 220) * 5);
       if (controls.pressed.attack || controls.pressed.up) this.startTalk(tk);
@@ -142,11 +255,16 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  setAction(icon) {
+    this.registry.set('actionIcon', icon);
+    this.registry.set('canTalk', !!icon);
+  }
+
   openMap() {
     if (this.leaving) return;
     this.heroes.forEach((h) => { h.frozen = true; });
     this.prompt.setVisible(false);
-    this.registry.set('canTalk', false);
+    this.setAction(null);
     this.scene.pause();
     this.scene.launch('Map', { from: this.scene.key, at: this.place.mapId });
   }

@@ -35,6 +35,11 @@ Solo. Later, optional co-op: other players join as small companion birds (co-op 
 
 More runes come from new enemies and regions. Only one rune at a time; dropping it returns to base.
 
+**Built (Dec 2026):** a beaten enemy that carries a rune drops a floating **rune orb** (it fades after ~9 s). Take it with the action button; if Garuda already has a rune, the old one drops as an orb so you can swap back. **Wind:** peck shoots a gust (range ~400), hold jump while falling to glide. **Frost:** wide ice slash that freezes an enemy for ~3 s into an ice block Garuda can stand on; hitting a frozen enemy with anything else shatters it for double damage. **Fire:** a short burning dash through enemies (data ready, no enemy gives it yet). In the Cloud Kingdom the Drizzle Drop carries Frost so both runes can be tried on the first island (Windcrest Peak's Frost boss stays as planned).
+
+## Health (built)
+Garuda has **3 hearts**. Bumping an enemy costs one heart (short blinking safe time after). Beaten enemies sometimes drop a heart. At 0 hearts Garuda "needs a little rest": he comes back at the island start with full hearts but without his rune. No game over.
+
 ## Clans
 Clans are factions in the world, like Skyrim's guilds, not character classes. Garuda can help all four; each has its own home island, quest line, rewards and village building.
 

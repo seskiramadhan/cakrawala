@@ -49,5 +49,15 @@
   "island.glitterMarket": "Pasar Kilau",
   "island.lotusLagoon": "Laguna Teratai",
   "island.windcrestPeak": "Puncak Angin",
-  "island.stormEye": "Mata Badai"
+  "island.stormEye": "Mata Badai",
+  "enemy.drizzleDrop": "Tetes Gerimis",
+  "rune.base": "Tanpa rune",
+  "rune.wind": "Rune Angin",
+  "rune.frost": "Rune Es",
+  "rune.fire": "Rune Api",
+  "rune.got.wind": "Rune Angin! Patuk menembak angin. Tahan lompat untuk melayang.",
+  "rune.got.frost": "Rune Es! Bekukan musuh, lalu berdiri di atasnya.",
+  "rune.got.fire": "Rune Api! Patuk untuk melesat menembus musuh.",
+  "rune.dropped": "Rune dilepas",
+  "toast.faint": "Garuda perlu istirahat sebentar!"
 }

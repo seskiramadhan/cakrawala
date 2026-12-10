@@ -49,5 +49,15 @@
   "island.glitterMarket": "Glitter Market",
   "island.lotusLagoon": "Lotus Lagoon",
   "island.windcrestPeak": "Windcrest Peak",
-  "island.stormEye": "Storm Eye"
+  "island.stormEye": "Storm Eye",
+  "enemy.drizzleDrop": "Drizzle Drop",
+  "rune.base": "No rune",
+  "rune.wind": "Wind Rune",
+  "rune.frost": "Frost Rune",
+  "rune.fire": "Fire Rune",
+  "rune.got.wind": "Wind Rune! Peck shoots gusts. Hold jump to glide.",
+  "rune.got.frost": "Frost Rune! Freeze enemies, then stand on them.",
+  "rune.got.fire": "Fire Rune! Peck to dash through enemies.",
+  "rune.dropped": "Rune dropped",
+  "toast.faint": "Garuda needs a little rest!"
 }
