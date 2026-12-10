@@ -1,0 +1,63 @@
+# Desain — Cakrawala: Sang Garuda
+
+Working design document. Change it when a decision changes; open questions live in `NEXT.md`.
+
+## Pitch
+A cute side-scrolling beat 'em up in an open sky world with no hard ending. You play Garuda, a round fluffy bird who can **take runes** from beaten enemies and copy their power. Explore floating islands, help four bird clans, grow your nest village, and push back the Storm, or just keep exploring.
+
+## Story
+- **The world:** Cakrawala, a sky of floating islands above an endless sea of clouds.
+- **The threat:** a spreading **Storm** turns islands grey and wild; storm-puff creatures roam.
+- **The hero:** Garuda hatches with a gift the sky had lost: he can take a rune from a beaten foe and use its power. The clans call him **Sang Garuda Cakrawala**.
+- **Main quest (optional pace):** gather **Storm Shards** from the islands to reach the **Storm King**. At the end you choose: **heal** him (he becomes an ally and the storm calms) or **defeat** him (islands change differently). Neither choice ends the game.
+- **After the main quest:** new regions open, such as the **Night Sky** and the **Sunken Isles**, plus ongoing events and dungeons.
+
+## Core loop
+1. Leave the nest village, pick an island.
+2. Side-scroll through screens: fight, jump, find secrets.
+3. Beat an enemy → **take its rune** → new attacks and movement.
+4. Bring back materials and help → clans grow → village grows → new quests.
+5. Repeat with new islands, events and harder dungeons.
+
+## Controls (side view)
+Left/right, jump, attack, **take rune**, **drop rune**. Up/down only for doors and ladders. Touch buttons on iPad, keyboard on desktop (platform choice open).
+
+## Runes (first set)
+| Rune | Look | Power idea |
+|---|---|---|
+| Base | Red cape, feather crest | Peck combo, flap jump |
+| Frost | Blue cape, ice crest | Frost blade, freeze enemies into platforms |
+| Fire | Red-orange cape, flame crest | Burning dash, light torches |
+| Wind | Green cape, leaf crest | Gust flaps, float longer, push objects |
+
+More runes come from new enemies and regions. Only one rune at a time; dropping it returns to base.
+
+## Clans (working names)
+| Clan | Role | Gives |
+|---|---|---|
+| Owl Scholars | Lore, puzzles, rune research | Rune upgrades, map secrets |
+| Hawk Rangers | Combat, bounties | Fight quests, arena |
+| Magpie Thieves | Shops, treasure, stealth | Rare items, hidden routes |
+| Crane Healers | Restoring storm-hit islands | Healing, village growth |
+
+Clan reputation unlocks quests and village buildings. No clan locks you out of another.
+
+## Nest village (hub)
+Starts as one nest. Helping clans adds buildings: rune shrine, shop, quest board, healer, arena, decorations. The village is where new events start.
+
+## Replayability (why it has no hard ending)
+- Islands with random events and rotating bounties.
+- Dungeons with harder tiers.
+- Rune combos to discover.
+- Village to build and decorate.
+- The Storm King choice changes the world.
+
+## Look and sound
+- **Art:** smooth toon-shaded characters (rendered from the three.js model in `tools/sprite/`), pastel clouds, round shapes, soft outlines. See `art/concept/`.
+- **Mood:** cute and friendly like Kirby games; world and music flavour like Ragnarok Online (warm town themes, adventurous fields). **Original work only.**
+- **Audio:** all music and sound effects generated with Web Audio in JavaScript.
+
+## Tech
+- Plain JavaScript, HTML canvas, no build step to start.
+- Hosted on GitHub Pages from `master`.
+- Save in localStorage.

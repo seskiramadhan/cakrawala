@@ -1,0 +1,48 @@
+# CLAUDE.md — Cakrawala: Sang Garuda
+
+Public repo for **Cakrawala: Sang Garuda**, an open-world side-scrolling sky adventure that runs in the browser.
+Owner: **Ayah** (seski.ramadhan). Builder: **Claude**. Branch: **`master`** (never `main`).
+
+## Start a session
+1. Read `NEXT.md` (pending work and open decisions).
+2. Read `docs/desain.md` when the task touches story, world or mechanics.
+3. Show what's pending, then wait for Ayah to pick a task.
+
+## The game in one paragraph
+Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a spreading Storm. He beats enemies and **takes their rune** to copy their power (Frost, Fire, Wind…). Four bird clans, a nest village that grows, endless events and dungeons. There is a main quest, but **no hard ending**: the world keeps going after it (Skyrim-style). Full design: `docs/desain.md`.
+
+## Decisions (locked)
+| Topic | Decision |
+|---|---|
+| Title | **Cakrawala: Sang Garuda**. "Sang Garuda Cakrawala" is the hero's in-game title |
+| Genre | 2D side-scroller beat 'em up (left/right, jump, attack), open world, no hard ending |
+| Hero | One hero: Garuda (single player; co-op still open, see NEXT.md) |
+| Feel | Cute and round like Kirby games, music and world flavour like Ragnarok Online. **Inspiration only** |
+| Art | Smooth toon-shaded sprites rendered from a three.js model (`tools/sprite/`), pastel cloud backgrounds (`art/concept/`) |
+| Tech | Browser only, plain JavaScript + HTML canvas, music and sound made with Web Audio in code. Host: GitHub Pages from `master` |
+| Language | Game text in Bahasa Indonesia first; English later |
+
+## Rules
+- **Original work only.** Never copy or draw Kirby, Ragnarok or any other existing character, sprite, logo, music or map. Reference the *feel*, not the assets.
+- **Garuda is not the national emblem** (UU 24/2009, Pasal 57). No shield on the chest, no ribbon or motto, no stiff front-facing spread-wing pose, no emblem feather counts. Keep him a round chibi bird, orange-gold, with a 3-feather crest.
+- Don't call him "Garu" (name used by Pucca).
+- **Public repo:** no personal data, names of family members, emails, tokens or Drive IDs in any file or commit.
+- Indonesian number format in game text (10.000; 0,5).
+
+## Garuda spec (from `tools/sprite/garuda.html`)
+Body sphere orange `#f5a93a`, cream belly `#ffe9bf`, small wings `#e0891f`, feet `#d9622b`, big navy eyes `#1f2a44` with white highlights, pink cheeks, small yellow beak, short cape and 3-feather crest.
+Rune forms change the cape and crest: **base** red cape + feather crest, **frost** blue + ice crest, **fire** red-orange + flame crest, **wind** green + leaf crest.
+
+## Sprites
+See `tools/sprite/README.md`. Short version: `npm install` → `python3 capture.py` (3D render to PNG) → `python3 finish.py ... --mode smooth` (game sprite). Outputs go to `tools/sprite/out/` (not committed); copy finished sprites into the game's asset folder.
+
+## Repo map
+| Path | What |
+|---|---|
+| `NEXT.md` | Pending work and open decisions (always update when finishing work) |
+| `docs/desain.md` | Game design: story, world, mechanics, clans, hub |
+| `art/concept/` | Concept art: Garuda forms, Cloud Kingdom background (SVG) |
+| `tools/sprite/` | Garuda three.js model and render scripts |
+
+## Git
+- Commit small, on `master`. When a piece of work is done: update `NEXT.md`, commit, push.

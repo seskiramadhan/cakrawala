@@ -1,0 +1,29 @@
+# Sprite tools — Garuda
+
+Garuda is a small three.js model (toon shading, outline shells). We render it in headless Chromium and turn the result into game sprites.
+
+## Setup (once per session)
+```bash
+cd tools/sprite
+npm install                       # three 0.160.0
+pip install playwright            # if missing (add --break-system-packages in the cloud)
+python3 -m playwright install chromium
+```
+
+## Render
+```bash
+python3 capture.py                                # all forms, 1024 px, three-quarter view -> out/hq/
+python3 capture.py --forms base --ry 0 --size 512 # base form facing the camera
+```
+`garuda.html?forms=base,frost&ry=0.6&size=1024` also opens in a normal browser.
+
+## Finish
+```bash
+python3 finish.py out/hq/*.png --mode smooth --height 280 --out out/sprites   # game sprite (show at half size)
+python3 finish.py out/hq/*.png --mode pixel --size 112 --out out/pixel        # pixel-art variant
+```
+
+## Change the model
+Edit `build()` and the `V` forms table in `garuda.html`. Keep the rules in `CLAUDE.md` (round chibi bird, not the national emblem).
+
+`out/` and `node_modules/` are not committed.

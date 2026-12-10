@@ -1,0 +1,6 @@
+{
+  "name": "cakrawala-sprite-tools",
+  "private": true,
+  "description": "Renders Garuda (three.js toon model) to sprites",
+  "dependencies": { "three": "0.160.0" }
+}

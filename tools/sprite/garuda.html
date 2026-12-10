@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Garuda render</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body style="margin:0;background:#000">
+<script type="module">
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search);
+const S=+(Q.get('size')||1024);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(S,S);renderer.setClearColor(0,0);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.OrthographicCamera(-1.15,1.15,1.25,-1.05,.1,50);
+const el=20*Math.PI/180;cam.position.set(0,.75+Math.sin(el)*10,Math.cos(el)*10);cam.lookAt(0,.75,0);
+scene.add(new THREE.AmbientLight(0xffffff,1.0));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(2,6,6);scene.add(sun);
+const gd=new Uint8Array([105,105,115,255,190,190,200,255,255,255,255,255]);
+const grad=new THREE.DataTexture(gd,3,1,THREE.RGBAFormat);grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.needsUpdate=true;
+const mat=c=>new THREE.MeshToonMaterial({color:c,gradientMap:grad});
+const lineMat=new THREE.MeshBasicMaterial({color:0x2a1e2e,side:THREE.BackSide});
+function part(geo,color,parent,pos,scale,rot,ol){
+  const m=new THREE.Mesh(geo,mat(color));if(pos)m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);
+  if(ol!==0){const o=new THREE.Mesh(geo,lineMat);const k=ol||1.05;o.scale.set(k,k,k);m.add(o);}
+  parent.add(m);return m;}
+const SPH=r=>new THREE.SphereGeometry(r,32,24),CONE=(r,h)=>new THREE.ConeGeometry(r,h,12);
+const V={
+ base:{sc:0xc9473d,crest:'feather'},
+ frost:{sc:0x4f9be0,crest:'ice'},
+ fire:{sc:0xe0482f,crest:'fire'},
+ wind:{sc:0x4fb36a,crest:'leaf'}};
+function build(v){
+  const g=new THREE.Group();
+  part(SPH(.58),0xf5a93a,g,[0,.66,0],[1,.97,.97],null,1.05);
+  const belly=part(new THREE.SphereGeometry(.585,32,20,Math.PI*.12,Math.PI*.76,Math.PI*.52,Math.PI*.36),0xffe9bf,g,[0,.66,0],[1,.97,.97],null,0);
+  for(const sx of [1,-1]){
+    part(SPH(.2),0xe0891f,g,[sx*.56,.6,-.04],[.6,1,.85],[0,0,sx*-.35],1.08);
+    part(SPH(.15),0xd9622b,g,[sx*.2,.07,.1],[1.05,.55,1.35],null,1.08);
+    part(SPH(.1),0x1f2a44,g,[sx*.18,.78,.5],[.85,1.15,.45],[0,sx*.38,0],0);
+    part(SPH(.04),0xffffff,g,[sx*.18-.025,.82,.545],null,null,0);
+    part(SPH(.018),0xffffff,g,[sx*.18+.02,.74,.55],null,null,0);
+    part(SPH(.08),0xff9aa2,g,[sx*.36,.64,.44],[1,.55,.3],[0,sx*.7,0],0);}
+  part(new THREE.ConeGeometry(.08,.15,12),0xffc233,g,[0,.66,.6],[1.1,1,.8],[Math.PI/2,0,0],1.12);
+  const cape=part(new THREE.SphereGeometry(.64,28,18,Math.PI*1.15,Math.PI*.7,Math.PI*.3,Math.PI*.5),v.sc,g,[0,.66,-.02],null,null,1.03);cape.material.side=THREE.DoubleSide;
+  const top=new THREE.Group();top.position.set(0,1.18,-.02);g.add(top);
+  const tri=[[0,0,.0],[-.13,-.04,.5],[.13,-.04,-.5]];
+  if(v.crest==='feather')for(const [x,y,r] of tri)part(SPH(.09),0xd9622b,top,[x,y+.08,0],[.75,1.9,.6],[0,0,r],1.1);
+  if(v.crest==='ice')for(const [x,y,r] of tri)part(new THREE.ConeGeometry(.08,.34,5),0xbfe8ff,top,[x,y+.1,0],null,[0,0,r],1.1);
+  if(v.crest==='fire'){for(const [x,y,r] of tri)part(new THREE.ConeGeometry(.1,.36,8),0xff7a2f,top,[x,y+.1,0],null,[0,0,r],1.1);part(new THREE.ConeGeometry(.06,.22,8),0xffd34d,top,[0,.06,.06],null,null,0);}
+  if(v.crest==='leaf')for(const [x,y,r] of tri)part(SPH(.1),0x6fd38a,top,[x,y+.08,0],[.6,1.9,.3],[0,0,r],1.1);
+  return g;}
+const out={};
+// ?forms=base,frost&ry=0.6  (ry = turn in radians; 0 = facing camera, 0.6 = three-quarter right)
+const forms=(Q.get('forms')||'base,frost,fire,wind').split(',');const ry=+(Q.get('ry')??.6);
+for(const k of forms){const g=build(V[k]);g.rotation.y=ry;scene.add(g);renderer.render(scene,cam);out[k]=renderer.domElement.toDataURL('image/png');scene.remove(g);}
+window.OUT=out;window.DONE=true;
+</script></body></html>
