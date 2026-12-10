@@ -5,6 +5,11 @@ import { players } from '../core/players.js';
 import { WORLD_HEIGHT } from '../core/screen.js';
 import { buildIsland } from '../world/island.js';
 import { Garuda } from '../entities/Garuda.js';
+import { t } from '../core/i18n.js';
+import { perch } from '../world/buildings.js';
+import { bakeGraphics } from '../world/bake.js';
+
+const TALK_RANGE = 105;
 
 export class WorldScene extends Phaser.Scene {
   // data: { place: cache key of the place JSON, entry: id of the exit we arrive at (optional) }
@@ -24,6 +29,7 @@ export class WorldScene extends Phaser.Scene {
     let start = place.start;
     const entry = (place.exits || []).find((e) => e.id === data.entry);
     if (entry) start = { x: entry.spawnX, y: place.groundY - 80 };
+    if (data.entry === 'map') start = { x: place.mapSpawnX ?? (place.perch ? place.perch.x + 130 : place.start.x), y: place.groundY - 80 };
     this.heroes = players.map((p, i) => new Garuda(this, start.x + i * 60, start.y, p));
     if (entry) this.heroes.forEach((h) => { h.facing = entry.x < place.width / 2 ? 1 : -1; });
     const heroBodies = this.heroes.map((h) => h.body);
@@ -31,6 +37,10 @@ export class WorldScene extends Phaser.Scene {
     this.physics.add.collider(heroBodies, oneWay);
 
     this.makeEffects();
+    this.setupTalk();
+    if (place.perch) this.addPerch(place.perch.x);
+    // coming back from the map without travelling
+    this.events.on('resume', () => { if (!this.talking) this.unfreezeNext = true; });
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, place.width, place.height);
@@ -44,7 +54,101 @@ export class WorldScene extends Phaser.Scene {
     cam.fadeIn(300, 255, 255, 255);
 
     this.leaving = false;
+    this.unfreezeNext = false;
     this.scene.launch('Hud', { placeName: place.name, world: this.scene.key });
+  }
+
+  // ---- talking and using things (clan birds, plots, signs, the sky perch) ----
+
+  setupTalk() {
+    this.talkables = [];
+    this.talking = null;
+    this.prompt = this.add.graphics().setDepth(20);
+    this.prompt.fillStyle(0x2a1e2e, 1);
+    this.prompt.fillRoundedRect(-30, -24, 60, 42, 16);
+    this.prompt.fillTriangle(-10, 16, 6, 16, -16, 32);
+    this.prompt.fillStyle(0xffffff, 1);
+    this.prompt.fillRoundedRect(-26, -20, 52, 34, 13);
+    this.prompt.fillTriangle(-8, 12, 4, 12, -13, 25);
+    this.prompt.fillStyle(0x1f2a44, 1);
+    for (const dx of [-12, 0, 12]) this.prompt.fillCircle(dx, -3, 4.5);
+    this.prompt.setVisible(false);
+  }
+
+  addPerch(x) {
+    const g = this.add.graphics();
+    const h = perch(g, x, this.place.groundY);
+    bakeGraphics(this, g, { x: x - 120, y: this.place.groundY - h - 20, w: 240, h: h + 60 }, 6);
+    this.talkables.push({ x, top: this.place.groundY - h, action: () => this.openMap() });
+  }
+
+  nearestTalkable(hero) {
+    let best = null, bestD = TALK_RANGE;
+    for (const tk of this.talkables) {
+      const d = Math.abs(tk.x - hero.x);
+      if (d < bestD) { best = tk; bestD = d; }
+    }
+    return best;
+  }
+
+  startTalk(tk) {
+    if (tk.action) { tk.action(); return; }
+    this.talking = { tk, line: 0 };
+    this.heroes.forEach((h) => { h.frozen = true; });
+    if (tk.img) this.tweens.add({ targets: tk.img, y: tk.img.y - 26, duration: 140, yoyo: true, ease: 'Quad.easeOut' });
+    this.showLine();
+  }
+
+  showLine() {
+    const { tk, line } = this.talking;
+    this.registry.set('dialogue', { name: tk.name ? t(tk.name) : '', text: t(tk.lines[line]), more: line < tk.lines.length - 1 });
+  }
+
+  advanceTalk() {
+    this.talking.line += 1;
+    if (this.talking.line >= this.talking.tk.lines.length) {
+      this.talking = null;
+      this.registry.set('dialogue', null);
+      this.unfreezeNext = true;
+    } else {
+      this.showLine();
+    }
+  }
+
+  // Call each frame before the heroes update.
+  updateTalk(time, controls) {
+    const hero = this.heroes[0];
+    if (this.unfreezeNext) {
+      this.unfreezeNext = false;
+      if (!this.leaving) this.heroes.forEach((h) => { h.frozen = false; });
+    }
+    if (this.talking) {
+      this.prompt.setVisible(false);
+      this.registry.set('canTalk', true);
+      if (controls.pressed.attack || controls.pressed.jump || controls.pressed.up || this.registry.get('dialogueTap')) {
+        this.registry.set('dialogueTap', false);
+        this.advanceTalk();
+      }
+      return;
+    }
+    const tk = hero.onGround && !hero.frozen ? this.nearestTalkable(hero) : null;
+    hero.attackLocked = !!tk;
+    this.registry.set('canTalk', !!tk);
+    if (tk) {
+      this.prompt.setVisible(true).setPosition(tk.x, tk.top - 34 + Math.sin(time / 220) * 5);
+      if (controls.pressed.attack || controls.pressed.up) this.startTalk(tk);
+    } else {
+      this.prompt.setVisible(false);
+    }
+  }
+
+  openMap() {
+    if (this.leaving) return;
+    this.heroes.forEach((h) => { h.frozen = true; });
+    this.prompt.setVisible(false);
+    this.registry.set('canTalk', false);
+    this.scene.pause();
+    this.scene.launch('Map', { from: this.scene.key, at: this.place.mapId });
   }
 
   makeEffects() {

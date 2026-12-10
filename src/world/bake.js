@@ -18,7 +18,9 @@ export function bakeGraphics(scene, g, bounds, depth) {
     const key = `baked-${counter++}`;
     const pw = Math.ceil(w * res), ph = Math.ceil(bounds.h * res);
     const dt = scene.textures.addDynamicTexture(key, pw, ph);
-    dt.capture(g, { transform: 'local', x: -sx * res, y: -bounds.y * res, scale: res });
+    // position and scale the drawing itself, then stamp it (capture's scale option is ignored by Graphics)
+    g.setScale(res).setPosition(-sx * res, -bounds.y * res);
+    dt.draw(g, 0, 0);
     dt.render();
     const img = scene.add.image(sx, bounds.y, key).setOrigin(0, 0).setScale(1 / res).setDepth(depth);
     images.push(img);

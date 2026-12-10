@@ -25,6 +25,28 @@ tools/       sprite renderer, data checker
 tests/       automatic checks
 ```
 
+## How the game is wired today (Dec 2026)
+Scenes (`src/scenes/`), in order of the `scene` list in `src/main.js`:
+| Scene | Job |
+|---|---|
+| `Boot` | Loads atlas, backdrops, JSON data; makes code-drawn textures |
+| `Sky` | Backdrop behind everything; `setBackground(key)` per place, drifts with the camera |
+| `Title` | Logo, Garuda hopping, EN/ID switch → starts `Village` |
+| `WorldScene` (base class) | Shared by every walkable place: heroes, ground/platforms from data, camera, effects, pause, **talk system** (`talkables`, prompt bubble, dialogue), **Sky Perch** → `openMap()` |
+| `Village` | Nest village: buildings or plots (from save), clan birds |
+| `Island` | Cloud Kingdom: Storm Puffs, combat |
+| `Hud` | Touch buttons (peck turns into talk near someone), pause button, place banner, dialogue panel. Relaunched by each world scene |
+| `Pause` | Overlay; resumes the world scene it came from |
+| `Map` | Sky map; hides the scenes behind it while open; flies to another place with `scene.start(target, { place, entry: 'map' })` |
+
+Places are JSON (`data/village.json`, `data/islands/*.json`): size, ground, platforms, perch, `mapId`, plus buildings/npcs or enemies. Garuda is a paper-doll rig (`src/entities/GarudaRig.js`, atlas from `tools/sprite/parts.py`) driven by `src/entities/Garuda.js` (physics on an invisible body).
+
+**Scenes are reused:** Phaser keeps the same scene object when a scene starts again, so every flag (`leaving`, `closing`, `flying`, …) must be reset in `create()`.
+
+**Save** (`src/core/save.js`): version 2 = `{ village.built, clans, map.unlocked }` with an upgrade from version 1. `writeSave()` exists but nothing calls it yet. Review helper: `?village=full` shows every building.
+
+**Updates:** `tools/stamp.mjs` writes `version.json` + `src/version.js`; `src/core/updates.js` shows the orange "New version!" button when they differ, refreshes cached files and reloads. Run the stamp before every push (the checker fails otherwise).
+
 ## Rules that keep it growable
 - **Data-driven content.** A new enemy or rune = a JSON entry + a sprite, no new code. Quests and dialogue are data too.
 - **Input as actions.** Game code only knows actions (`left`, `right`, `jump`, `attack`, `takeRune`, `dropRune`, `pause`), never keys or buttons. Touch, gamepad and keyboard map to the same actions.

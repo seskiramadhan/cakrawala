@@ -1,18 +1,21 @@
 // Versioned save in localStorage. Each save stores its version; old saves are upgraded, never broken.
 
 const KEY = 'cakrawala.save';
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 function fresh() {
   return {
     version: SAVE_VERSION,
     village: { built: ['nest', 'questBoard'] },
     clans: { celepuk: 0, elang: 0, murai: 0, bangau: 0 },
+    map: { unlocked: ['village', 'cloudKingdom'] },
   };
 }
 
 // version n -> n+1 upgrades go here, e.g. 1: (s) => { s.newThing = 0; s.version = 2; return s; }
-const UPGRADES = {};
+const UPGRADES = {
+  1: (s) => { s.map = { unlocked: ['village', 'cloudKingdom'] }; s.version = 2; return s; },
+};
 
 let state = null;
 
@@ -35,4 +38,8 @@ export function villageBuilt() {
   const s = loadSave();
   const full = new URLSearchParams(location.search).get('village') === 'full';
   return new Set(full ? ['nest', 'questBoard', 'runeShrine', 'shop', 'healer', 'arena'] : s.village.built);
+}
+
+export function islandUnlocked(id) {
+  return loadSave().map.unlocked.includes(id);
 }

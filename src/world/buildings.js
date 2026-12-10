@@ -207,18 +207,34 @@ export function plot(g, x, y, clan) {
   return 180;
 }
 
-export function signpost(g, x, y) {
-  roundRect(g, x - 7, y - 140, 14, 140, 5, 0x9a6a3f);
-  g.fillStyle(0xe3c08e, 1);
-  g.fillPoints([{ x: x - 60, y: y - 140 }, { x: x + 40, y: y - 140 }, { x: x + 70, y: y - 115 },
-    { x: x + 40, y: y - 90 }, { x: x - 60, y: y - 90 }], true);
-  g.lineStyle(5, OUT, 1);
-  g.strokePoints([{ x: x - 60, y: y - 140 }, { x: x + 40, y: y - 140 }, { x: x + 70, y: y - 115 },
-    { x: x + 40, y: y - 90 }, { x: x - 60, y: y - 90 }], true);
-  // little cloud icon on the board
+// Sky Perch: the launch spot. Use it to open the sky map and fly to another island.
+export function perch(g, x, y) {
+  shadow(g, x, y, 210);
+  // round wooden launch pad with a feather mark
+  ellipse(g, x, y - 12, 190, 40, 0xd9b27c);
+  ellipse(g, x, y - 16, 150, 26, 0xe8c896, 3);
+  g.fillStyle(0xe0891f, 1);
+  g.fillEllipse(x, y - 16, 56, 12);
+  // post and T-shaped perch bar
+  roundRect(g, x - 9, y - 175, 18, 165, 7, 0x9a6a3f);
+  roundRect(g, x - 62, y - 186, 124, 16, 8, 0xb8784a);
+  // little windsock in sky blue and white
+  roundRect(g, x + 50, y - 230, 6, 50, 3, 0x8a5a30);
+  const sock = [
+    { x: x + 56, y: y - 228 }, { x: x + 116, y: y - 220 }, { x: x + 112, y: y - 206 }, { x: x + 56, y: y - 200 },
+  ];
+  g.fillStyle(0x7cc2ff, 1);
+  g.fillPoints(sock, true);
   g.fillStyle(0xffffff, 1);
-  [[-22, -112, 12], [-6, -120, 15], [12, -112, 12]].forEach(([dx, dy, r]) => g.fillCircle(x + dx, y + dy, r));
-  return 150;
+  g.fillPoints([{ x: x + 76, y: y - 225 }, { x: x + 92, y: y - 223 }, { x: x + 90, y: y - 204 }, { x: x + 76, y: y - 203 }], true);
+  g.lineStyle(4, OUT, 1);
+  g.strokePoints(sock, true);
+  // map scroll hanging from the bar
+  roundRect(g, x - 52, y - 168, 34, 44, 6, 0xfff3d6);
+  g.lineStyle(3, 0x7cc2ff, 1);
+  g.lineBetween(x - 45, y - 156, x - 25, y - 150);
+  g.lineBetween(x - 45, y - 144, x - 30, y - 138);
+  return 235;
 }
 
 export const BUILDINGS = { nest, questBoard, runeShrine, shop, healer, arena };

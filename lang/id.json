@@ -37,6 +37,17 @@
   "npc.elang.name": "Wangsa Elang",
   "npc.elang.1": "Sang Garuda Cakrawala! Kami menjaga langit.",
   "npc.elang.2": "Kalahkan makhluk badai untuk kami, kami akan bangun arena.",
-  "sign.toIsland": "→ Kerajaan Awan. Awas Puff Badai!",
-  "talk.next": "Ketuk untuk lanjut"
+  "talk.next": "Ketuk untuk lanjut",
+  "map.title": "Peta Langit",
+  "map.hintTouch": "Ketuk pulau untuk terbang ke sana",
+  "map.hintKeys": "← → pilih · Spasi terbang · Esc kembali",
+  "map.locked": "Badai menutupi pulau ini. Bantu para wangsa untuk membukanya!",
+  "map.unknown": "???",
+  "map.here": "Kamu di sini",
+  "perch.name": "Tenggeran Langit",
+  "island.lanternLibrary": "Pustaka Lentera",
+  "island.glitterMarket": "Pasar Kilau",
+  "island.lotusLagoon": "Laguna Teratai",
+  "island.windcrestPeak": "Puncak Angin",
+  "island.stormEye": "Mata Badai"
 }

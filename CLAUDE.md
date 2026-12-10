@@ -11,6 +11,15 @@ Owner: **Ayah** (seski.ramadhan). Builder: **Claude**. Branch: **`master`** (nev
 ## The game in one paragraph
 Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a spreading Storm. He beats enemies and **takes their rune** to copy their power (Frost, Fire, Wind…). Four bird clans, a nest village that grows, endless events and dungeons. There is a main quest, but **no hard ending**: the world keeps going after it (Skyrim-style). Full design: `docs/desain.md`.
 
+## Where the game is now (update this when it changes)
+Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `master`; Ayah tests on iPad and iPhone).
+- **Title** → **Nest Village** (home base): Garuda's eggshell nest, quest board (empty), 4 clan plots with clan birds you can talk to, a **Sky Perch**.
+- **Sky Perch → Sky Map**: tap an island to fly there. Open: Nest Village, Cloud Kingdom. The 4 clan islands and Storm Eye are storm-covered "???".
+- **Cloud Kingdom**: Storm Puffs (peck 3× to pop, they come back); bumping knocks Garuda back. A perch there flies you home.
+- **Not built yet:** health, rewards/runes, quests, village growth, writing the save, sound/music, Settings screen.
+- Garuda is a **paper-doll rig** (floppy, waddly). An orange **"New version!"** button appears when a new version is pushed.
+- How it is wired (scenes, data, save, update button): `docs/arsitektur.md` › "How the game is wired today".
+
 ## Decisions (locked)
 | Topic | Decision |
 |---|---|
@@ -25,6 +34,9 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 | Tech | Browser only. **Phaser 4** (pinned 4.2.1, MIT, copy in `lib/`, no CDN), plain JavaScript ES modules, **no build step**. Music and sound made with Web Audio in code. Host: GitHub Pages from `master`. Architecture: `docs/arsitektur.md` |
 | Language | **English + Bahasa Indonesia, both from day one.** Every game text lives in `lang/en.json` and `lang/id.json` (never hard-coded); starts in the device language, switch in Settings. Keep text short and simple, with icons. Indonesian/Sanskrit proper names stay in both languages (Cakrawala, Sang Garuda Cakrawala, Wangsa …) |
 | Clans | **Wangsa Celepuk** (owl, scholars), **Wangsa Elang** (hawk, rangers), **Wangsa Murai** (magpie, traders and thieves), **Wangsa Bangau** (crane, healers). English text explains them ("Wangsa Elang, the Hawk Clan"). Factions to help, like Skyrim guilds, not classes |
+| Garuda animation | **Paper-doll rig**, animated in code, style **floppy and waddly** (Ayah's choice). Wing = his "hand"; the red thing on his back is the cape. Easy to change later (`model.js` + `parts.py`) |
+| Travel | **Sky Map** opened from a **Sky Perch** in each place (Ayah agreed). A flying stage between islands comes later |
+| Home base | **Nest Village** grows as clans are helped: Rune Shrine (Celepuk), Shop (Murai), Healer's Tent (Bangau), Arena (Elang). Garuda's home is the eggshell he hatched from |
 
 ## Rules
 - **Original work only.** Never copy or draw Kirby, Ragnarok or any other existing character, sprite, logo, music or map. Reference the *feel*, not the assets.
@@ -51,12 +63,22 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `index.html`, `src/` | The game (Phaser 4, ES modules, no build). Structure in `docs/arsitektur.md` |
 | `data/`, `lang/` | Enemies, islands, village (JSON) and all game text (EN/ID) |
 | `tools/backdrops.py` | Makes game backdrops from the concept SVG (village sky without storm puffs) |
-| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push |
+| `data/map.json` | Sky map: islands, positions, links, which scene/place each opens |
+| `src/scenes/WorldScene.js` | Base for every walkable place (heroes, camera, talk system, Sky Perch) |
+| `src/world/bake.js` | Draws static scenery once into pictures (phone performance rule) |
+| `tools/stamp.mjs`, `src/core/updates.js` | Version stamp + "New version!" button |
+| `tools/check.mjs`, `tests/screens.py` | Checks to run before every push (screens test plays village → talk → map → island → home) |
 
 ## Run and check
 - Play locally: `python3 -m http.server 8000` in the repo, open `http://localhost:8000`.
 - Before every push: `node tools/stamp.mjs` (version for the "Update ready" button), then `node tools/check.mjs` and `python3 tests/screens.py` (needs Playwright Chromium; screenshots in `tests/out/`, not committed). The checker fails if the stamp is out of date.
 - Preview clip of Garuda moving: `python3 tests/clip.py --close` → `tests/out/garuda-preview-close.mp4`.
+
+## Rules learned while building
+- **Phones:** never leave big `Graphics` drawings live (Phaser rebuilds them every frame); bake static scenery with `bakeGraphics()`. Hide scenes that are fully covered (the map does this).
+- **Scenes are reused:** reset every flag in `create()`.
+- **Low Power Mode** on iPhone caps the game at 30 fps: that is expected, not a bug.
+- After pushing, Ayah gets the update via the orange button (stamp first).
 
 ## Git
 - Commit small, on `master`. When a piece of work is done: update `NEXT.md`, commit, push.

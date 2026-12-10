@@ -58,7 +58,24 @@ First version (built): Garuda's home is the **big eggshell he hatched from**, si
 | 3 | Wangsa Bangau (crane) | Healer's Tent: round white tent with a red top |
 | 4 | Wangsa Elang (hawk) | Arena: sand ring with gold flags |
 
-The right edge leads to the Cloud Kingdom (signpost); the island's left edge leads home. The village sky has no storm puffs: it is the safe place.
+The village sky has no storm puffs: it is the safe place.
+
+## Travel: Sky Map (decided)
+Every place has a **Sky Perch** (wooden launch post with a windsock and a map scroll). Using it opens the **Sky Map**: floating islands joined by dotted flight paths. Tap an open island and Garuda flies there along the path. Islands still under the Storm are covered by a grey cloud with "???" and can't be visited; helping clans and finding Storm Shards clears them.
+
+Later: a short **flying stage** plays during the trip (dodge storm clouds, grab feathers), and a Wangsa Elang hawk ride for fast travel.
+
+| Island | Clan | Status |
+|---|---|---|
+| Nest Village | home | open |
+| Cloud Kingdom | none (first island, Storm Puffs) | open |
+| Lantern Library | Wangsa Celepuk (owl) | storm-covered |
+| Glitter Market | Wangsa Murai (magpie) | storm-covered |
+| Lotus Lagoon | Wangsa Bangau (crane) | storm-covered |
+| Windcrest Peak | Wangsa Elang (hawk) | storm-covered |
+| Storm Eye | the Storm King | storm-covered, last |
+
+Map layout, links and names live in `data/map.json`; open islands are stored in the save (`map.unlocked`).
 
 ## Replayability (why it has no hard ending)
 - Islands with random events and rotating bounties.

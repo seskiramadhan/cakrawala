@@ -1,6 +1,7 @@
 import { WorldScene } from './WorldScene.js';
 import { StormPuff } from '../entities/StormPuff.js';
 import { updateCombat } from '../systems/combat.js';
+import { players } from '../core/players.js';
 
 const ENEMY_TYPES = { stormPuff: StormPuff };
 
@@ -42,6 +43,7 @@ export class IslandScene extends WorldScene {
     }
     if (this.physics.world.isPaused) this.physics.world.resume();
 
+    this.updateTalk(time, players[0].controls);
     this.heroes.forEach((h) => h.update(dt));
     this.enemies.forEach((e) => e.update(dt, time));
     updateCombat(this, this.heroes, this.enemies);

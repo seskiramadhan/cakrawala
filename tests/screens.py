@@ -90,25 +90,54 @@ def main():
                     page.keyboard.press('Escape'); page.wait_for_timeout(300)
                     if scene_active(page, 'Pause'):
                         problems.append(f'{name}: pause did not close')
-                    # walk out of the village to the island
-                    page.evaluate("""() => window.__game.scene.getScene('Village').heroes[0].body.body.reset(2520, 540)""")
-                    page.keyboard.down('ArrowRight')
+                    # fly to the island with the sky map
+                    def use_perch(scene, x):
+                        page.evaluate(f"() => window.__game.scene.getScene('{scene}').heroes[0].body.body.reset({x}, 500)")
+                        try:
+                            page.wait_for_function("() => window.__game.registry.get('canTalk')", timeout=8000)
+                        except Exception:
+                            problems.append(f'{name}: no prompt at the sky perch in {scene}')
+                        page.keyboard.press('KeyX')
+                        try:
+                            page.wait_for_function("() => window.__game.scene.isActive('Map')", timeout=8000)
+                        except Exception:
+                            problems.append(f'{name}: sky map did not open in {scene}')
+                        page.wait_for_timeout(700)
+                    use_perch('Village', 2490)
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-map.png')
+                    page.keyboard.press('ArrowRight'); page.wait_for_timeout(200)
+                    page.keyboard.press('ArrowRight'); page.wait_for_timeout(200)
+                    page.keyboard.press('Space'); page.wait_for_timeout(600)
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-map-locked.png')
+                    if page.evaluate("() => window.__game.scene.isActive('Island')"):
+                        problems.append(f'{name}: could fly to a locked island')
+                    page.keyboard.press('ArrowLeft'); page.wait_for_timeout(200)
+                    page.keyboard.press('Space'); page.wait_for_timeout(500)
+                    page.screenshot(path=f'{OUT}/{name}-{lang}-map-fly.png')
                     try:
-                        page.wait_for_function("() => window.__game.scene.isActive('Island')", timeout=15000)
+                        page.wait_for_function("() => window.__game.scene.isActive('Island') && window.__game.scene.getScene('Island').heroes && window.__game.scene.getScene('Island').heroes[0].body.body && !window.__game.scene.getScene('Island').leaving", timeout=20000)
                     except Exception:
-                        problems.append(f'{name}: exit from village to island did not work')
-                    page.keyboard.up('ArrowRight')
+                        problems.append(f'{name}: flying to the Cloud Kingdom did not work')
                     page.wait_for_timeout(1200)
                     page.keyboard.press('KeyX'); page.wait_for_timeout(120)
                     page.screenshot(path=f'{OUT}/{name}-{lang}-island.png')
-                    # and back home through the left edge
-                    page.keyboard.down('ArrowLeft')
+                    # and fly home from the island perch
+                    use_perch('Island', 110)
+                    page.keyboard.press('ArrowLeft'); page.wait_for_timeout(200)
+                    page.keyboard.press('Space')
                     try:
-                        page.wait_for_function("() => window.__game.scene.isActive('Village')", timeout=20000)
+                        page.wait_for_function("() => window.__game.scene.isActive('Village') && window.__game.scene.getScene('Village').heroes && window.__game.scene.getScene('Village').heroes[0].body.body && !window.__game.scene.getScene('Village').leaving", timeout=20000)
                     except Exception:
-                        problems.append(f'{name}: exit from island back to village did not work')
-                    page.keyboard.up('ArrowLeft')
+                        problems.append(f'{name}: flying home did not work')
                     page.wait_for_timeout(800)
+                    # close the map without flying
+                    use_perch('Village', 2490)
+                    page.keyboard.press('Escape'); page.wait_for_timeout(500)
+                    if page.evaluate("() => window.__game.scene.isActive('Map')") or not page.evaluate("() => window.__game.scene.isActive('Village')"):
+                        problems.append(f'{name}: closing the map did not go back to the village')
+                    page.keyboard.down('ArrowLeft'); page.wait_for_timeout(500); page.keyboard.up('ArrowLeft')
+                    if page.evaluate("() => window.__game.scene.getScene('Village').heroes[0].frozen"):
+                        problems.append(f'{name}: Garuda stayed frozen after closing the map')
 
                 for e in errs:
                     problems.append(f'{name}/{lang}: {e}')

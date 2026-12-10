@@ -37,6 +37,17 @@
   "npc.elang.name": "Wangsa Elang, the Hawk Clan",
   "npc.elang.1": "Sang Garuda Cakrawala! We guard the skies.",
   "npc.elang.2": "Beat storm creatures for us and we will build an arena.",
-  "sign.toIsland": "→ Cloud Kingdom. Storm Puffs ahead!",
-  "talk.next": "Tap to continue"
+  "talk.next": "Tap to continue",
+  "map.title": "Sky Map",
+  "map.hintTouch": "Tap an island to fly there",
+  "map.hintKeys": "← → choose · Space fly · Esc back",
+  "map.locked": "The Storm covers this island. Help the clans to clear it!",
+  "map.unknown": "???",
+  "map.here": "You are here",
+  "perch.name": "Sky Perch",
+  "island.lanternLibrary": "Lantern Library",
+  "island.glitterMarket": "Glitter Market",
+  "island.lotusLagoon": "Lotus Lagoon",
+  "island.windcrestPeak": "Windcrest Peak",
+  "island.stormEye": "Storm Eye"
 }

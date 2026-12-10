@@ -1,5 +1,5 @@
 {
- "version": "f7cd1b4807",
+ "version": "0be5596791",
  "files": [
   "index.html",
   "manifest.webmanifest",
@@ -17,6 +17,7 @@
   "src/scenes/BootScene.js",
   "src/scenes/HudScene.js",
   "src/scenes/IslandScene.js",
+  "src/scenes/MapScene.js",
   "src/scenes/PauseScene.js",
   "src/scenes/SkyScene.js",
   "src/scenes/TitleScene.js",
@@ -28,10 +29,12 @@
   "src/world/bake.js",
   "src/world/buildings.js",
   "src/world/island.js",
+  "src/world/mapIcons.js",
   "lang/en.json",
   "lang/id.json",
   "data/enemies.json",
   "data/islands/cloud-kingdom.json",
+  "data/map.json",
   "data/village.json",
   "assets/backgrounds/cloud-kingdom.svg",
   "assets/backgrounds/village-sky.svg",

@@ -9,6 +9,8 @@ export class TitleScene extends Phaser.Scene {
 
   create() {
     this.registry.set('skyProgress', 0.5);
+    this.started = false;
+    this.langTapped = false;
     this.scene.get('Sky').setBackground('bg-village-sky');
     const isTouch = document.body.classList.contains('touch');
 

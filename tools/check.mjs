@@ -52,7 +52,7 @@ for (const file of readdirSync(join(root, 'data/islands')).filter((f) => f.endsW
 
 // 3b. village + every text key used anywhere in data, and exits lead to known places
 const SCENES = new Set(['Village', 'Island']);
-const dataFiles = ['data/village.json', ...readdirSync(join(root, 'data/islands')).map((f) => `data/islands/${f}`), 'data/enemies.json'];
+const dataFiles = ['data/map.json', 'data/village.json', ...readdirSync(join(root, 'data/islands')).map((f) => `data/islands/${f}`), 'data/enemies.json'];
 for (const f of dataFiles) {
   const scan = (v) => {
     if (typeof v === 'string' && /^[a-z]+(\.[A-Za-z0-9]+)+$/.test(v) && !hasText(v)) errors.push(`${f}: text key "${v}" not in lang files`);
@@ -74,6 +74,23 @@ for (const f of dataFiles) {
     if (!buildIds.has(b.id)) errors.push(`data/village.json: unknown building "${b.id}"`);
     if (b.clan && !['celepuk', 'elang', 'murai', 'bangau'].includes(b.clan)) errors.push(`data/village.json: unknown clan "${b.clan}"`);
     if (b.clan && !b.plotTalk) errors.push(`data/village.json: building "${b.id}" needs plotTalk`);
+  }
+}
+
+// 3c. sky map: links point to real islands, open islands have a scene and place
+{
+  const m = read('data/map.json');
+  const ids = new Set(m.nodes.map((n) => n.id));
+  const icons = new Set(['village', 'castle', 'library', 'market', 'lotus', 'peak', 'storm']);
+  for (const n of m.nodes) {
+    for (const l of n.links) if (!ids.has(l)) errors.push(`data/map.json: "${n.id}" links to unknown island "${l}"`);
+    if (!icons.has(n.icon)) errors.push(`data/map.json: "${n.id}" has unknown icon "${n.icon}"`);
+    if (n.scene && !SCENES.has(n.scene)) errors.push(`data/map.json: "${n.id}" goes to unknown place "${n.scene}"`);
+    if (n.x < 0 || n.x > 1 || n.y < 0 || n.y > 1) errors.push(`data/map.json: "${n.id}" position must be between 0 and 1`);
+  }
+  for (const f of ['data/village.json', ...readdirSync(join(root, 'data/islands')).map((x) => `data/islands/${x}`)]) {
+    const d = read(f);
+    if (d.perch && !ids.has(d.mapId)) errors.push(`${f}: has a perch but mapId "${d.mapId}" is not on the map`);
   }
 }
 

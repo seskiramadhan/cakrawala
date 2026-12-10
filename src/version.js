@@ -1,2 +1,2 @@
 // Made by tools/stamp.mjs — do not edit.
-export const VERSION = 'f7cd1b4807';
+export const VERSION = '0be5596791';

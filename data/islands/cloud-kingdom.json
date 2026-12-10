@@ -5,7 +5,7 @@
   "height": 720,
   "groundY": 600,
   "start": {
-    "x": 170,
+    "x": 230,
     "y": 500
   },
   "platforms": [
@@ -52,13 +52,8 @@
       "y": 260
     }
   ],
-  "exits": [
-    {
-      "id": "village",
-      "x": 50,
-      "spawnX": 170,
-      "to": "Village",
-      "toEntry": "island"
-    }
-  ]
+  "perch": {
+    "x": 110
+  },
+  "mapId": "cloudKingdom"
 }
