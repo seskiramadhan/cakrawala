@@ -9,6 +9,9 @@ const UPPER = new Set(['cape', 'crest', 'wingFar', 'body', 'wingNear']);
 
 const TAU = Math.PI * 2;
 
+// Ayah: no cape, it's cuter (Dec 2026). The cape pictures stay in the atlas; set true to bring it back.
+const SHOW_CAPE = false;
+
 export class GarudaRig {
   constructor(scene, x, y, displayHeight, form = 'base') {
     this.scene = scene;
@@ -20,6 +23,7 @@ export class GarudaRig {
       const d = this.def.parts[frame];
       const img = scene.add.image(d.at[0], d.at[1], 'garuda-rig', frame);
       img.setOrigin(d.pivot[0] / img.width, d.pivot[1] / img.height);
+      if (name === 'cape') img.setVisible(SHOW_CAPE);
       this.container.add(img);
       // current animated values (offset x, offset y, rotation)
       this.parts[name] = { img, rest: { x: d.at[0], y: d.at[1] }, x: 0, y: 0, r: 0 };

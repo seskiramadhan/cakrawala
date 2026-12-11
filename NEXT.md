@@ -28,6 +28,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Garuda without his cape (Ayah: cuter). Rune form now shows by the crest only; if that is too small to notice, a coloured glow or wing tint could help (11 Dec 2026)
 - [x] Swapping runes: the old rune fades away instead of dropping as an orb; letting go (V / badge) fades it too (Ayah chose option A, 11 Dec 2026)
 - [x] **Glitter Market** built (11 Dec 2026): 3 areas (Lantern Lane → Kite Rooftops → Treasure Plaza), night-market look (boardwalk, stall roofs, lantern gates, own background and song), Sticky Taffy (Fire) + Bandit Beetle (Wind), Fire puzzle (candy wall), boss Baron Gemguzzler (rematch nap too), shard opens Windcrest Peak
 - [x] Sky Perch after the boss in Castle Gate, so you can fly home without walking back (locked during the fight) (11 Dec 2026)

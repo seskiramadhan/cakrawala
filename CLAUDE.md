@@ -40,7 +40,7 @@ Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `maste
 | Tech | Browser only. **Phaser 4** (pinned 4.2.1, MIT, copy in `lib/`, no CDN), plain JavaScript ES modules, **no build step**. Music and sound made with Web Audio in code. Host: GitHub Pages from `master`. Architecture: `docs/arsitektur.md` |
 | Language | **English + Bahasa Indonesia, both from day one.** Every game text lives in `lang/en.json` and `lang/id.json` (never hard-coded); starts in the device language, switch in Settings. Keep text short and simple, with icons. Indonesian/Sanskrit proper names stay in both languages (Cakrawala, Sang Garuda Cakrawala, Wangsa …) |
 | Clans | **Wangsa Celepuk** (owl, scholars), **Wangsa Elang** (hawk, rangers), **Wangsa Murai** (magpie, traders and thieves), **Wangsa Bangau** (crane, healers). English text explains them ("Wangsa Elang, the Hawk Clan"). Factions to help, like Skyrim guilds, not classes |
-| Garuda animation | **Paper-doll rig**, animated in code, style **floppy and waddly** (Ayah's choice). Wing = his "hand"; the red thing on his back is the cape. Easy to change later (`model.js` + `parts.py`) |
+| Garuda animation | **Paper-doll rig**, animated in code, style **floppy and waddly** (Ayah's choice). Wing = his "hand". **No cape in game** (Ayah: cuter without it; hidden by `SHOW_CAPE` in `GarudaRig.js`, the pictures stay). Easy to change later (`model.js` + `parts.py`) |
 | Travel | **Sky Map** opened from a **Sky Perch** in each place (Ayah agreed). A flying stage between islands comes later |
 | Sound style | **A: music-box / soft chiptune with a warm touch** (soft bells, plucked notes, flute-like lead), all made in code with Web Audio, original melodies. Order: sound effects first, then the village theme (cosy 3/4 waltz town feel), then Cloud Kingdom, Sky Map, Title themes. Add a 🔊 on/off button. Safari needs one tap before sound (the title tap) |
 | Home base | **Nest Village** grows as clans are helped: Rune Shrine (Celepuk), Shop (Murai), Healer's Tent (Bangau), Arena (Elang). Garuda's home is the eggshell he hatched from |
@@ -53,8 +53,8 @@ Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `maste
 - Number format follows the language: Indonesian 10.000 / 0,5, English 10,000 / 0.5.
 
 ## Garuda spec (from `tools/sprite/garuda.html`)
-Body sphere orange `#f5a93a`, cream belly `#ffe9bf`, small wings `#e0891f`, feet `#d9622b`, big navy eyes `#1f2a44` with white highlights, pink cheeks, small yellow beak, short cape and 3-feather crest.
-Rune forms change the cape and crest: **base** red cape + feather crest, **frost** blue + ice crest, **fire** red-orange + flame crest, **wind** green + leaf crest.
+Body sphere orange `#f5a93a`, cream belly `#ffe9bf`, small wings `#e0891f`, feet `#d9622b`, big navy eyes `#1f2a44` with white highlights, pink cheeks, small yellow beak and 3-feather crest (the model still has a short cape, hidden in game).
+Rune forms change the crest: **base** feather crest, **frost** ice crest, **fire** flame crest, **wind** leaf crest (the hidden cape colours: red, blue, red-orange, green).
 
 ## Sprites
 See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In game, Garuda is a **paper-doll rig**: `python3 parts.py` renders each part (body, blink, wings, feet, cape and crest per form) into `assets/sprites/garuda-rig.*`, and `src/entities/GarudaRig.js` animates them in code (floppy, waddly). Concept stills: `capture.py` → `finish.py`.
