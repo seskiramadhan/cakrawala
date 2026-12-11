@@ -139,3 +139,8 @@ The quest board shows every clan's current job and progress. A boss beaten befor
 
 ## Enemy respawn (decided, not built yet)
 Small enemies **stay defeated while Garuda is on the island**. They come back when he **revisits** (flies away and back) or after he **rests** at 0 hearts. Each island holds enough enemies for its clan jobs in one visit. Enemies split off by a boss never come back. (The current 2.5–3.5 s respawn is only a testing shortcut.)
+
+## Stage length and puzzles (decided)
+- **2–3 minutes per island** on a first visit: about 8–12 screens, split into 2–3 **areas** joined by cloud doors (each area loads on its own, light on phones), a **mid Sky Perch** that doubles as a checkpoint, then the **boss arena**.
+- **Rune puzzles** are welcome: paths that need a rune (Wind glide over a wide gap, Frost: freeze an enemy and stand on it to reach a ledge, Fire: burn brambles). The rune needed is always available nearby.
+- Small secrets (hidden heart, bonus orb) reward exploring.
