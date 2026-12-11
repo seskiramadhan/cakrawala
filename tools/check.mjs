@@ -35,23 +35,48 @@ for (const [id, e] of Object.entries(enemies)) {
   if (e.rune != null && !runes[e.rune]) errors.push(`enemy "${id}": unknown rune "${e.rune}"`);
 }
 
-// 3. islands
+// 3. islands (an island may be split into areas joined by cloud doors)
 for (const file of readdirSync(join(root, 'data/islands')).filter((f) => f.endsWith('.json'))) {
   const isl = read(`data/islands/${file}`);
   const where = `data/islands/${file}`;
   if (!hasText(isl.name)) errors.push(`${where}: text key "${isl.name}" not in lang files`);
   if (!existsSync(join(root, `assets/backgrounds/${isl.background}.svg`))) errors.push(`${where}: background "${isl.background}" not found`);
-  for (const e of isl.enemies || []) {
-    if (!enemies[e.type]) errors.push(`${where}: unknown enemy type "${e.type}"`);
-    if (e.x < 0 || e.x > isl.width) errors.push(`${where}: enemy at x=${e.x} is outside the island`);
-  }
-  for (const p of isl.platforms || []) {
-    if (p.x < 0 || p.x + p.w > isl.width || p.y > isl.groundY) errors.push(`${where}: platform at x=${p.x} is outside the island`);
+  const areas = isl.areas ? Object.entries(isl.areas) : [['(whole island)', isl]];
+  if (isl.areas && !isl.areas[isl.firstArea]) errors.push(`${where}: firstArea "${isl.firstArea}" missing`);
+  for (const [id, a] of areas) {
+    const at = `${where} › ${id}`;
+    const W = a.width, G = a.groundY ?? isl.groundY;
+    if (!W) { errors.push(`${at}: no width`); continue; }
+    for (const e of a.enemies || []) {
+      if (!enemies[e.type]) errors.push(`${at}: unknown enemy type "${e.type}"`);
+      if (e.x < 0 || e.x > W) errors.push(`${at}: enemy at x=${e.x} is outside`);
+    }
+    for (const p of a.platforms || []) {
+      if (p.x < 0 || p.x + p.w > W || p.y > G) errors.push(`${at}: platform at x=${p.x} is outside`);
+    }
+    for (const b of a.blooms || []) if (!runes[b.rune]) errors.push(`${at}: bloom with unknown rune "${b.rune}"`);
+    // enemies and blooms must stand on floor (not over a hole)
+    const segs = a.ground || [[0, W]];
+    const onFloor = (x) => segs.some(([l, r]) => x >= l && x <= r);
+    for (const e of a.enemies || []) if (e.y > G - 100 && !onFloor(e.x)) errors.push(`${at}: enemy at x=${e.x} stands over a hole`);
+    for (const b of a.blooms || []) if (!onFloor(b.x)) errors.push(`${at}: bloom at x=${b.x} stands over a hole`);
+    // doors lead to real areas and arrive at a matching door there
+    for (const e of a.exits || []) {
+      if (e.toArea) {
+        const t = isl.areas && isl.areas[e.toArea];
+        if (!t) errors.push(`${at}: door "${e.id}" goes to unknown area "${e.toArea}"`);
+        else if (!(t.exits || []).some((x) => x.id === e.toEntry)) errors.push(`${at}: door "${e.id}" arrives at unknown door "${e.toEntry}" in ${e.toArea}`);
+      }
+    }
+    for (const s of a.signs || []) for (const k of s.talk) if (!hasText(k)) errors.push(`${at}: sign text "${k}" not in lang files`);
+    if (a.areaName && !hasText(a.areaName)) errors.push(`${at}: area name "${a.areaName}" not in lang files`);
   }
 }
 
 // 3b. village + every text key used anywhere in data, and exits lead to known places
 const SCENES = new Set(['Village', 'Island']);
+// exits may also sit inside areas
+const allExits = (d) => [...(d.exits || []), ...Object.values(d.areas || {}).flatMap((a) => a.exits || [])];
 const dataFiles = ['data/map.json', 'data/village.json', ...readdirSync(join(root, 'data/islands')).map((f) => `data/islands/${f}`), 'data/enemies.json'];
 for (const f of dataFiles) {
   const scan = (v) => {
@@ -61,9 +86,10 @@ for (const f of dataFiles) {
   };
   const d = read(f);
   scan(d);
-  for (const e of d.exits || []) {
+  for (const e of allExits(d)) {
+    if (e.toArea) continue;
     if (!SCENES.has(e.to)) errors.push(`${f}: exit "${e.id}" goes to unknown place "${e.to}"`);
-    if (e.x < 0 || e.x > d.width) errors.push(`${f}: exit "${e.id}" is outside the map`);
+    if (d.width && (e.x < 0 || e.x > d.width)) errors.push(`${f}: exit "${e.id}" is outside the map`);
   }
 }
 {
@@ -90,7 +116,8 @@ for (const f of dataFiles) {
   }
   for (const f of ['data/village.json', ...readdirSync(join(root, 'data/islands')).map((x) => `data/islands/${x}`)]) {
     const d = read(f);
-    if (d.perch && !ids.has(d.mapId)) errors.push(`${f}: has a perch but mapId "${d.mapId}" is not on the map`);
+    const hasPerch = d.perch || Object.values(d.areas || {}).some((a) => a.perch);
+    if (hasPerch && !ids.has(d.mapId)) errors.push(`${f}: has a perch but mapId "${d.mapId}" is not on the map`);
   }
 }
 

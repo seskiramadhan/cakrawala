@@ -100,5 +100,12 @@
   "toast.progress": "{task} {n}/{count}",
   "toast.jobDone": "Job done! Talk to {clan} in the village.",
   "toast.built": "{building} is built!",
-  "board.title": "Quest Board"
+  "board.title": "Quest Board",
+  "area.fields": "Cloud Fields",
+  "area.bridges": "Rainbow Bridges",
+  "area.gate": "Castle Gate",
+  "sign.hole": "Mind the holes in the clouds! Falling costs a heart.",
+  "sign.glide": "Too far to jump… Take the Wind Rune from the flower and hold jump to glide!",
+  "sign.frost": "Too tall to jump! Take the Frost Rune and freeze the water spout into an ice step.",
+  "sign.boss": "Grumble Nimbus is ahead. Hide under the clouds when he rains!"
 }

@@ -6,7 +6,7 @@
     "patrol": 160,
     "knockback": 380,
     "rune": "wind",
-    "respawnMs": 2500,
+    "respawnMs": 0,
     "heartChance": 0.25
   },
   "drizzleDrop": {
@@ -17,7 +17,7 @@
     "knockback": 420,
     "rune": "frost",
     "heartChance": 0.25,
-    "respawnMs": 3500,
+    "respawnMs": 0,
     "sight": 420,
     "hop": 620,
     "hopMs": 1100

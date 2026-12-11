@@ -69,7 +69,8 @@ export class GrumbleNimbus {
     sfx('roar');
     this.scene.cameras.main.shake(260, 0.008);
     for (const dx of [-140, 140]) {
-      this.scene.spawnEnemy('stormPuff', { x: Phaser.Math.Clamp(this.x + dx, this.arenaL, this.arenaR), y: this.y + 40 }, { respawnMs: 0, heartChance: 0.6 });
+      const e = this.scene.spawnEnemy('stormPuff', { x: Phaser.Math.Clamp(this.x + dx, this.arenaL, this.arenaR), y: this.y + 40 }, { respawnMs: 0, heartChance: 0.6 });
+      e.fromBoss = true;
     }
   }
 

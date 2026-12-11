@@ -24,7 +24,8 @@ export class HudScene extends Phaser.Scene {
     this.soundBtn = new SoundButton(this);
 
     // island name banner
-    this.banner = this.add.text(0, 0, t(data.placeName), FONT.banner).setOrigin(0.5).setAlpha(0);
+    const bannerText = data.areaName ? `${t(data.placeName)}\n${t(data.areaName)}` : t(data.placeName);
+    this.banner = this.add.text(0, 0, bannerText, FONT.banner).setOrigin(0.5).setAlpha(0);
     this.tweens.add({ targets: this.banner, alpha: 1, duration: 400, hold: 1600, yoyo: true });
 
     // dialogue panel (top of the screen, clear of the touch buttons)

@@ -34,14 +34,18 @@ Scenes (`src/scenes/`), in order of the `scene` list in `src/main.js`:
 | `Title` | Logo, Garuda hopping, EN/ID switch → starts `Village` |
 | `WorldScene` (base class) | Shared by every walkable place: heroes, ground/platforms from data, camera, effects, pause, **talk system** (`talkables`, prompt bubble, dialogue), **Sky Perch** → `openMap()` |
 | `Village` | Nest village: buildings or plots (from save), clan birds |
-| `Island` | Cloud Kingdom: Storm Puffs, combat |
+| `Island` | Islands (Cloud Kingdom now): enemies, puzzle pieces, combat, boss arena |
 | `Hud` | Touch buttons (peck turns into talk near someone), pause button, place banner, dialogue panel. Relaunched by each world scene |
 | `Pause` | Overlay; resumes the world scene it came from |
 | `Map` | Sky map; hides the scenes behind it while open; flies to another place with `scene.start(target, { place, entry: 'map' })` |
 
 Runes: `data/runes.json` (attack type melee / projectile / dash), rules in `src/systems/rules.js` (no Phaser, tested by `tests/logic.mjs`), combat in `src/systems/combat.js`, orbs/hearts/gusts in `src/entities/Pickups.js`, rune/heart handling in `WorldScene` (`setupRunes`, `updatePickups`, `takeOrb`, `dropRune`). HUD reads the registry keys `hearts`, `rune`, `toast`, `actionIcon`. Enemies extend `src/entities/Enemy.js`; a frozen enemy is immovable with gravity off (immovable bodies skip ground collisions).
 
-Places are JSON (`data/village.json`, `data/islands/*.json`): size, ground, platforms, perch, `mapId`, plus buildings/npcs or enemies. Garuda is a paper-doll rig (`src/entities/GarudaRig.js`, atlas from `tools/sprite/parts.py`) driven by `src/entities/Garuda.js` (physics on an invisible body).
+Places are JSON (`data/village.json`, `data/islands/*.json`): size, ground, platforms, perch, `mapId`, plus buildings/npcs or enemies.
+
+**Areas:** an island has top-level shared fields (`name`, `background`, `music`, `mapId`, `height`, `groundY`, `firstArea`) and `areas: { id: {...} }`. `WorldScene.createWorld` merges the chosen area over the top level (`data.area`, else `firstArea`). Each area has its own `width`, `ground` segments (`[[x0,x1],…]`; gaps are holes), `pillars`, `platforms`, `enemies`, `blooms` (rune flowers), `spouts` (Ice Spouts), `hearts` (placed, never fade), `signs`, `perch` (also a checkpoint), `boss`, and `exits` with `toArea` + `toEntry` (arrival door id), `doorX` (where the cloud arch is drawn) and `spawnX` (where Garuda arrives). One area is loaded at a time (light on phones).
+**Falling:** `checkFall` (below `groundY + 260`) costs a heart and puts Garuda at `safeSpot` (last solid ground). Anything falling from above uses `surfaceBelow(x, y)`.
+**Enemies:** map enemies are `fromMap` (no timed respawn; back when the scene starts again: revisit, area change, or rest at 0 hearts). Boss-split puffs are `fromBoss` and removed when the fight ends. Puzzle pieces sit in `enemies` with `isPuzzle`/`harmless` (combat hits them, contact never hurts). Garuda is a paper-doll rig (`src/entities/GarudaRig.js`, atlas from `tools/sprite/parts.py`) driven by `src/entities/Garuda.js` (physics on an invisible body).
 
 **Scenes are reused:** Phaser keeps the same scene object when a scene starts again, so every flag (`leaving`, `closing`, `flying`, …) must be reset in `create()`.
 

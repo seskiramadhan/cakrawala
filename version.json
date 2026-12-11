@@ -1,5 +1,5 @@
 {
- "version": "6f761603c2",
+ "version": "747a2302dd",
  "files": [
   "index.html",
   "manifest.webmanifest",
@@ -16,6 +16,7 @@
   "src/entities/Garuda.js",
   "src/entities/GarudaRig.js",
   "src/entities/GrumbleNimbus.js",
+  "src/entities/IceSpout.js",
   "src/entities/Pickups.js",
   "src/entities/StormPuff.js",
   "src/entities/textures.js",

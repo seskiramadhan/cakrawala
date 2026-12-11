@@ -7,9 +7,9 @@ import { buildIsland } from '../world/island.js';
 import { Garuda } from '../entities/Garuda.js';
 import { t, tf } from '../core/i18n.js';
 import { ensureQuests, record as recordQuest } from '../systems/quests.js';
-import { perch } from '../world/buildings.js';
+import { perch, sign } from '../world/buildings.js';
 import { bakeGraphics } from '../world/bake.js';
-import { RuneOrb, HeartPickup, WindGust } from '../entities/Pickups.js';
+import { RuneOrb, HeartPickup, WindGust, RuneBloom } from '../entities/Pickups.js';
 import { loadSave, writeSave } from '../core/save.js';
 import { sfx, music } from '../core/audio.js';
 
@@ -23,11 +23,18 @@ export class WorldScene extends Phaser.Scene {
     this.registry.set('dialogue', null);
     this.registry.set('dropRuneTap', false);
     this.registry.set('toast', null);
-    const place = this.cache.json.get(data.place);
+    let place = this.cache.json.get(data.place);
+    // islands are split into areas joined by cloud doors: merge the area over the island
+    if (place.areas) {
+      const areaId = place.areas[data.area] ? data.area : place.firstArea;
+      place = { ...place, ...place.areas[areaId], areaId, areas: undefined };
+    }
     this.place = place;
     this.placeKey = data.place;
+    this.areaId = place.areaId || null;
     this.scene.get('Sky').setBackground(`bg-${place.background}`);
-    this.physics.world.setBounds(0, -400, place.width, place.height + 400);
+    // extra room below so Garuda can fall into a hole (then he comes back, see checkFall)
+    this.physics.world.setBounds(0, -400, place.width, place.height + 900);
     const { solids, oneWay } = buildIsland(this, place);
     this.solids = solids;
     this.oneWay = oneWay;
@@ -44,11 +51,15 @@ export class WorldScene extends Phaser.Scene {
     this.physics.add.collider(heroBodies, solids);
     this.physics.add.collider(heroBodies, oneWay);
     this.respawnPoint = { x: start.x, y: start.y };
+    this.safeSpot = { x: start.x, y: start.y };
     this.setupRunes();
 
     this.makeEffects();
     this.setupTalk();
     if (place.perch) this.addPerch(place.perch.x);
+    this.addSigns(place.signs || []);
+    this.blooms = (place.blooms || []).map((b) => new RuneBloom(this, b.x, b.rune));
+    (place.hearts || []).forEach((h) => this.pickups.push(new HeartPickup(this, h.x, h.y, true)));
     // coming back from the map without travelling
     this.events.on('resume', () => { if (!this.talking) this.unfreezeNext = true; });
 
@@ -67,7 +78,7 @@ export class WorldScene extends Phaser.Scene {
     this.unfreezeNext = false;
     music.play(place.music);
     if (data.toast) this.time.delayedCall(400, () => this.toast(data.toast));
-    this.scene.launch('Hud', { placeName: place.name, world: this.scene.key });
+    this.scene.launch('Hud', { placeName: place.name, areaName: place.areaName, world: this.scene.key });
   }
 
   // Top of the first solid surface (cloud platform or ground) at x, at or below y.
@@ -179,6 +190,7 @@ export class WorldScene extends Phaser.Scene {
   // Call each frame (after heroes update).
   updatePickups(dt, time) {
     const hero = this.heroes[0];
+    for (const b of this.blooms || []) b.update(dt);
     for (const o of this.orbs) o.update(dt, time);
     for (const p of this.projectiles) p.update(dt);
     for (const h of this.pickups) {
@@ -211,6 +223,16 @@ export class WorldScene extends Phaser.Scene {
     this.prompt.fillStyle(0x1f2a44, 1);
     for (const dx of [-12, 0, 12]) this.prompt.fillCircle(dx, -3, 4.5);
     this.prompt.setVisible(false);
+  }
+
+  addSigns(signs) {
+    if (!signs.length) return;
+    const g = this.add.graphics();
+    for (const s of signs) {
+      const h = sign(g, s.x, this.place.groundY);
+      this.talkables.push({ x: s.x, top: this.place.groundY - h, lines: s.talk, name: null });
+    }
+    bakeGraphics(this, g, { x: 0, y: 0, w: this.place.width, h: this.place.height }, 6);
   }
 
   addPerch(x) {
@@ -349,6 +371,8 @@ export class WorldScene extends Phaser.Scene {
 
   endFrame() {
     this.checkExits();
+    this.checkFall();
+    this.checkCheckpoint();
     // drift the sky with the camera
     const cam = this.cameras.main;
     const viewW = cam.width / cam.zoom;
@@ -356,12 +380,49 @@ export class WorldScene extends Phaser.Scene {
     this.registry.set('skyProgress', Phaser.Math.Clamp(cam.scrollX + (cam.width - viewW) / 2, 0, range) / range);
   }
 
+  // Remember the last safe place to stand (not at the edge of a hole).
+  isSafeGround(x) {
+    const segs = this.place.ground || [[0, this.place.width]];
+    return segs.some(([a, b]) => x > (a <= 0 ? -1e9 : a + 90) && x < (b >= this.place.width ? 1e9 : b - 90));
+  }
+
+  checkFall() {
+    const hero = this.heroes[0];
+    if (hero.fainted || this.leaving) return;
+    if (hero.onGround) {
+      const onFloor = hero.body.body.bottom >= this.place.groundY - 4;
+      if (!onFloor || this.isSafeGround(hero.x)) this.safeSpot = { x: hero.x, y: hero.y - 10 };
+    }
+    if (hero.y > this.place.groundY + 260) {
+      // fell into a hole in the clouds: lose a heart and come back where it was safe
+      hero.body.body.reset(this.safeSpot.x, this.safeSpot.y - 30);
+      hero.hurtT = 0;
+      hero.hurt(hero.x);
+      hero.body.body.setVelocity(0, -300); // a little hop, no push back toward the hole
+      this.puffs.explode(8, hero.x, hero.y);
+    }
+  }
+
+  // The Sky Perch in an area is also a checkpoint: resting brings Garuda back there.
+  checkCheckpoint() {
+    const p = this.place.perch;
+    if (!p) return;
+    const hero = this.heroes[0];
+    if (Math.abs(hero.x - p.x) < 160 && this.respawnPoint.x !== p.x + 120) {
+      this.respawnPoint = { x: p.x + 120, y: this.place.groundY - 80 };
+    }
+  }
+
   checkExits() {
     if (this.leaving) return;
     const h = this.heroes[0];
     for (const e of this.place.exits || []) {
       const inside = e.x < this.place.width / 2 ? h.x < e.x : h.x > e.x;
-      if (inside) { this.goTo(e.to, e.toEntry); return; }
+      if (inside) {
+        if (e.toArea) this.goTo(e.to || this.scene.key, e.toEntry, { place: this.placeKey, area: e.toArea });
+        else this.goTo(e.to, e.toEntry);
+        return;
+      }
     }
   }
 
@@ -370,7 +431,7 @@ export class WorldScene extends Phaser.Scene {
     this.leaving = true;
     this.heroes.forEach((h) => { h.frozen = true; });
     const target = this.scene.manager.getScene(sceneKey);
-    const placeKey = target?.defaultPlace || extra.place;
+    const placeKey = extra.place || target?.defaultPlace;
     this.cameras.main.fadeOut(260, 255, 255, 255);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       this.scene.start(sceneKey, { place: placeKey, entry, ...extra });

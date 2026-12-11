@@ -237,6 +237,16 @@ export function perch(g, x, y) {
   return 235;
 }
 
+// A little wooden hint sign.
+export function sign(g, x, y) {
+  roundRect(g, x - 6, y - 110, 12, 110, 5, 0x9a6a3f);
+  roundRect(g, x - 52, y - 150, 104, 62, 12, 0xe3c08e);
+  g.fillStyle(0x8a5a30, 1);
+  g.fillRoundedRect(x - 6, y - 140, 12, 28, 5);
+  g.fillCircle(x, y - 102, 6);
+  return 155;
+}
+
 export const BUILDINGS = { nest, questBoard, runeShrine, shop, healer, arena };
 
 // Shrine crystal is animated, so it is its own object.

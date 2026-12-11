@@ -335,3 +335,42 @@ export function makeBossTextures(scene) {
     g.fillStyle(0xffffff, 0.8); g.fillTriangle(30, 44, 40, 30, 38, 70);
   });
 }
+
+// ---- puzzle pieces: rune bloom pots, water spout, ice step ----
+export function makePuzzleTextures(scene) {
+  for (const [id, [main, glow]] of Object.entries(RUNE_COLORS)) {
+    bake(scene, `bloom-${id}`, 110, 120, (g) => {
+      // stem and leaves
+      g.lineStyle(7, 0x2a1e2e, 1); g.lineBetween(55, 70, 55, 18);
+      g.lineStyle(4, 0x6fd38a, 1); g.lineBetween(55, 70, 55, 18);
+      g.fillStyle(0x2a1e2e, 1); g.fillEllipse(38, 52, 30, 16); g.fillEllipse(72, 46, 30, 16);
+      g.fillStyle(0x6fd38a, 1); g.fillEllipse(38, 52, 25, 11); g.fillEllipse(72, 46, 25, 11);
+      // open petals in the rune colour
+      g.fillStyle(0x2a1e2e, 1); for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; g.fillCircle(55 + Math.cos(a) * 13, 14 + Math.sin(a) * 11, 10); }
+      g.fillStyle(main, 1); for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; g.fillCircle(55 + Math.cos(a) * 13, 14 + Math.sin(a) * 11, 7.5); }
+      g.fillStyle(glow, 1); g.fillCircle(55, 14, 7);
+      // pot
+      g.fillStyle(0x2a1e2e, 1); g.fillRoundedRect(22, 66, 66, 52, 12);
+      g.fillStyle(0xe0896a, 1); g.fillRoundedRect(27, 71, 56, 42, 9);
+      g.fillStyle(0x2a1e2e, 1); g.fillRoundedRect(16, 62, 78, 18, 8);
+      g.fillStyle(0xf0a07e, 1); g.fillRoundedRect(20, 65, 70, 12, 6);
+      g.fillStyle(main, 1); g.fillCircle(55, 94, 9);
+    });
+  }
+  bake(scene, 'spout', 120, 150, (g) => {
+    // puddle with a little fountain
+    g.fillStyle(0x2a1e2e, 1); g.fillEllipse(60, 136, 116, 28);
+    g.fillStyle(0x8fd0ff, 1); g.fillEllipse(60, 135, 106, 20);
+    g.fillStyle(0x2a1e2e, 1); g.fillRoundedRect(44, 54, 32, 84, 16);
+    g.fillStyle(0xbfe8ff, 1); g.fillRoundedRect(49, 58, 22, 80, 11);
+    g.fillStyle(0x2a1e2e, 1); g.fillCircle(60, 50, 24);
+    g.fillStyle(0xbfe8ff, 1); g.fillCircle(60, 50, 19);
+    g.fillStyle(0xffffff, 0.8); g.fillCircle(53, 44, 6); g.fillCircle(30, 30, 6); g.fillCircle(92, 26, 5); g.fillCircle(84, 60, 4);
+  });
+  bake(scene, 'ice-step', 120, 160, (g) => {
+    g.fillStyle(0x2a1e2e, 1); g.fillRoundedRect(6, 6, 108, 152, 18);
+    g.fillStyle(0xbfe8ff, 1); g.fillRoundedRect(12, 12, 96, 140, 14);
+    g.fillStyle(0xdff4ff, 1); g.fillRoundedRect(12, 12, 96, 26, 12);
+    g.fillStyle(0xffffff, 0.75); g.fillTriangle(26, 46, 46, 46, 26, 98); g.fillRect(84, 100, 8, 34);
+  });
+}

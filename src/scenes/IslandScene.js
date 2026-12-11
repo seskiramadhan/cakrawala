@@ -5,6 +5,7 @@ import { updateCombat } from '../systems/combat.js';
 import { players } from '../core/players.js';
 import { sfx, music } from '../core/audio.js';
 import { GrumbleNimbus } from '../entities/GrumbleNimbus.js';
+import { IceSpout } from '../entities/IceSpout.js';
 import { loadSave, writeSave } from '../core/save.js';
 import { t } from '../core/i18n.js';
 import { TEX_RES } from '../entities/textures.js';
@@ -18,15 +19,21 @@ export class IslandScene extends WorldScene {
   get defaultPlace() { return 'island-cloud-kingdom'; }
 
   create(data) {
-    this.createWorld({ place: data.place || this.defaultPlace, entry: data.entry });
+    this.createWorld({ ...data, place: data.place || this.defaultPlace });
     this.enemyStats = this.cache.json.get('enemies');
     this.enemies = [];
     this.byBody = new Map();
-    for (const e of this.place.enemies || []) this.spawnEnemy(e.type, e);
+    for (const e of this.place.enemies || []) this.spawnEnemy(e.type, e).fromMap = true;
+    for (const s of this.place.spouts || []) this.enemies.push(new IceSpout(this, s.x));
+    // enemies stay beaten while Garuda is here; they come back when he rests (or revisits)
+    this.events.on('faint', () => this.time.delayedCall(1500, () => {
+      for (const e of this.enemies) if (e.fromMap && !e.alive) e.reset();
+    }));
 
     this.setupBoss();
 
-    this.events.on('hit', (x, y, finished, shatter, frozen) => {
+    this.events.on('hit', (x, y, finished, shatter, frozen, e) => {
+      if (e && e.isPuzzle) return;
       sfx(shatter ? 'shatter' : frozen ? 'freeze' : 'hit');
       this.stars.explode(finished ? 3 : 5, x, y);
       if (shatter) this.sparks.explode(14, x, y);
@@ -94,7 +101,7 @@ export class IslandScene extends WorldScene {
     if (this.boss && !won) {
       this.boss.destroy();
       // puffs split off by the boss go too
-      this.enemies.filter((e) => e.stats && e.stats.respawnMs === 0).forEach((e) => { e.alive = false; e.sprite.setVisible(false); e.body.body.enable = false; });
+      this.enemies.filter((e) => e.fromBoss).forEach((e) => { e.alive = false; e.sprite.setVisible(false); e.body.body.enable = false; });
     }
     this.enemies = this.enemies.filter((e) => e !== this.boss);
     this.boss = null;

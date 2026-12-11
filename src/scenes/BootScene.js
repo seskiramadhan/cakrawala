@@ -1,4 +1,4 @@
-import { makeStormPuffTexture, makeSparkTexture, makeClanBirdTextures, makeRuneTextures, makeBossTextures } from '../entities/textures.js';
+import { makeStormPuffTexture, makeSparkTexture, makeClanBirdTextures, makeRuneTextures, makeBossTextures, makePuzzleTextures } from '../entities/textures.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -24,6 +24,7 @@ export class BootScene extends Phaser.Scene {
     makeClanBirdTextures(this);
     makeRuneTextures(this);
     makeBossTextures(this);
+    makePuzzleTextures(this);
     this.scene.launch('Sky', { background: 'bg-village-sky' });
     this.scene.start('Title');
   }

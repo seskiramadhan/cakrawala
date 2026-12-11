@@ -15,10 +15,10 @@ Garuda, a round fluffy bird, roams **Cakrawala**: sky islands threatened by a sp
 Playable at https://seskiramadhan.github.io/cakrawala/ (GitHub Pages from `master`; Ayah tests on iPad and iPhone).
 - **Title** → **Nest Village** (home base): Garuda's eggshell nest, quest board, 4 clan plots with clan birds you can talk to, a **Sky Perch**.
 - **Sky Perch → Sky Map**: tap an island to fly there. Open: Nest Village, Cloud Kingdom. The 4 clan islands and Storm Eye are storm-covered "???".
-- **Cloud Kingdom**: Storm Puffs (give **Wind**) and Drizzle Drops (give **Frost**). Beat one → a rune orb drops → take it (action button) → Garuda changes form. Wind: peck shoots gusts, hold jump to glide. Frost: big ice slash freezes enemies into ice blocks you can stand on (hit a frozen one with anything else to shatter it). Fire is in `data/runes.json`, no enemy gives it yet. Drop a rune with V / LB / tapping the rune badge.
+- **Cloud Kingdom** (about 2–3 min, 3 areas joined by cloud doors): **Cloud Fields** (a hole to jump) → **Rainbow Bridges** (mid Sky Perch/checkpoint; Wind flower + 850-wide gap to glide over; Frost flower + Ice Spout to freeze into a step and climb a tall pillar) → **Castle Gate** (boss). Falling in a hole costs 1 heart and returns Garuda to the last safe spot. Small enemies stay beaten until you revisit or rest. Storm Puffs (give **Wind**) and Drizzle Drops (give **Frost**). Beat one → a rune orb drops → take it (action button) → Garuda changes form. Wind: peck shoots gusts, hold jump to glide. Frost: big ice slash freezes enemies into ice blocks you can stand on (hit a frozen one with anything else to shatter it). Fire is in `data/runes.json`, no enemy gives it yet. Drop a rune with V / LB / tapping the rune badge.
 - **Hearts:** 3; bumping an enemy costs 1; enemies sometimes drop a heart; at 0 Garuda rests and comes back at the island start without his rune. The current rune is saved.
 - **Sound:** all sound effects plus 4 original songs (village waltz, Cloud Kingdom, Sky Map, title), made in code (`src/core/audio.js`, songs as note lists in `src/core/songs.js`). 🔊 button next to pause and on the title. Respects the iPhone silent switch. Listen without the game: `python3 tests/sound_preview.py` → `tests/out/sound/*.mp3`.
-- **Boss:** walk to the far right of the Cloud Kingdom → arena locks → **Grumble Nimbus** (24 HP): floats over you, rains, gets tired and sinks low (hits count double, touching is safe), lightning with a warning circle, splits off 2 Storm Puffs at 16 and 8 HP. Boss music. Win → **Storm Shard** → Lantern Library + Glitter Market open on the map (they say "opens soon": no place built yet). Saved (`bosses`, `shards`). Data: `data/bosses.json`, code: `src/entities/GrumbleNimbus.js`.
+- **Boss:** walk into the Castle Gate area → arena locks → **Grumble Nimbus** (24 HP): floats over you, rains, gets tired and sinks low (hits count double, touching is safe), lightning with a warning circle, splits off 2 Storm Puffs at 16 and 8 HP. Boss music. Win → **Storm Shard** → Lantern Library + Glitter Market open on the map (they say "opens soon": no place built yet). Saved (`bosses`, `shards`). Data: `data/bosses.json`, code: `src/entities/GrumbleNimbus.js`.
 - **Quests + village growth:** each clan bird gives 2 jobs (`data/quests.json`): hawks = pop 5 Storm Puffs, beat Grumble Nimbus → Arena; owls = take Wind, take Frost → Rune Shrine; cranes = pick up 3 hearts, freeze 3 enemies → Healer's Tent; magpies = pop 4 Drizzle Drops, shatter 3 ice blocks → Shop. Progress toasts while playing; the **quest board** lists all jobs; talk to the bird to turn in; the last job builds their building (village redraws). Rules in `src/systems/quests.js` (tested). Save v5 (`quests`).
 - **Not built yet:** Settings screen, places for the clan islands, what the new buildings do inside.
 - Review helper: `?rune=frost` (or wind/fire) starts with that rune; `?village=full` shows every building.
@@ -71,6 +71,8 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 | `tools/backdrops.py` | Makes game backdrops from the concept SVG (village sky without storm puffs) |
 | `data/map.json` | Sky map: islands, positions, links, which scene/place each opens |
 | `src/scenes/WorldScene.js` | Base for every walkable place (heroes, camera, talk system, Sky Perch) |
+| `data/islands/*.json` | Island places split into `areas` (ground segments with holes, pillars, signs, blooms, spouts, exits with `toArea`/`toEntry`/`doorX`). Template for new islands |
+| `src/entities/IceSpout.js` | Frost puzzle piece (freezes into an ice step); rune flowers are `RuneBloom` in `Pickups.js` |
 | `src/world/bake.js` | Draws static scenery once into pictures (phone performance rule) |
 | `tools/stamp.mjs`, `src/core/updates.js` | Version stamp + "New version!" button |
 | `data/runes.json`, `src/systems/rules.js` | Runes and their attacks; game rules as plain functions (tested by `tests/logic.mjs`) |
@@ -89,6 +91,7 @@ See `tools/sprite/README.md`. The model lives in `tools/sprite/model.js`. In gam
 - **Phones:** never leave big `Graphics` drawings live (Phaser rebuilds them every frame); bake static scenery with `bakeGraphics()`. Hide scenes that are fully covered (the map does this).
 - **Scenes are reused:** reset every flag in `create()`.
 - **Anything falling or striking from above** (rain, lightning, later rocks) must stop on cloud platforms too: use `surfaceBelow(x, y)`, not `groundY`.
+- **Every island area is checked by `tools/check.mjs`:** enemies and blooms not over holes, doors lead to a real area and arrival door. Give enemies `fromMap`/`fromBoss` meaning: map enemies come back on revisit, boss-split ones never.
 - **Low Power Mode** on iPhone caps the game at 30 fps: that is expected, not a bug.
 - After pushing, Ayah gets the update via the orange button (stamp first).
 

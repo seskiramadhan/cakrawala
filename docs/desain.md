@@ -125,7 +125,7 @@ Concept cards: `art/concept/stages/*.svg` (made by `tools/stage_cards.py`).
 Beating a boss gives a Storm Shard and clears the next island on the map.
 
 ## Boss: Grumble Nimbus (built Dec 2026)
-At the far right of the Cloud Kingdom. Walking in closes the arena. Pattern: float above Garuda → **rain** (dodge the drops) → **tired**: sinks to the ground with dizzy eyes, safe to touch, hits count double → rises → float → **lightning** ×3 (a blinking circle shows where it strikes; rain and lightning land on the first cloud below, so hiding under a cloud platform is safe) → tired → … At 16 and 8 HP he grumbles and splits off two Storm Puffs (they drop Wind, so Garuda can shoot gusts up at him, and often a heart). Win: he puffs away and drops a **Storm Shard**; taking it clears the storm from Lantern Library and Glitter Market on the Sky Map. Losing all hearts in the fight: Garuda rests outside the arena and the boss resets. Once beaten he stays resting (no rematch yet).
+In the Castle Gate area (last area of the Cloud Kingdom). Walking in closes the arena. Pattern: float above Garuda → **rain** (dodge the drops) → **tired**: sinks to the ground with dizzy eyes, safe to touch, hits count double → rises → float → **lightning** ×3 (a blinking circle shows where it strikes; rain and lightning land on the first cloud below, so hiding under a cloud platform is safe) → tired → … At 16 and 8 HP he grumbles and splits off two Storm Puffs (they drop Wind, so Garuda can shoot gusts up at him, and often a heart). Win: he puffs away and drops a **Storm Shard**; taking it clears the storm from Lantern Library and Glitter Market on the Sky Map. Losing all hearts in the fight: Garuda rests outside the arena and the boss resets. Once beaten he stays resting (no rematch yet).
 
 ## Clan jobs and village growth (built Dec 2026)
 Each clan bird has a short chain of jobs. The first talk is a hello plus the first job; later talks show progress. While playing, a short message counts progress ("Pop 5 Storm Puffs 3/5"), and "Job done! Talk to Wangsa …" when ready. Turning in raises that clan's reputation and starts the next job; finishing the last one builds the clan's building on its plot (fanfare, the village redraws with it).
@@ -137,10 +137,11 @@ Each clan bird has a short chain of jobs. The first talk is a hello plus the fir
 | Wangsa Murai (magpie) | Pop 4 Drizzle Drops | Shatter 3 ice blocks | Shop |
 The quest board shows every clan's current job and progress. A boss beaten before its job started counts at once.
 
-## Enemy respawn (decided, not built yet)
-Small enemies **stay defeated while Garuda is on the island**. They come back when he **revisits** (flies away and back) or after he **rests** at 0 hearts. Each island holds enough enemies for its clan jobs in one visit. Enemies split off by a boss never come back. (The current 2.5–3.5 s respawn is only a testing shortcut.)
+## Enemy respawn (built)
+Small enemies **stay defeated while Garuda is on the island**. They come back when he **revisits** (flies away and back) or after he **rests** at 0 hearts. Each island holds enough enemies for its clan jobs in one visit. Enemies split off by a boss never come back.
 
 ## Stage length and puzzles (decided)
 - **2–3 minutes per island** on a first visit: about 8–12 screens, split into 2–3 **areas** joined by cloud doors (each area loads on its own, light on phones), a **mid Sky Perch** that doubles as a checkpoint, then the **boss arena**.
 - **Rune puzzles** are welcome: paths that need a rune (Wind glide over a wide gap, Frost: freeze an enemy and stand on it to reach a ledge, Fire: burn brambles). The rune needed is always available nearby.
 - Small secrets (hidden heart, bonus orb) reward exploring.
+- **Built in the Cloud Kingdom (Dec 2026):** Cloud Fields (warm-up, one hole, a heart on a high cloud) → Rainbow Bridges (mid Sky Perch/checkpoint; a **rune flower** offers Wind before an 850-wide gap you must glide over; a Frost flower before an **Ice Spout**: freeze it into an ice step to climb a tall pillar) → Castle Gate (Grumble Nimbus). Rune flowers regrow their orb, so a puzzle can never get stuck. Signs give short hints. Falling into a hole costs 1 heart and puts Garuda back on the last solid ground.

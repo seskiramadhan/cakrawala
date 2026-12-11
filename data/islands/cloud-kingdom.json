@@ -1,90 +1,334 @@
 {
   "name": "island.cloudKingdom",
   "background": "cloud-kingdom",
-  "width": 4100,
+  "music": "cloud",
+  "mapId": "cloudKingdom",
   "height": 720,
   "groundY": 600,
-  "start": {
-    "x": 230,
-    "y": 500
-  },
-  "platforms": [
-    {
-      "x": 560,
-      "y": 470,
-      "w": 240
+  "firstArea": "fields",
+  "areas": {
+    "fields": {
+      "areaName": "area.fields",
+      "width": 4300,
+      "start": {
+        "x": 250,
+        "y": 500
+      },
+      "perch": {
+        "x": 110
+      },
+      "ground": [
+        [
+          0,
+          2470
+        ],
+        [
+          2670,
+          4300
+        ]
+      ],
+      "platforms": [
+        {
+          "x": 560,
+          "y": 470,
+          "w": 240
+        },
+        {
+          "x": 900,
+          "y": 360,
+          "w": 220
+        },
+        {
+          "x": 1300,
+          "y": 450,
+          "w": 280
+        },
+        {
+          "x": 1700,
+          "y": 330,
+          "w": 220
+        },
+        {
+          "x": 1960,
+          "y": 200,
+          "w": 160
+        },
+        {
+          "x": 2350,
+          "y": 440,
+          "w": 170
+        },
+        {
+          "x": 2900,
+          "y": 450,
+          "w": 240
+        },
+        {
+          "x": 3300,
+          "y": 340,
+          "w": 220
+        },
+        {
+          "x": 3700,
+          "y": 450,
+          "w": 240
+        }
+      ],
+      "enemies": [
+        {
+          "type": "stormPuff",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "type": "drizzleDrop",
+          "x": 1080,
+          "y": 540
+        },
+        {
+          "type": "stormPuff",
+          "x": 1450,
+          "y": 560
+        },
+        {
+          "type": "stormPuff",
+          "x": 1810,
+          "y": 260
+        },
+        {
+          "type": "drizzleDrop",
+          "x": 2200,
+          "y": 540
+        },
+        {
+          "type": "stormPuff",
+          "x": 3000,
+          "y": 560
+        },
+        {
+          "type": "drizzleDrop",
+          "x": 3500,
+          "y": 540
+        }
+      ],
+      "hearts": [
+        {
+          "x": 2040,
+          "y": 120
+        }
+      ],
+      "signs": [
+        {
+          "x": 2380,
+          "talk": [
+            "sign.hole"
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "toBridges",
+          "x": 4240,
+          "doorX": 4170,
+          "toArea": "bridges",
+          "toEntry": "fromFields",
+          "spawnX": 4000
+        }
+      ]
     },
-    {
-      "x": 900,
-      "y": 360,
-      "w": 220
+    "bridges": {
+      "areaName": "area.bridges",
+      "width": 4900,
+      "start": {
+        "x": 300,
+        "y": 500
+      },
+      "perch": {
+        "x": 330
+      },
+      "ground": [
+        [
+          0,
+          2150
+        ],
+        [
+          3000,
+          4900
+        ]
+      ],
+      "platforms": [
+        {
+          "x": 650,
+          "y": 460,
+          "w": 220
+        },
+        {
+          "x": 1000,
+          "y": 350,
+          "w": 200
+        },
+        {
+          "x": 1400,
+          "y": 450,
+          "w": 240
+        },
+        {
+          "x": 3150,
+          "y": 450,
+          "w": 200
+        },
+        {
+          "x": 4250,
+          "y": 450,
+          "w": 220
+        },
+        {
+          "x": 4380,
+          "y": 320,
+          "w": 160
+        }
+      ],
+      "enemies": [
+        {
+          "type": "stormPuff",
+          "x": 900,
+          "y": 560
+        },
+        {
+          "type": "drizzleDrop",
+          "x": 1250,
+          "y": 540
+        },
+        {
+          "type": "stormPuff",
+          "x": 1600,
+          "y": 560
+        },
+        {
+          "type": "drizzleDrop",
+          "x": 3350,
+          "y": 540
+        },
+        {
+          "type": "stormPuff",
+          "x": 4200,
+          "y": 560
+        },
+        {
+          "type": "drizzleDrop",
+          "x": 4500,
+          "y": 540
+        }
+      ],
+      "blooms": [
+        {
+          "x": 1880,
+          "rune": "wind"
+        },
+        {
+          "x": 3560,
+          "rune": "frost"
+        }
+      ],
+      "signs": [
+        {
+          "x": 1700,
+          "talk": [
+            "sign.glide"
+          ]
+        },
+        {
+          "x": 3400,
+          "talk": [
+            "sign.frost"
+          ]
+        }
+      ],
+      "spouts": [
+        {
+          "x": 3770
+        }
+      ],
+      "pillars": [
+        {
+          "x": 3880,
+          "w": 170,
+          "h": 470
+        }
+      ],
+      "hearts": [
+        {
+          "x": 4460,
+          "y": 240
+        }
+      ],
+      "exits": [
+        {
+          "id": "fromFields",
+          "x": 40,
+          "doorX": 90,
+          "toArea": "fields",
+          "toEntry": "toBridges",
+          "spawnX": 230
+        },
+        {
+          "id": "toGate",
+          "x": 4840,
+          "doorX": 4770,
+          "toArea": "gate",
+          "toEntry": "fromBridges",
+          "spawnX": 4600
+        }
+      ]
     },
-    {
-      "x": 1300,
-      "y": 450,
-      "w": 280
-    },
-    {
-      "x": 1700,
-      "y": 330,
-      "w": 220
-    },
-    {
-      "x": 2050,
-      "y": 460,
-      "w": 240
-    },
-    {
-      "x": 2830,
-      "y": 440,
-      "w": 200
-    },
-    {
-      "x": 3560,
-      "y": 440,
-      "w": 200
-    },
-    {
-      "x": 3200,
-      "y": 330,
-      "w": 180
+    "gate": {
+      "areaName": "area.gate",
+      "width": 2200,
+      "start": {
+        "x": 200,
+        "y": 500
+      },
+      "platforms": [
+        {
+          "x": 760,
+          "y": 440,
+          "w": 200
+        },
+        {
+          "x": 1500,
+          "y": 440,
+          "w": 200
+        },
+        {
+          "x": 1120,
+          "y": 330,
+          "w": 180
+        }
+      ],
+      "enemies": [],
+      "signs": [
+        {
+          "x": 250,
+          "talk": [
+            "sign.boss"
+          ]
+        }
+      ],
+      "boss": {
+        "type": "grumbleNimbus",
+        "arenaX": 380,
+        "x": 1300
+      },
+      "exits": [
+        {
+          "id": "fromBridges",
+          "x": 40,
+          "doorX": 90,
+          "toArea": "bridges",
+          "toEntry": "toGate",
+          "spawnX": 230
+        }
+      ]
     }
-  ],
-  "enemies": [
-    {
-      "type": "stormPuff",
-      "x": 760,
-      "y": 560
-    },
-    {
-      "type": "drizzleDrop",
-      "x": 1080,
-      "y": 540
-    },
-    {
-      "type": "stormPuff",
-      "x": 1450,
-      "y": 560
-    },
-    {
-      "type": "stormPuff",
-      "x": 1810,
-      "y": 260
-    },
-    {
-      "type": "drizzleDrop",
-      "x": 1900,
-      "y": 540
-    }
-  ],
-  "perch": {
-    "x": 110
-  },
-  "mapId": "cloudKingdom",
-  "music": "cloud",
-  "boss": {
-    "type": "grumbleNimbus",
-    "arenaX": 2480,
-    "x": 3300
   }
 }

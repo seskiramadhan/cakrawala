@@ -1,7 +1,7 @@
 // Combat: hero attacks (peck, frost blade, fire dash, wind gusts) hit enemies; enemies bump heroes.
 // Works on lists so co-op can join later.
 
-const hitEvent = (scene, e, res) => scene.events.emit('hit', e.x, e.y - 10, res.defeated, res.shatter, e.frozen);
+const hitEvent = (scene, e, res) => scene.events.emit('hit', e.x, e.y - 10, res.defeated, res.shatter, e.frozen, e);
 
 export function updateCombat(scene, heroes, enemies, projectiles) {
   for (const hero of heroes) {

@@ -5,12 +5,12 @@ import { TEX_RES } from './textures.js';
 const ORB_LIFE_MS = 9000;
 
 export class RuneOrb {
-  constructor(scene, x, y, rune) {
+  constructor(scene, x, y, rune, life = ORB_LIFE_MS) {
     this.scene = scene;
     this.rune = rune;
     this.x = x;
     this.baseY = y;
-    this.life = ORB_LIFE_MS;
+    this.life = life;
     this.alive = true;
     this.img = scene.add.image(x, y, `rune-orb-${rune}`).setDepth(12).setScale(0);
     scene.tweens.add({ targets: this.img, scale: 0.9 / TEX_RES, duration: 260, ease: 'Back.easeOut' });
@@ -35,14 +35,14 @@ export class RuneOrb {
 }
 
 export class HeartPickup {
-  constructor(scene, x, y) {
+  constructor(scene, x, y, placed = false) {
     this.scene = scene;
     this.alive = true;
-    this.life = 10000;
+    this.life = placed ? Infinity : 10000;
     this.img = scene.add.image(x, y, 'heart').setDepth(12).setScale(0.75 / TEX_RES);
-    this.vy = -420;
+    this.vy = placed ? 0 : -420;
     this.y0 = y;
-    this.groundY = scene.place.groundY - 24;
+    this.groundY = (scene.surfaceBelow ? scene.surfaceBelow(x, y) : scene.place.groundY) - 24;
     this.landed = false;
   }
 
@@ -67,6 +67,29 @@ export class HeartPickup {
     if (!this.alive) return;
     this.alive = false;
     this.img.destroy();
+  }
+}
+
+// Rune Bloom: a flower pot that always grows a rune orb again a moment after it is taken,
+// so a rune puzzle can never get stuck.
+export class RuneBloom {
+  constructor(scene, x, rune) {
+    this.scene = scene;
+    this.x = x;
+    this.rune = rune;
+    const gy = scene.place.groundY;
+    this.pot = scene.add.image(x, gy + 6, `bloom-${rune}`).setOrigin(0.5, 1).setDepth(7).setScale(1 / TEX_RES);
+    this.orb = null;
+    this.wait = 0;
+  }
+
+  update(dt) {
+    if (this.orb && this.orb.alive) return;
+    this.wait += dt * 1000;
+    if (this.wait < 1500) return;
+    this.wait = 0;
+    this.orb = new RuneOrb(this.scene, this.x, this.scene.place.groundY - 130, this.rune, Infinity);
+    this.scene.orbs.push(this.orb);
   }
 }
 

@@ -100,5 +100,12 @@
   "toast.progress": "{task} {n}/{count}",
   "toast.jobDone": "Tugas selesai! Bicara dengan {clan} di desa.",
   "toast.built": "{building} sudah dibangun!",
-  "board.title": "Papan Misi"
+  "board.title": "Papan Misi",
+  "area.fields": "Padang Awan",
+  "area.bridges": "Jembatan Pelangi",
+  "area.gate": "Gerbang Istana",
+  "sign.hole": "Awas lubang di awan! Jatuh mengurangi satu hati.",
+  "sign.glide": "Terlalu jauh untuk dilompati… Ambil Rune Angin dari bunga, lalu tahan lompat untuk melayang!",
+  "sign.frost": "Terlalu tinggi untuk dilompati! Ambil Rune Es dan bekukan pancuran air jadi tangga es.",
+  "sign.boss": "Grumble Nimbus ada di depan. Berlindung di bawah awan saat dia menurunkan hujan!"
 }

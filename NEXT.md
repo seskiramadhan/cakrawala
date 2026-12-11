@@ -4,8 +4,8 @@
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
-- [ ] **Stage length (decided with Ayah):** each island **2–3 minutes** on a first visit (about 8–12 screens), split into areas joined by cloud doors, a mid Sky Perch that is also a checkpoint, then the boss arena. Add **rune puzzles** (glide over a gap with Wind, stand on a frozen enemy to reach a ledge with Frost, later burn brambles with Fire). First: rebuild the Cloud Kingdom this way (it is ~30 s today)
-- [ ] **Enemy respawn (decided with Ayah, not built):** small enemies stay defeated while Garuda is on the island; they come back only when he revisits (fly away and back via Sky Perch/map) or after he rests at 0 hearts. Add 2–3 more small enemies to the Cloud Kingdom so one visit is enough for "pop 5 Storm Puffs" / "pop 4 Drizzle Drops". Boss-split puffs never come back (already so). Today `respawnMs` (2.5–3.5 s) is a testing shortcut. Later the Rune Shrine can keep a rune so a cleared island is no problem
+- [ ] **Glitter Market** (magpies, Fire rune), the next island, built with the same 3-area template: Sticky Taffy + Bandit Beetle, boss Baron Gemguzzler, night-market look, own song, Fire puzzle (burn brambles)
+- [ ] **Ayah:** play the new Cloud Kingdom (3 areas) on the iPad: is the Wind gap glide too hard? Is the Frost step + pillar clear? Is it about 2–3 minutes? (gap width, pillar height and step size live in `data/islands/cloud-kingdom.json` and `src/entities/IceSpout.js`)
 - [ ] **Ayah:** try the clan jobs (quest board in the village) and say if they are fun / too easy
 - [ ] **Ayah:** fight Grumble Nimbus on the iPad and say if it is too hard/easy (HP, rain speed, lightning count live in `data/bosses.json`)
 - [ ] **Ayah:** listen to the music and effects (in game, or the MP3 previews from `tests/sound_preview.py`) and say what to change (tempo, instruments, louder/softer)
@@ -25,6 +25,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Cloud Kingdom rebuilt as a 2–3 min stage in 3 areas (Cloud Fields → Rainbow Bridges → Castle Gate) joined by cloud doors; holes in the ground (falling costs 1 heart and puts Garuda back at the last safe spot); signs with hints; mid Sky Perch = checkpoint; rune flowers that regrow their orb; puzzles: Wind glide over an 850-wide gap, Frost an Ice Spout into a step to climb a tall pillar; hidden hearts. Small enemies no longer respawn while on the island (back on revisit or after resting). Boss moved to the Castle Gate area (11 Dec 2026)
 - [x] Fix (Ayah): boss rain and lightning passed through cloud platforms; they now land on the first cloud below (`WorldScene.surfaceBelow`). Outside enemies can't follow into the arena (10 Dec 2026)
 - [x] Quest board + village growth: 2 jobs per clan (`data/quests.json`), progress toasts, board lists all jobs, turn in with the clan bird, last job builds the building and the village redraws; save v5; quest rules tested; checker covers quest data and text keys used in code (10 Dec 2026)
 - [x] Cloud Kingdom boss **Grumble Nimbus**: arena at the island's right end (camera + wall lock), rain, lightning with warning, tired phase (double damage), splits off Storm Puffs, HUD boss bar, boss music; Storm Shard unlocks Lantern Library + Glitter Market on the map; save v4 (`shards`, `bosses`). Fainting in the fight resets it (10 Dec 2026)
