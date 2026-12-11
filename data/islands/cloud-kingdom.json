@@ -328,7 +328,10 @@
           "toEntry": "toGate",
           "spawnX": 230
         }
-      ]
+      ],
+      "perch": {
+        "x": 2030
+      }
     }
   }
 }

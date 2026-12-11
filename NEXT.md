@@ -25,6 +25,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Sky Perch after the boss in Castle Gate, so you can fly home without walking back (locked during the fight) (11 Dec 2026)
 - [x] Fix (Ayah: "no boss"): a beaten Grumble Nimbus now naps in the Castle Gate arena; walk up to him for a rematch (11 Dec 2026)
 - [x] Cloud Kingdom rebuilt as a 2–3 min stage in 3 areas (Cloud Fields → Rainbow Bridges → Castle Gate) joined by cloud doors; holes in the ground (falling costs 1 heart and puts Garuda back at the last safe spot); signs with hints; mid Sky Perch = checkpoint; rune flowers that regrow their orb; puzzles: Wind glide over an 850-wide gap, Frost an Ice Spout into a step to climb a tall pillar; hidden hearts. Small enemies no longer respawn while on the island (back on revisit or after resting). Boss moved to the Castle Gate area (11 Dec 2026)
 - [x] Fix (Ayah): boss rain and lightning passed through cloud platforms; they now land on the first cloud below (`WorldScene.surfaceBelow`). Outside enemies can't follow into the arena (10 Dec 2026)

@@ -326,6 +326,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   openMap() {
+    if (this.fight) return; // no flying away in the middle of a boss fight
     if (this.leaving) return;
     this.heroes.forEach((h) => { h.frozen = true; });
     this.prompt.setVisible(false);
