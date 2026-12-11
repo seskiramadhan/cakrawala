@@ -9,6 +9,7 @@ import { IceSpout } from '../entities/IceSpout.js';
 import { loadSave, writeSave } from '../core/save.js';
 import { t } from '../core/i18n.js';
 import { TEX_RES } from '../entities/textures.js';
+import { HeartPickup } from '../entities/Pickups.js';
 
 const ENEMY_TYPES = { stormPuff: StormPuff, drizzleDrop: DrizzleDrop };
 const BOSS_TYPES = { grumbleNimbus: GrumbleNimbus };
@@ -74,13 +75,36 @@ export class IslandScene extends WorldScene {
     this.bossStats = this.cache.json.get('bosses')[spec.type];
     this.bossBeaten = !!loadSave().bosses[spec.type];
     this.calmShown = false;
+    this.rematch = false;
+    this.sleeper = null;
+    if (this.bossBeaten) this.addSleeper();
     this.events.on('bossDefeated', (boss) => this.onBossDefeated(boss));
     this.events.on('faint', () => { if (this.fight) this.time.delayedCall(1400, () => this.endFight(false)); });
+  }
+
+  // A beaten boss naps where he fought; walking up to him starts a rematch (no new shard).
+  addSleeper() {
+    if (this.sleeper) return;
+    const spec = this.bossSpec;
+    const gy = this.place.groundY;
+    const img = this.add.image(spec.x, gy - 95, 'nimbus-tired').setDepth(9).setScale(0.75 / TEX_RES);
+    const zz = this.add.text(spec.x + 90, gy - 230, t('boss.zz'), { fontFamily: 'sans-serif', fontSize: '44px', fontStyle: 'bold', color: '#8a7fc0' }).setDepth(9);
+    this.tweens.add({ targets: img, scaleY: { from: 0.75 / TEX_RES, to: 0.71 / TEX_RES }, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.tweens.add({ targets: zz, y: gy - 260, alpha: { from: 1, to: 0.3 }, duration: 1500, yoyo: true, repeat: -1 });
+    this.sleeper = { img, zz };
+  }
+
+  removeSleeper() {
+    if (!this.sleeper) return;
+    this.sleeper.img.destroy();
+    this.sleeper.zz.destroy();
+    this.sleeper = null;
   }
 
   startFight() {
     const spec = this.bossSpec;
     this.fight = true;
+    this.removeSleeper();
     const cam = this.cameras.main;
     cam.setBounds(spec.arenaX, 0, this.place.width - spec.arenaX, this.place.height);
     this.arenaWall = this.add.zone(spec.arenaX - 10, this.place.height / 2, 20, this.place.height * 2);
@@ -109,10 +133,22 @@ export class IslandScene extends WorldScene {
     if (this.arenaWall) { this.arenaWall.destroy(); this.arenaWall = null; }
     this.cameras.main.setBounds(0, 0, this.place.width, this.place.height);
     music.play(this.place.music);
+    if (!won && this.bossBeaten) this.addSleeper();
   }
 
   onBossDefeated(boss) {
     this.questEvent('boss', this.bossSpec.type);
+    if (this.rematch) {
+      // rematch: no second shard, just a cheer and a heart
+      this.rematch = false;
+      sfx('shard');
+      this.sparks.explode(30, boss.x, boss.y);
+      this.pickups.push(new HeartPickup(this, boss.x, boss.y - 40));
+      this.toast(t('toast.rematchWon'));
+      this.endFight(true);
+      this.time.delayedCall(4000, () => { if (this.scene.isActive() && !this.fight) this.addSleeper(); });
+      return;
+    }
     // the Storm Shard falls where the boss was
     const gy = this.place.groundY;
     const img = this.add.image(boss.x, boss.y, 'storm-shard').setDepth(12).setScale(1.1 / TEX_RES);
@@ -147,6 +183,7 @@ export class IslandScene extends WorldScene {
     if (hero.x > this.bossSpec.arenaX + 60) {
       if (!this.bossBeaten && !this.shard) this.startFight();
       else if (this.bossBeaten && !this.calmShown) { this.calmShown = true; this.toast(t('toast.bossAgain')); }
+      if (this.sleeper && Math.abs(hero.x - this.bossSpec.x) < 200) { this.rematch = true; this.startFight(); }
     }
   }
 

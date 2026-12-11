@@ -63,7 +63,7 @@
   "boss.hint": "Peck him when he is tired and sinks low!",
   "toast.shard": "Storm Shard! The Storm cleared from two islands.",
   "map.soon": "The Storm is gone from here. This island opens soon!",
-  "toast.bossAgain": "Grumble Nimbus is resting. The sky here is calm.",
+  "toast.bossAgain": "Grumble Nimbus is napping. Walk up to him for a rematch!",
   "clan.elang": "Wangsa Elang",
   "clan.celepuk": "Wangsa Celepuk",
   "clan.bangau": "Wangsa Bangau",
@@ -107,5 +107,7 @@
   "sign.hole": "Mind the holes in the clouds! Falling costs a heart.",
   "sign.glide": "Too far to jump… Take the Wind Rune from the flower and hold jump to glide!",
   "sign.frost": "Too tall to jump! Take the Frost Rune and freeze the water spout into an ice step.",
-  "sign.boss": "Grumble Nimbus is ahead. Hide under the clouds when he rains!"
+  "sign.boss": "Grumble Nimbus is ahead. Hide under the clouds when he rains!",
+  "toast.rematchWon": "You won the rematch! Grumble Nimbus goes back to his nap.",
+  "boss.zz": "Z z"
 }
