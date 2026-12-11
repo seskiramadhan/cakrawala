@@ -189,7 +189,7 @@ export function makeClanBirdTextures(scene) {
 // ---- rune loop textures (drawn at 2x for sharp Retina; show them at scale 0.5 × size) ----
 export const TEX_RES = 2;
 
-function bake(scene, key, w, h, draw) {
+export function bake(scene, key, w, h, draw) {
   if (scene.textures.exists(key)) return;
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   draw(g);

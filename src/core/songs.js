@@ -94,6 +94,25 @@ const bossHits = [
   [['D4', 'A4'], 1, 0.5], ['R', 1], [['E4', 'G#4'], 1, 0.5], ['R', 1],
 ];
 
+// ---- Glitter Market: cheeky night-market tune, D major pentatonic (pluck lead, bell ostinato)
+const marketMelody = [
+  ['D5', 0.5], ['F#5', 0.5], ['A5', 1], ['B5', 0.5], ['A5', 0.5], ['F#5', 1],
+  ['E5', 0.5], ['F#5', 0.5], ['E5', 0.5], ['D5', 0.5], ['B4', 2],
+  ['A4', 0.5], ['B4', 0.5], ['D5', 1], ['E5', 0.5], ['F#5', 0.5], ['A5', 1],
+  ['B5', 0.5], ['A5', 0.5], ['F#5', 0.5], ['E5', 0.5], ['F#5', 2],
+  ['A5', 0.5], ['B5', 0.5], ['D6', 1], ['B5', 0.5], ['A5', 0.5], ['F#5', 1],
+  ['E5', 0.5], ['D5', 0.5], ['E5', 0.5], ['F#5', 0.5], ['A5', 2],
+  ['B5', 0.5], ['A5', 0.5], ['F#5', 0.5], ['E5', 0.5], ['D5', 0.5], ['E5', 0.5], ['F#5', 1],
+  ['E5', 0.5], ['B4', 0.5], ['D5', 1], ['R', 2],
+];
+const marketChords = bounce([
+  ['D2', 'A2', ['F#4', 'A4']], ['B1', 'F#2', ['D4', 'F#4']], ['G2', 'D3', ['B4', 'D5']], ['A2', 'E3', ['C#5', 'E5']],
+  ['D2', 'A2', ['F#4', 'A4']], ['B1', 'F#2', ['D4', 'F#4']], ['G2', 'A2', ['B4', 'E5']], ['D2', 'A2', ['F#4', 'A4']],
+]);
+// a little gamelan-like bell pattern ticking along (8 bars)
+const marketTicks = [];
+for (let i = 0; i < 8; i++) marketTicks.push(['A5', 0.5, 0.35], ['R', 0.5], ['F#5', 0.5, 0.3], ['A5', 0.5, 0.35], ['R', 0.5], ['B5', 0.5, 0.3], ['A5', 0.5, 0.35], ['R', 0.5]);
+
 export const SONGS = {
   boss: {
     bpm: 144,
@@ -118,6 +137,15 @@ export const SONGS = {
       { inst: 'pluck', notes: cloudMelody, vel: 1 },
       { inst: 'bass', notes: cloudChords.bassT, vel: 0.85 },
       { inst: 'bell', notes: cloudChords.chordT, vel: 0.7 },
+    ],
+  },
+  market: {
+    bpm: 116,
+    tracks: [
+      { inst: 'pluck', notes: marketMelody, vel: 1 },
+      { inst: 'bass', notes: marketChords.bassT, vel: 0.85 },
+      { inst: 'bell', notes: marketChords.chordT, vel: 0.6 },
+      { inst: 'bell', notes: marketTicks, vel: 0.7 },
     ],
   },
   map: {

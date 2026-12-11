@@ -10,8 +10,39 @@
     "tiredMs": 2600,
     "strikes": 3,
     "strikeWarnMs": 800,
-    "puffsAtHp": [16, 8],
+    "puffsAtHp": [
+      16,
+      8
+    ],
     "shard": "cloudKingdom",
-    "unlocks": ["lanternLibrary", "glitterMarket"]
+    "unlocks": [
+      "lanternLibrary",
+      "glitterMarket"
+    ],
+    "tiredTexture": "nimbus-tired",
+    "hint": "boss.hint"
+  },
+  "baronGemguzzler": {
+    "name": "boss.baronGemguzzler",
+    "hint": "boss.baronHint",
+    "tiredTexture": "baron-tired",
+    "hp": 26,
+    "speed": 200,
+    "floatY": 330,
+    "coinsMs": 2800,
+    "coinEveryMs": 260,
+    "slams": 2,
+    "aimMs": 900,
+    "tiredMs": 2800,
+    "gems": 3,
+    "puffsAtHp": [
+      18,
+      9
+    ],
+    "splitType": "stickyTaffy",
+    "shard": "glitterMarket",
+    "unlocks": [
+      "windcrestPeak"
+    ]
   }
 }

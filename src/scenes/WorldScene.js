@@ -32,7 +32,7 @@ export class WorldScene extends Phaser.Scene {
     this.place = place;
     this.placeKey = data.place;
     this.areaId = place.areaId || null;
-    this.scene.get('Sky').setBackground(`bg-${place.background}`);
+    this.scene.get('Sky').setBackground(`bg-${place.background}`, place.sky);
     // extra room below so Garuda can fall into a hole (then he comes back, see checkFall)
     this.physics.world.setBounds(0, -400, place.width, place.height + 900);
     const { solids, oneWay } = buildIsland(this, place);

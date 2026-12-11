@@ -13,7 +13,9 @@ export class SkyScene extends Phaser.Scene {
     this.events.once('shutdown', () => this.scale.off('resize', this.layout, this));
   }
 
-  setBackground(key) {
+  // wash: { wash: '#rrggbb', alpha } softens the backdrop (default: white, for bright day skies)
+  setBackground(key, wash) {
+    if (this.wash) this.wash.setFillStyle(wash ? Phaser.Display.Color.HexStringToColor(wash.wash).color : 0xffffff, wash ? wash.alpha : 0.38);
     if (!this.bg || this.bg.texture.key === key || !this.textures.exists(key)) return;
     this.bg.setTexture(key);
     this.layout();

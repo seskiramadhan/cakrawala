@@ -93,15 +93,80 @@ function drawDoor(g, x, groundY) {
   puffRow(g, x - w / 2 - 10, top + 10, w + 20, 21, CLOUD);
 }
 
+// ---- Glitter Market look (theme "market"): wooden boardwalk, stall-roof platforms, lantern gates
+const WOOD = 0xc9965f, WOOD_DARK = 0x8a6440, WOOD_MID = 0xa07850, WOOD_LINE = 0x4a3428;
+const AWNING = [0xff8fb0, 0x8fd0ff, 0xffd34d, 0xa8f0a0];
+
+function drawGroundMarket(g, x0, x1, groundY, height, openLeft, openRight) {
+  const L = openLeft ? x0 - 200 : x0, R = openRight ? x1 + 200 : x1;
+  const deep = height - groundY + 200;
+  g.fillStyle(WOOD_LINE, 1); g.fillRoundedRect(L - 6, groundY - 12, R - L + 12, deep, 14);
+  g.fillStyle(WOOD_DARK, 1); g.fillRect(L, groundY + 40, R - L, deep);
+  g.fillStyle(WOOD_MID, 1); g.fillRect(L, groundY + 40, R - L, 26);
+  // planks on top
+  for (let x = L; x < R; x += 90) {
+    const w = Math.min(86, R - x - 2);
+    if (w <= 4) break;
+    g.fillStyle(WOOD, 1); g.fillRoundedRect(x + 2, groundY - 6, w, 46, 8);
+    g.fillStyle(0xdcae78, 1); g.fillRoundedRect(x + 8, groundY - 2, w - 12, 8, 4);
+    g.fillStyle(WOOD_LINE, 1); g.fillCircle(x + 12, groundY + 28, 3); g.fillCircle(x + w - 8, groundY + 28, 3);
+  }
+  // posts under the boardwalk
+  for (let x = L + 60; x < R - 30; x += 240) { g.fillStyle(WOOD_LINE, 1); g.fillRect(x, groundY + 66, 26, deep); g.fillStyle(WOOD_MID, 1); g.fillRect(x + 5, groundY + 66, 16, deep); }
+  // little lanterns along the edge
+  for (let x = x0 + 120; x < x1 - 60; x += 420) {
+    g.fillStyle(0xffd34d, 0.25); g.fillCircle(x, groundY + 54, 20);
+    g.fillStyle(WOOD_LINE, 1); g.fillRoundedRect(x - 10, groundY + 42, 20, 26, 6);
+    g.fillStyle(0xffc96b, 1); g.fillRoundedRect(x - 6, groundY + 46, 12, 18, 4);
+  }
+}
+
+// a floating stall roof: striped awning on a wooden plank you can stand on
+function drawPlatformMarket(g, p, i) {
+  const col = AWNING[i % AWNING.length];
+  g.fillStyle(WOOD_LINE, 1); g.fillRoundedRect(p.x - 6, p.y - 8, p.w + 12, 26, 9);
+  g.fillStyle(WOOD, 1); g.fillRoundedRect(p.x, p.y - 4, p.w, 16, 6);
+  g.fillStyle(0xdcae78, 1); g.fillRoundedRect(p.x + 6, p.y - 2, p.w - 12, 5, 3);
+  // awning hanging under the plank
+  const n = Math.max(3, Math.round(p.w / 40)), sw = p.w / n;
+  g.fillStyle(WOOD_LINE, 1); g.fillRect(p.x - 2, p.y + 14, p.w + 4, 30);
+  for (let k = 0; k < n; k++) {
+    g.fillStyle(k % 2 ? 0xffffff : col, 1);
+    g.fillRect(p.x + k * sw, p.y + 16, sw, 24);
+    g.fillStyle(WOOD_LINE, 1); g.fillCircle(p.x + k * sw + sw / 2, p.y + 42, sw / 2 + 3);
+    g.fillStyle(k % 2 ? 0xffffff : col, 1); g.fillCircle(p.x + k * sw + sw / 2, p.y + 40, sw / 2);
+  }
+}
+
+// lantern gate: two posts with a roof and a glowing doorway
+function drawDoorMarket(g, x, groundY) {
+  const w = 170, h = 240, top = groundY - h;
+  g.fillStyle(0xfff3c8, 0.25); g.fillRoundedRect(x - w / 2 + 10, top + 30, w - 20, h - 30, 20);
+  g.fillStyle(WOOD_LINE, 1); g.fillRect(x - w / 2, top + 20, 26, h); g.fillRect(x + w / 2 - 26, top + 20, 26, h);
+  g.fillStyle(WOOD, 1); g.fillRect(x - w / 2 + 5, top + 24, 16, h); g.fillRect(x + w / 2 - 21, top + 24, 16, h);
+  g.fillStyle(WOOD_LINE, 1); g.fillTriangle(x - w / 2 - 30, top + 26, x, top - 40, x + w / 2 + 30, top + 26);
+  g.fillStyle(0xe0505a, 1); g.fillTriangle(x - w / 2 - 18, top + 20, x, top - 30, x + w / 2 + 18, top + 20);
+  for (const lx of [x - 40, x + 40]) {
+    g.fillStyle(WOOD_LINE, 1); g.fillRoundedRect(lx - 13, top + 34, 26, 36, 8);
+    g.fillStyle(0xffc96b, 1); g.fillRoundedRect(lx - 9, top + 38, 18, 28, 6);
+  }
+}
+
+const THEMES = {
+  cloud: { ground: drawGround, platform: drawPlatform, door: drawDoor },
+  market: { ground: drawGroundMarket, platform: drawPlatformMarket, door: drawDoorMarket },
+};
+
 export function buildIsland(scene, data) {
   const g = scene.add.graphics().setDepth(5);
   const solids = [];
   const oneWay = [];
+  const look = THEMES[data.theme] || THEMES.cloud;
 
   // floor: one or more stretches; gaps between them are holes to fall into
   const segs = data.ground || [[0, data.width]];
   segs.forEach(([x0, x1]) => {
-    drawGround(g, x0, x1, data.groundY, data.height, x0 <= 0, x1 >= data.width);
+    look.ground(g, x0, x1, data.groundY, data.height, x0 <= 0, x1 >= data.width);
     const a = x0 <= 0 ? x0 - 200 : x0, b = x1 >= data.width ? x1 + 200 : x1;
     const ground = scene.add.zone((a + b) / 2, data.groundY + 100, b - a, 200);
     scene.physics.add.existing(ground, true);
@@ -115,10 +180,10 @@ export function buildIsland(scene, data) {
     solids.push(z);
   });
 
-  (data.exits || []).forEach((e) => { if (e.door !== false) drawDoor(g, e.doorX ?? e.x, data.groundY); });
+  (data.exits || []).forEach((e) => { if (e.door !== false) look.door(g, e.doorX ?? e.x, data.groundY); });
 
-  data.platforms.forEach((p) => {
-    drawPlatform(g, p);
+  data.platforms.forEach((p, i) => {
+    look.platform(g, p, i);
     const z = scene.add.zone(p.x + p.w / 2, p.y + 10, p.w - 8, 20);
     scene.physics.add.existing(z, true);
     oneWay.push(z);

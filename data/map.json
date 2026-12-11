@@ -1,12 +1,12 @@
 {
   "title": "map.title",
   "nodes": [
-    { "id": "village", "name": "village.name", "x": 0.16, "y": 0.66, "icon": "village", "scene": "Village", "place": "village", "links": ["cloudKingdom"] },
-    { "id": "cloudKingdom", "name": "island.cloudKingdom", "x": 0.36, "y": 0.44, "icon": "castle", "scene": "Island", "place": "island-cloud-kingdom", "links": ["lanternLibrary", "glitterMarket"] },
-    { "id": "lanternLibrary", "name": "island.lanternLibrary", "clan": "celepuk", "x": 0.52, "y": 0.72, "icon": "library", "links": ["lotusLagoon"] },
-    { "id": "glitterMarket", "name": "island.glitterMarket", "clan": "murai", "x": 0.6, "y": 0.34, "icon": "market", "links": ["windcrestPeak"] },
-    { "id": "lotusLagoon", "name": "island.lotusLagoon", "clan": "bangau", "x": 0.78, "y": 0.66, "icon": "lotus", "links": ["stormEye"] },
-    { "id": "windcrestPeak", "name": "island.windcrestPeak", "clan": "elang", "x": 0.82, "y": 0.3, "icon": "peak", "links": ["stormEye"] },
-    { "id": "stormEye", "name": "island.stormEye", "x": 0.94, "y": 0.5, "icon": "storm", "links": [] }
+    {"id": "village", "name": "village.name", "x": 0.16, "y": 0.66, "icon": "village", "scene": "Village", "place": "village", "links": ["cloudKingdom"]},
+    {"id": "cloudKingdom", "name": "island.cloudKingdom", "x": 0.36, "y": 0.44, "icon": "castle", "scene": "Island", "place": "island-cloud-kingdom", "links": ["lanternLibrary", "glitterMarket"]},
+    {"id": "lanternLibrary", "name": "island.lanternLibrary", "clan": "celepuk", "x": 0.52, "y": 0.72, "icon": "library", "links": ["lotusLagoon"]},
+    {"id": "glitterMarket", "name": "island.glitterMarket", "clan": "murai", "x": 0.6, "y": 0.34, "icon": "market", "links": ["windcrestPeak"], "scene": "Island", "place": "island-glitter-market"},
+    {"id": "lotusLagoon", "name": "island.lotusLagoon", "clan": "bangau", "x": 0.78, "y": 0.66, "icon": "lotus", "links": ["stormEye"]},
+    {"id": "windcrestPeak", "name": "island.windcrestPeak", "clan": "elang", "x": 0.82, "y": 0.3, "icon": "peak", "links": ["stormEye"]},
+    {"id": "stormEye", "name": "island.stormEye", "x": 0.94, "y": 0.5, "icon": "storm", "links": []}
   ]
 }

@@ -4,7 +4,9 @@
 - [ ] **Name check:** search "Cakrawala" in PDKI, Steam, App Store, itch.io before announcing
 
 ## 🔨 Next up
-- [ ] **Glitter Market** (magpies, Fire rune), the next island, built with the same 3-area template: Sticky Taffy + Bandit Beetle, boss Baron Gemguzzler, night-market look, own song, Fire puzzle (burn brambles)
+- [ ] **Ayah:** play Glitter Market on the iPad (map → Glitter Market): is the Baron fair? Is the candy wall clear? Does the night look and the song fit?
+- [ ] Magpie jobs for Glitter Market (e.g. beat Baron Gemguzzler, melt the candy wall) and give the Shop something to do
+- [ ] Next island: Lantern Library (owls) or Windcrest Peak (hawks) with the same 3-area template
 - [ ] **Ayah:** play the new Cloud Kingdom (3 areas) on the iPad: is the Wind gap glide too hard? Is the Frost step + pillar clear? Is it about 2–3 minutes? (gap width, pillar height and step size live in `data/islands/cloud-kingdom.json` and `src/entities/IceSpout.js`)
 - [ ] **Ayah:** try the clan jobs (quest board in the village) and say if they are fun / too easy
 - [ ] **Ayah:** fight Grumble Nimbus on the iPad and say if it is too hard/easy (HP, rain speed, lightning count live in `data/bosses.json`)
@@ -25,6 +27,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] **Glitter Market** built (11 Dec 2026): 3 areas (Lantern Lane → Kite Rooftops → Treasure Plaza), night-market look (boardwalk, stall roofs, lantern gates, own background and song), Sticky Taffy (Fire) + Bandit Beetle (Wind), Fire puzzle (candy wall), boss Baron Gemguzzler (rematch nap too), shard opens Windcrest Peak
 - [x] Sky Perch after the boss in Castle Gate, so you can fly home without walking back (locked during the fight) (11 Dec 2026)
 - [x] Fix (Ayah: "no boss"): a beaten Grumble Nimbus now naps in the Castle Gate arena; walk up to him for a rematch (11 Dec 2026)
 - [x] Cloud Kingdom rebuilt as a 2–3 min stage in 3 areas (Cloud Fields → Rainbow Bridges → Castle Gate) joined by cloud doors; holes in the ground (falling costs 1 heart and puts Garuda back at the last safe spot); signs with hints; mid Sky Perch = checkpoint; rune flowers that regrow their orb; puzzles: Wind glide over an 850-wide gap, Frost an Ice Spout into a step to climb a tall pillar; hidden hearts. Small enemies no longer respawn while on the island (back on revisit or after resting). Boss moved to the Castle Gate area (11 Dec 2026)

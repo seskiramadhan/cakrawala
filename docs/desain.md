@@ -75,7 +75,7 @@ Later: a short **flying stage** plays during the trip (dodge storm clouds, grab 
 | Nest Village | home | open |
 | Cloud Kingdom | none (first island, Storm Puffs) | open |
 | Lantern Library | Wangsa Celepuk (owl) | storm-covered |
-| Glitter Market | Wangsa Murai (magpie) | storm-covered |
+| Glitter Market | Wangsa Murai (magpie) | open after the Cloud Kingdom boss (built) |
 | Lotus Lagoon | Wangsa Bangau (crane) | storm-covered |
 | Windcrest Peak | Wangsa Elang (hawk) | storm-covered |
 | Storm Eye | the Storm King | storm-covered, last |
@@ -145,3 +145,10 @@ Small enemies **stay defeated while Garuda is on the island**. They come back wh
 - **Rune puzzles** are welcome: paths that need a rune (Wind glide over a wide gap, Frost: freeze an enemy and stand on it to reach a ledge, Fire: burn brambles). The rune needed is always available nearby.
 - Small secrets (hidden heart, bonus orb) reward exploring.
 - **Built in the Cloud Kingdom (Dec 2026):** Cloud Fields (warm-up, one hole, a heart on a high cloud) → Rainbow Bridges (mid Sky Perch/checkpoint; a **rune flower** offers Wind before an 850-wide gap you must glide over; a Frost flower before an **Ice Spout**: freeze it into an ice step to climb a tall pillar) → Castle Gate (Grumble Nimbus, then a Sky Perch to fly home; every stage ends with a perch so you never walk back). Rune flowers regrow their orb, so a puzzle can never get stuck. Signs give short hints. Falling into a hole costs 1 heart and puts Garuda back on the last solid ground.
+
+## Glitter Market (built, Dec 2026)
+Night market of Wangsa Murai: string lights, kites, floating lanterns, wooden boardwalk, stall roofs as platforms.
+- **Lantern Lane:** warm-up, one hole, Sticky Taffies and Bandit Beetles, a heart on a high stall roof.
+- **Kite Rooftops:** Sky Perch (checkpoint); Fire flower + a tall **candy wall** (too tall to jump; the Fire dash melts it); Wind flower + a 700-wide gap to glide over.
+- **Treasure Plaza:** **Baron Gemguzzler**, a greedy toad in a top hat on a balloon with a basket of stolen gems. Coin shower → aims (shadow blinks on the ground) → slams down (the landing hurts nearby) → tired on the ground, balloon popped (safe to touch, hits double; Fire dash does 4) → balloon refills → throws 3 gems in arcs → … Splits off 2 Sticky Taffies (Fire, often a heart) at 18 and 9 HP. Win → shard → Windcrest Peak opens on the map. Then a Sky Perch to fly home; he naps for rematches.
+- Enemies: **Sticky Taffy** oozes slowly in little surges (Fire). **Bandit Beetle** wanders, stops and wiggles when Garuda is close, then dashes at him and scurries off (Wind).

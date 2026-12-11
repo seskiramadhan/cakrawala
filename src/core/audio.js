@@ -211,6 +211,8 @@ const SFX = {
   thunder: (t) => { noise(t, 0.08, 0.6, 'highpass', 2000, 4000); noise(t + 0.02, 1.2, 0.6, 'lowpass', 900, 60); sweep('sine', 70, 35, t, 1.0, 0.5); },
   bossDown: (t) => ['C5', 'E5', 'G5', 'C6', 'G5', 'C6', 'E6'].forEach((n, i) => bell(freq(n), t + i * 0.11, 0.5, 0.6, sfxBus)),
   shard: (t) => { ['G5', 'B5', 'D6', 'G6'].forEach((n, i) => bell(freq(n), t + i * 0.09, 0.6, 0.6, sfxBus)); flute(freq('G5'), t + 0.4, 0.8, 0.6, sfxBus); },
+  coin: (t) => { bell(freq('B5'), t, 0.08, 0.45, sfxBus); bell(freq('E6'), t + 0.07, 0.25, 0.5, sfxBus); },
+  melt: (t) => { noise(t, 0.6, 0.45, 'lowpass', 4000, 300); sweep('sine', 700, 180, t, 0.5, 0.25); },
 };
 
 // loudness of each effect, measured with tests/sound_preview.py so they sit together evenly

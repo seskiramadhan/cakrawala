@@ -6,13 +6,17 @@ import { players } from '../core/players.js';
 import { sfx, music } from '../core/audio.js';
 import { GrumbleNimbus } from '../entities/GrumbleNimbus.js';
 import { IceSpout } from '../entities/IceSpout.js';
+import { TaffyWall } from '../entities/TaffyWall.js';
+import { StickyTaffy } from '../entities/StickyTaffy.js';
+import { BanditBeetle } from '../entities/BanditBeetle.js';
+import { BaronGemguzzler } from '../entities/BaronGemguzzler.js';
 import { loadSave, writeSave } from '../core/save.js';
-import { t } from '../core/i18n.js';
+import { t, tf } from '../core/i18n.js';
 import { TEX_RES } from '../entities/textures.js';
 import { HeartPickup } from '../entities/Pickups.js';
 
-const ENEMY_TYPES = { stormPuff: StormPuff, drizzleDrop: DrizzleDrop };
-const BOSS_TYPES = { grumbleNimbus: GrumbleNimbus };
+const ENEMY_TYPES = { stormPuff: StormPuff, drizzleDrop: DrizzleDrop, stickyTaffy: StickyTaffy, banditBeetle: BanditBeetle };
+const BOSS_TYPES = { grumbleNimbus: GrumbleNimbus, baronGemguzzler: BaronGemguzzler };
 
 export class IslandScene extends WorldScene {
   constructor() { super('Island'); }
@@ -26,6 +30,7 @@ export class IslandScene extends WorldScene {
     this.byBody = new Map();
     for (const e of this.place.enemies || []) this.spawnEnemy(e.type, e).fromMap = true;
     for (const s of this.place.spouts || []) this.enemies.push(new IceSpout(this, s.x));
+    for (const w of this.place.walls || []) this.enemies.push(new TaffyWall(this, w.x));
     // enemies stay beaten while Garuda is here; they come back when he rests (or revisits)
     this.events.on('faint', () => this.time.delayedCall(1500, () => {
       for (const e of this.enemies) if (e.fromMap && !e.alive) e.reset();
@@ -87,7 +92,7 @@ export class IslandScene extends WorldScene {
     if (this.sleeper) return;
     const spec = this.bossSpec;
     const gy = this.place.groundY;
-    const img = this.add.image(spec.x, gy - 95, 'nimbus-tired').setDepth(9).setScale(0.75 / TEX_RES);
+    const img = this.add.image(spec.x, gy + 10, this.bossStats.tiredTexture).setOrigin(0.5, 1).setDepth(9).setScale(0.75 / TEX_RES);
     const zz = this.add.text(spec.x + 90, gy - 230, t('boss.zz'), { fontFamily: 'sans-serif', fontSize: '44px', fontStyle: 'bold', color: '#8a7fc0' }).setDepth(9);
     this.tweens.add({ targets: img, scaleY: { from: 0.75 / TEX_RES, to: 0.71 / TEX_RES }, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.tweens.add({ targets: zz, y: gy - 260, alpha: { from: 1, to: 0.3 }, duration: 1500, yoyo: true, repeat: -1 });
@@ -117,7 +122,7 @@ export class IslandScene extends WorldScene {
     this.boss.isBoss = true;
     this.enemies.push(this.boss);
     music.play('boss');
-    this.toast(t('boss.hint'));
+    this.toast(t(this.bossStats.hint || 'boss.hint'));
   }
 
   endFight(won) {
@@ -144,7 +149,7 @@ export class IslandScene extends WorldScene {
       sfx('shard');
       this.sparks.explode(30, boss.x, boss.y);
       this.pickups.push(new HeartPickup(this, boss.x, boss.y - 40));
-      this.toast(t('toast.rematchWon'));
+      this.toast(tf('toast.rematchWon', { name: t(this.bossStats.name) }));
       this.endFight(true);
       this.time.delayedCall(4000, () => { if (this.scene.isActive() && !this.fight) this.addSleeper(); });
       return;
@@ -182,7 +187,7 @@ export class IslandScene extends WorldScene {
     if (this.fight || hero.fainted) return;
     if (hero.x > this.bossSpec.arenaX + 60) {
       if (!this.bossBeaten && !this.shard) this.startFight();
-      else if (this.bossBeaten && !this.calmShown) { this.calmShown = true; this.toast(t('toast.bossAgain')); }
+      else if (this.bossBeaten && !this.calmShown) { this.calmShown = true; this.toast(tf('toast.bossAgain', { name: t(this.bossStats.name) })); }
       if (this.sleeper && Math.abs(hero.x - this.bossSpec.x) < 200) { this.rematch = true; this.startFight(); }
     }
   }

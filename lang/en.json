@@ -63,7 +63,7 @@
   "boss.hint": "Peck him when he is tired and sinks low!",
   "toast.shard": "Storm Shard! The Storm cleared from two islands.",
   "map.soon": "The Storm is gone from here. This island opens soon!",
-  "toast.bossAgain": "Grumble Nimbus is napping. Walk up to him for a rematch!",
+  "toast.bossAgain": "{name} is napping. Walk up for a rematch!",
   "clan.elang": "Wangsa Elang",
   "clan.celepuk": "Wangsa Celepuk",
   "clan.bangau": "Wangsa Bangau",
@@ -108,6 +108,17 @@
   "sign.glide": "Too far to jump… Take the Wind Rune from the flower and hold jump to glide!",
   "sign.frost": "Too tall to jump! Take the Frost Rune and freeze the water spout into an ice step.",
   "sign.boss": "Grumble Nimbus is ahead. Hide under the clouds when he rains!",
-  "toast.rematchWon": "You won the rematch! Grumble Nimbus goes back to his nap.",
-  "boss.zz": "Z z"
+  "toast.rematchWon": "You won the rematch! {name} goes back to his nap.",
+  "boss.zz": "Z z",
+  "area.lanes": "Lantern Lane",
+  "area.rooftops": "Kite Rooftops",
+  "area.plaza": "Treasure Plaza",
+  "enemy.stickyTaffy": "Sticky Taffy",
+  "enemy.banditBeetle": "Bandit Beetle",
+  "boss.baronGemguzzler": "Baron Gemguzzler",
+  "boss.baronHint": "Dodge the coins! Hit him when his balloon pops and he lands.",
+  "sign.market": "Welcome to Glitter Market, home of Wangsa Murai, the Magpie Clan!",
+  "sign.fire": "A wall of hard candy! Take the Fire Rune and dash into it to melt it.",
+  "sign.baron": "Baron Gemguzzler stole the market's gems. Watch his shadow before he drops!",
+  "toast.melted": "The candy wall melted!"
 }
