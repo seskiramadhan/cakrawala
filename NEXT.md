@@ -5,6 +5,7 @@
 
 ## 🔨 Next up
 - [ ] **Ayah:** play Glitter Market on the iPad (map → Glitter Market): is the Baron fair? Is the candy wall clear? Does the night look and the song fit?
+- [ ] Idea (Ayah liked it for later): when the **Rune Shrine** is built, Garuda gets a **second rune slot** and a button to switch between his two runes
 - [ ] Magpie jobs for Glitter Market (e.g. beat Baron Gemguzzler, melt the candy wall) and give the Shop something to do
 - [ ] Next island: Lantern Library (owls) or Windcrest Peak (hawks) with the same 3-area template
 - [ ] **Ayah:** play the new Cloud Kingdom (3 areas) on the iPad: is the Wind gap glide too hard? Is the Frost step + pillar clear? Is it about 2–3 minutes? (gap width, pillar height and step size live in `data/islands/cloud-kingdom.json` and `src/entities/IceSpout.js`)
@@ -27,6 +28,7 @@
 - [ ] Storm Shards main quest + Storm King choice (heal or defeat)
 
 ## ✅ Done
+- [x] Swapping runes: the old rune fades away instead of dropping as an orb; letting go (V / badge) fades it too (Ayah chose option A, 11 Dec 2026)
 - [x] **Glitter Market** built (11 Dec 2026): 3 areas (Lantern Lane → Kite Rooftops → Treasure Plaza), night-market look (boardwalk, stall roofs, lantern gates, own background and song), Sticky Taffy (Fire) + Bandit Beetle (Wind), Fire puzzle (candy wall), boss Baron Gemguzzler (rematch nap too), shard opens Windcrest Peak
 - [x] Sky Perch after the boss in Castle Gate, so you can fly home without walking back (locked during the fight) (11 Dec 2026)
 - [x] Fix (Ayah: "no boss"): a beaten Grumble Nimbus now naps in the Castle Gate arena; walk up to him for a rematch (11 Dec 2026)

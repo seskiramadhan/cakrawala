@@ -10,6 +10,7 @@ import { ensureQuests, record as recordQuest } from '../systems/quests.js';
 import { perch, sign } from '../world/buildings.js';
 import { bakeGraphics } from '../world/bake.js';
 import { RuneOrb, HeartPickup, WindGust, RuneBloom } from '../entities/Pickups.js';
+import { TEX_RES } from '../entities/textures.js';
 import { loadSave, writeSave } from '../core/save.js';
 import { sfx, music } from '../core/audio.js';
 
@@ -173,18 +174,27 @@ export class WorldScene extends Phaser.Scene {
     return best;
   }
 
+  // Taking a new rune replaces the old one: the old rune just fades away (Ayah's choice, Dec 2026).
+  // Flowers and enemies always give runes again. A second rune slot may come later (Rune Shrine).
   takeOrb(hero, orb) {
     const old = hero.rune;
     orb.destroy();
-    if (old !== 'base') this.orbs.push(new RuneOrb(this, hero.x - hero.facing * 70, hero.y - 20, old));
+    if (old !== 'base' && old !== orb.rune) this.fadeRune(hero, old);
     hero.setRune(orb.rune);
   }
 
   dropRune(hero) {
     if (hero.rune === 'base') return;
-    this.orbs.push(new RuneOrb(this, hero.x - hero.facing * 70, hero.y - 20, hero.rune));
+    this.fadeRune(hero, hero.rune);
     hero.setRune('base');
     this.toast(t('rune.dropped'));
+  }
+
+  // a little orb of the old rune floats up from Garuda and fades with a sparkle (not a pickup)
+  fadeRune(hero, rune) {
+    const img = this.add.image(hero.x, hero.y - 30, `rune-orb-${rune}`).setDepth(12).setScale(0.7 / TEX_RES);
+    this.tweens.add({ targets: img, y: hero.y - 130, alpha: 0, scale: 0.3 / TEX_RES, duration: 700, ease: 'Quad.easeOut', onComplete: () => img.destroy() });
+    this.time.delayedCall(350, () => this.stars && this.stars.explode(6, img.x, hero.y - 110));
   }
 
   // Call each frame (after heroes update).
